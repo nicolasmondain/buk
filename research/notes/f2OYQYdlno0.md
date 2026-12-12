@@ -1,49 +1,49 @@
 ---
 video_id: f2OYQYdlno0
-titre: "Master black and white gray wash tattoo shading techniques"
-chaine: "Ben Tattoo"
+title: "Master black and white gray wash tattoo shading techniques"
+channel: "Ben Tattoo"
 url: https://www.youtube.com/watch?v=f2OYQYdlno0
-langue: fr
-note_le: 2026-11-05
-pertinence: faible          # lavis gris de style réaliste/portrait ; peu transposable à l'old school
-themes: [whip, blanc]
+language: fr
+noted_on: 2026-11-05
+relevance: low          # realistic/portrait gray wash; transfers little to old school
+themes: [whip, white]
 claims:
   - theme: whip
-    claim: "Le lavis gris noir dilue l'encre noire avec de l'eau distillée ou un diluant : plus la dilution est forte, plus l'ombre est claire (réalisme, hors old school strict)."
-    valeurs: {}
+    claim: "Black gray wash dilutes black ink with distilled water or a diluent: the stronger the dilution, the lighter the shade (realism, outside strict old school)."
+    values: {}
     t: "00:31"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: whip
-    claim: "Série de godets de dilution du noir, de très clair (environ 10 % d'encre) à foncé (environ 75 %), pour moduler l'ombre."
-    valeurs: {dilution_noir_pct: [10, 25, 50, 75]}
+    claim: "A series of black dilution caps, from very light (about 10% ink) to dark (about 75%), to modulate the shade."
+    values: {black_dilution_pct: [10, 25, 50, 75]}
     t: "01:03"
-    accord: nuance
-    nouveau: false
+    agreement: nuances
+    new: false
   - theme: whip
-    claim: "On obtient un dégradé doux en superposant plusieurs passes claires lentes plutôt qu'en posant d'emblée l'ombre foncée ; mouvements circulaires ou whip."
-    valeurs: {}
+    claim: "A soft gradient comes from layering several slow light passes rather than laying the dark shade at once; circular or whip motions."
+    values: {}
     t: "01:35"
-    accord: nuance
-    nouveau: false
-  - theme: blanc
-    claim: "Variante du lavis : éclaircir le noir avec du blanc plutôt que de l'eau donne un fondu plus mat, mais réaliste et pensé pour peaux claires ; hors palette stricte buk."
-    valeurs: {melange_blanc_pct: [90, 80, 70, 50, 30]}
+    agreement: nuances
+    new: false
+  - theme: white
+    claim: "Wash variant: lightening black with white instead of water gives a more matte blend, but realistic and meant for light skin; outside the strict buk palette."
+    values: {white_mix_pct: [90, 80, 70, 50, 30]}
     t: "02:06"
-    accord: nouveau
-    nouveau: true
-  - theme: blanc
-    claim: "Le blanc s'estompe un peu à la cicatrisation : prévoir une ombre un peu plus foncée que le résultat final voulu."
-    valeurs: {}
+    agreement: new
+    new: true
+  - theme: white
+    claim: "White fades a little while healing: plan a shade slightly darker than the intended final result."
+    values: {}
     t: "03:43"
-    accord: nuance
-    nouveau: false
-  - theme: aiguilles
-    claim: "Pour un ombrage fondu, l'auteur préfère des magnums ronds ou plats (transposable aux dégradés, pas au whip old school)."
-    valeurs: {}
+    agreement: nuances
+    new: false
+  - theme: needles
+    claim: "For blended shading, the author prefers round or flat magnums (transfers to gradients, not to old school whip)."
+    values: {}
     t: "03:43"
-    accord: nuance
-    nouveau: false
+    agreement: nuances
+    new: false
 ---
 
-Vidéo courte sur le lavis gris noir (dilution à l'eau) et le lavis au blanc, orientée réalisme et portrait. Peu transposable à l'old school : buk ombre au geste avec du noir pur. Seule idée à retenir : les tons clairs et le blanc cicatrisent plus clair. Les pourcentages sont annoncés, sans réglage machine.
+Short video on black gray wash (water dilution) and white wash, aimed at realism and portraits. Transfers little to old school: buk shades by motion with pure black. Only idea to keep: light tones and white heal lighter. Percentages are stated, no machine settings.

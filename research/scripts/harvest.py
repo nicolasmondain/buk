@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Collecte des vidéos YouTube et de leurs transcripts pour nourrir le skill buk.
+"""Collect YouTube videos and their transcripts to feed the buk skill.
 
-  python3 research/scripts/harvest.py list            # catalogue les vidéos (index.json)
-  python3 research/scripts/harvest.py fetch -n 5      # transcrit les 5 vidéos les plus utiles
-  python3 research/scripts/harvest.py status          # résumé du catalogue
-  python3 research/scripts/harvest.py skip <id> "raison"
+  python3 research/scripts/harvest.py list            # catalog the videos (index.json)
+  python3 research/scripts/harvest.py fetch -n 5      # transcribe the 5 most useful videos
+  python3 research/scripts/harvest.py status          # catalog summary
+  python3 research/scripts/harvest.py skip <id> "reason"
 
-`fetch` refuse de continuer si coverage.py déclare la recherche terminée (sauf --force) :
-c'est ce qui arrête la transcription une fois la matière suffisante.
+`fetch` refuses to go on if coverage.py declares the research done (unless --force):
+that is what stops transcription once there is enough material.
 
-Les transcripts vont dans research/transcripts/ (ignoré par git : ce sont les paroles des
-auteurs, on ne les redistribue pas). Seules les notes paraphrasées de research/notes/ sont
-versionnées.
+Transcripts go into research/transcripts/ (ignored by git: they are the authors' words, we
+do not redistribute them). Only the paraphrased notes in research/notes/ are versioned.
 
-Dépendances : yt-dlp, pyyaml (pip install -r requirements.txt)
+Dependencies: yt-dlp, pyyaml (pip install -r requirements.txt)
 """
 from __future__ import annotations
 
@@ -30,7 +29,7 @@ try:
     import yaml
     from yt_dlp import YoutubeDL
 except ImportError:  # pragma: no cover
-    sys.exit("Installer les dépendances : pip install -r requirements.txt  (yt-dlp, pyyaml)")
+    sys.exit("Install the dependencies: pip install -r requirements.txt  (yt-dlp, pyyaml)")
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.json"
@@ -94,8 +93,8 @@ def add_entry(idx, e, source, priority, themes, limits):
     title = e.get("title") or ""
     idx["videos"][vid] = {
         "id": vid, "title": title,
-        # En mode « flat », YouTube ne renvoie pas toujours la chaîne : on prend celle de la source.
-        "channel": e.get("channel") or e.get("uploader") or (source.split(":", 1)[1] if source.startswith("chaîne:") else ""),
+        # In "flat" mode YouTube does not always return the channel: take the one from the source.
+        "channel": e.get("channel") or e.get("uploader") or (source.split(":", 1)[1] if source.startswith("channel:") else ""),
         "url": f"https://www.youtube.com/watch?v={vid}", "duration_s": dur, "priority": priority,
         "sources": [source], "themes_guess": guess_themes(title, themes), "status": "pending",
     }
@@ -112,31 +111,31 @@ def cmd_list(args) -> int:
         if not url:
             url = resolve_channel(ch["name"])
             if not url:
-                print(f"  ! chaîne introuvable : {ch['name']}")
+                print(f"  ! channel not found: {ch['name']}")
                 continue
         idx["channels"][ch["name"]] = {"url": url, "resolved_by": "config" if ch.get("url") else "search"}
         with ydl({"playlistend": limits.get("videos_per_channel", 60)}) as y:
             info = y.extract_info(url.rstrip("/") + "/videos", download=False) or {}
-        n = sum(add_entry(idx, e, f"chaîne:{ch['name']}", ch.get("priority", 2), th, limits)
+        n = sum(add_entry(idx, e, f"channel:{ch['name']}", ch.get("priority", 2), th, limits)
                 for e in info.get("entries") or [])
         added += n
-        print(f"  {ch['name']}: +{n} vidéos ({url})")
+        print(f"  {ch['name']}: +{n} videos ({url})")
     for s in cfg.get("searches") or []:
         with ydl() as y:
             info = y.extract_info(f"ytsearch{limits.get('results_per_search', 15)}:{s['query']}", download=False) or {}
-        n = sum(add_entry(idx, e, f"recherche:{s['query']}", s.get("priority", 2), th, limits)
+        n = sum(add_entry(idx, e, f"search:{s['query']}", s.get("priority", 2), th, limits)
                 for e in info.get("entries") or [])
         added += n
-        print(f"  « {s['query']} »: +{n}")
+        print(f"  \"{s['query']}\": +{n}")
     save_index(idx)
-    print(f"{added} nouvelles vidéos, {len(idx['videos'])} au catalogue → {INDEX.relative_to(ROOT.parent)}")
+    print(f"{added} new videos, {len(idx['videos'])} in the catalog -> {INDEX.relative_to(ROOT.parent)}")
     return 0
 
 
 # --------------------------------------------------------------------------- fetch
 
 def vtt_to_text(vtt: str, chunk_s: int = 30) -> str:
-    """VTT (y compris sous-titres auto « roulants ») → texte horodaté par tranches."""
+    """VTT (including "rolling" auto subtitles) -> text timestamped in chunks."""
     out, seen, cur_t, buf = [], set(), None, []
 
     def ts(h, m, s):
@@ -172,7 +171,7 @@ def fetch_subs(vid: str, langs: list[str]) -> tuple[str | None, str | None]:
         with ydl(opts) as y:
             y.download([f"https://www.youtube.com/watch?v={vid}"])
         files = sorted(Path(tmp).glob(f"{vid}*.vtt"))
-        for lang in langs:  # préférence : sous-titres de la langue demandée, manuels puis auto
+        for lang in langs:  # preference: subtitles in the requested language, manual then auto
             for f in files:
                 if re.search(rf"\.{lang}(-orig)?\.vtt$", f.name):
                     return vtt_to_text(f.read_text(encoding="utf-8", errors="ignore")), lang
@@ -192,7 +191,7 @@ def unsaturated_themes() -> set[str]:
                        capture_output=True, text=True)
     try:
         data = json.loads(r.stdout)
-        return {k for k, v in data["themes"].items() if not v["sature"]}
+        return {k for k, v in data["themes"].items() if not v["saturated"]}
     except Exception:
         return set()
 
@@ -200,15 +199,15 @@ def unsaturated_themes() -> set[str]:
 def cmd_fetch(args) -> int:
     stop, msg = coverage_says_stop()
     if stop and not args.force:
-        print("Recherche terminée — on n'a plus besoin de transcrire.\n" + msg)
+        print("Research done: no more transcription needed.\n" + msg)
         return 0
     cfg = load_yaml("sources.yaml")
     langs = cfg.get("limits", {}).get("languages", ["fr", "en"])
     idx = load_index()
     need = unsaturated_themes()
-    for v in idx["videos"].values():  # rattrapage des chaînes manquantes
+    for v in idx["videos"].values():  # backfill missing channels
         if not v.get("channel"):
-            ch = [x.split(":", 1)[1] for x in v.get("sources", []) if x.startswith("chaîne:")]
+            ch = [x.split(":", 1)[1] for x in v.get("sources", []) if x.startswith("channel:")]
             v["channel"] = ch[0] if ch else ""
     pend = [v for v in idx["videos"].values() if v["status"] == "pending"]
     pend.sort(key=lambda v: (-len(set(v["themes_guess"]) & need) if need else 0, v["priority"],
@@ -221,19 +220,19 @@ def cmd_fetch(args) -> int:
         text, lang = fetch_subs(v["id"], langs)
         if not text or len(text) < 400:
             v["status"] = "no-transcript"
-            print(f"  - {v['id']} sans sous-titres exploitables : {v['title'][:60]}")
+            print(f"  - {v['id']} no usable subtitles: {v['title'][:60]}")
             continue
-        head = (f"---\nvideo_id: {v['id']}\ntitre: {json.dumps(v['title'], ensure_ascii=False)}\n"
-                f"chaine: {json.dumps(v['channel'], ensure_ascii=False)}\nurl: {v['url']}\nlangue: {lang}\n"
-                f"themes_devines: {json.dumps(v['themes_guess'], ensure_ascii=False)}\n"
-                f"recupere: {datetime.now(timezone.utc).isoformat(timespec='seconds')}\n---\n\n")
+        head = (f"---\nvideo_id: {v['id']}\ntitle: {json.dumps(v['title'], ensure_ascii=False)}\n"
+                f"channel: {json.dumps(v['channel'], ensure_ascii=False)}\nurl: {v['url']}\nlanguage: {lang}\n"
+                f"guessed_themes: {json.dumps(v['themes_guess'], ensure_ascii=False)}\n"
+                f"fetched: {datetime.now(timezone.utc).isoformat(timespec='seconds')}\n---\n\n")
         (TRANSCRIPTS / f"{v['id']}.md").write_text(head + text + "\n", encoding="utf-8")
         v["status"] = "transcribed"
         v["lang"] = lang
         done += 1
         print(f"  + {v['id']} [{lang}] {v['channel']} — {v['title'][:70]}")
     save_index(idx)
-    print(f"{done} transcript(s) prêts dans research/transcripts/ → lancer l'agent buk-transcript-miner.")
+    print(f"{done} transcript(s) ready in research/transcripts/ -> run the buk-transcript-miner agent.")
     return 0
 
 
@@ -242,7 +241,7 @@ def cmd_status(args) -> int:
     by = {}
     for v in idx["videos"].values():
         by[v["status"]] = by.get(v["status"], 0) + 1
-    print(json.dumps({"videos": len(idx["videos"]), "par_statut": by, "chaines": list(idx["channels"])},
+    print(json.dumps({"videos": len(idx["videos"]), "by_status": by, "channels": list(idx["channels"])},
                      ensure_ascii=False, indent=1))
     return 0
 
@@ -250,7 +249,7 @@ def cmd_status(args) -> int:
 def cmd_mark(args) -> int:
     idx = load_index()
     if args.id not in idx["videos"]:
-        sys.exit(f"{args.id} absent du catalogue")
+        sys.exit(f"{args.id} not in the catalog")
     idx["videos"][args.id]["status"] = args.status
     if args.reason:
         idx["videos"][args.id]["reason"] = args.reason
@@ -264,7 +263,7 @@ def main() -> int:
     sub.add_parser("list").set_defaults(fn=cmd_list)
     f = sub.add_parser("fetch")
     f.add_argument("-n", type=int, default=5)
-    f.add_argument("--force", action="store_true", help="transcrire même si la couverture est atteinte")
+    f.add_argument("--force", action="store_true", help="transcribe even if coverage is reached")
     f.set_defaults(fn=cmd_fetch)
     sub.add_parser("status").set_defaults(fn=cmd_status)
     for name, status in (("skip", "skipped"), ("noted", "noted")):

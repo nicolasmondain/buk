@@ -1,0 +1,203 @@
+{
+  "_doc": "Needle catalog. stroke_mm = preview thickness for liners. status: seed = not yet confirmed by the video research; sourced = confirmed (see references/SOURCES.md).",
+  "default_diameter": "0.35 mm (#12)",
+  "needles": {
+    "RL3": {
+      "name": "Round liner 3",
+      "family": "liner",
+      "stroke_mm": 0.6,
+      "taper": "LT",
+      "usage": "small details, pepper, highlights",
+      "status": "sourced",
+      "sources": [
+        "gHHSXoFWTMQ",
+        "fdVfV4WGc8U",
+        "zbMQZvx3NRY",
+        "wxNJTvEV0vE",
+        "pN5dt1BQLnE",
+        "O-5pjh6VDJs",
+        "tIQhfT3dc3w",
+        "moIwII7lRJ8",
+        "coB1ziHQcSo"
+      ]
+    },
+    "RL5": {
+      "name": "Round liner 5",
+      "family": "liner",
+      "stroke_mm": 0.8,
+      "taper": "LT",
+      "usage": "details, white highlights",
+      "status": "sourced",
+      "sources": [
+        "pN5dt1BQLnE",
+        "O-5pjh6VDJs",
+        "tIQhfT3dc3w",
+        "moIwII7lRJ8",
+        "coB1ziHQcSo"
+      ]
+    },
+    "RL7": {
+      "name": "Round liner 7",
+      "family": "liner",
+      "stroke_mm": 1.0,
+      "taper": "LT",
+      "usage": "inner lines",
+      "status": "sourced",
+      "sources": [
+        "pN5dt1BQLnE",
+        "O-5pjh6VDJs",
+        "gHHSXoFWTMQ",
+        "fdVfV4WGc8U",
+        "zbMQZvx3NRY",
+        "wxNJTvEV0vE"
+      ]
+    },
+    "RL9": {
+      "name": "Round liner 9",
+      "family": "liner",
+      "stroke_mm": 1.2,
+      "taper": "LT",
+      "usage": "outline (pieces < 8 cm), main lines; the easiest liner to start with (fine enough to go in, wide enough to hold)",
+      "status": "sourced",
+      "sources": [
+        "tIQhfT3dc3w",
+        "moIwII7lRJ8",
+        "coB1ziHQcSo",
+        "9GNnNd9dVxM",
+        "CsAH6Z2eaQE",
+        "TXg915oDEi0"
+      ]
+    },
+    "RL11": {
+      "name": "Round liner 11",
+      "family": "liner",
+      "stroke_mm": 1.4,
+      "taper": "LT",
+      "usage": "standard outer outline",
+      "status": "seed"
+    },
+    "RL14": {
+      "name": "Round liner 14",
+      "family": "liner",
+      "stroke_mm": 1.7,
+      "taper": "LT",
+      "usage": "outer outline of large pieces",
+      "status": "seed"
+    },
+    "RS5": {
+      "name": "Round shader 5",
+      "family": "shader",
+      "taper": "MT",
+      "usage": "very small zones, highlights",
+      "status": "seed",
+      "sources": [
+        "tIQhfT3dc3w",
+        "moIwII7lRJ8",
+        "coB1ziHQcSo"
+      ]
+    },
+    "RS7": {
+      "name": "Round shader 7",
+      "family": "shader",
+      "taper": "MT",
+      "usage": "whip and filling small zones, pepper",
+      "status": "seed"
+    },
+    "RS9": {
+      "name": "Round shader 9",
+      "family": "shader",
+      "taper": "MT",
+      "usage": "filling small zones, corners",
+      "status": "sourced",
+      "sources": [
+        "20OjhHOgb5o",
+        "t6441XZbolc",
+        "WqZ9V8FZPVc",
+        "9GNnNd9dVxM",
+        "CsAH6Z2eaQE",
+        "TXg915oDEi0"
+      ]
+    },
+    "RM5": {
+      "name": "Round magnum 5",
+      "family": "magnum",
+      "taper": "MT",
+      "usage": "whip in narrow zones",
+      "status": "seed"
+    },
+    "RM7": {
+      "name": "Round magnum 7",
+      "family": "magnum",
+      "taper": "MT",
+      "usage": "whip in small zones",
+      "status": "seed"
+    },
+    "RM9": {
+      "name": "Round magnum 9",
+      "family": "magnum",
+      "taper": "MT",
+      "usage": "standard whip, red in small zones",
+      "status": "seed",
+      "sources": [
+        "tIQhfT3dc3w",
+        "moIwII7lRJ8",
+        "coB1ziHQcSo"
+      ]
+    },
+    "RM11": {
+      "name": "Round magnum 11",
+      "family": "magnum",
+      "taper": "MT",
+      "usage": "solid red, whip in large zones",
+      "status": "seed"
+    },
+    "RM13": {
+      "name": "Round magnum 13",
+      "family": "magnum",
+      "taper": "MT",
+      "usage": "solid black, medium to large",
+      "status": "seed"
+    },
+    "RM15": {
+      "name": "Round magnum 15",
+      "family": "magnum",
+      "taper": "MT",
+      "usage": "large solid areas",
+      "status": "seed",
+      "sources": [
+        "tIQhfT3dc3w",
+        "moIwII7lRJ8",
+        "coB1ziHQcSo"
+      ]
+    },
+    "M7": {
+      "name": "Flat magnum 7",
+      "family": "magnum",
+      "taper": "MT",
+      "usage": "black fill",
+      "status": "seed"
+    },
+    "M9": {
+      "name": "Flat magnum 9",
+      "family": "magnum",
+      "taper": "MT",
+      "usage": "black fill",
+      "status": "seed"
+    },
+    "M13": {
+      "name": "Flat magnum 13",
+      "family": "magnum",
+      "taper": "MT",
+      "usage": "fast black fill",
+      "status": "seed"
+    },
+    "M15": {
+      "name": "Flat magnum 15",
+      "family": "magnum",
+      "taper": "MT",
+      "usage": "very large black areas",
+      "status": "seed"
+    }
+  },
+  "_starter_kit": "Cited starter kit: RL3 or RL5, RL9, RM9, RM15, RS5, all 0.35 mm, liners in long taper, magnums in standard taper."
+}

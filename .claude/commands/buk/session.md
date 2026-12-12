@@ -1,0 +1,16 @@
+---
+description: Guides a tattoo session step by step from a flash's stencils
+argument-hint: "<flash name>"
+---
+
+Flash: $ARGUMENTS
+
+Use the **buk** agent. Read `skills/buk/references/SAFETY.md` and
+`skills/buk/references/SESSION.md`, then `flashes/<name>/stencils/sequence.json` (generate the stencils
+first if they do not exist).
+
+Guide **one step at a time** and wait for the person's confirmation before the next one:
+station → skin and stencil → each step of `sequence.json` in order → end of session and aftercare.
+At each needle step, give: stencil, needle, ink, setting for their machine, motion,
+success criterion, what to do if it goes wrong (from `skills/buk/assets/techniques.json`).
+Clearly flag the values still at status "seed".

@@ -1,43 +1,43 @@
 ---
 video_id: 9GNnNd9dVxM
-titre: "Tattoo Wiping Technique for Beginners | Keep Your Stencil Clean"
-chaine: "Daniel Yuck"
+title: "Tattoo Wiping Technique for Beginners | Keep Your Stencil Clean"
+channel: "Daniel Yuck"
 url: https://www.youtube.com/watch?v=9GNnNd9dVxM
-langue: en
-note_le: 2026-11-05
-pertinence: moyenne
-themes: [stencil, lining, reglages-machine]
+language: en
+noted_on: 2026-11-05
+relevance: medium
+themes: [stencil, lining, machine-settings]
 claims:
   - theme: stencil
-    claim: "Pendant le tatouage, tamponner l'excédent d'encre avec un papier absorbant plutôt que frotter : le stencil reste lisible et les zones voisines ne se tachent pas."
-    valeurs: {}
+    claim: "While tattooing, dab excess ink with paper towel instead of rubbing: the stencil stays readable and nearby areas do not smudge."
+    values: {}
     t: "03:07"
-    accord: nuance
-    nouveau: true
+    agreement: nuances
+    new: true
   - theme: stencil
-    claim: "Chaque essuyage frotté sur peau humaine éclaircit un peu plus le stencil ; le tamponnement après chaque passage laisse le dépôt et le calque en place."
-    valeurs: {}
+    claim: "Each rubbing wipe on human skin fades the stencil a bit more; dabbing after each pass leaves the deposit and the stencil in place."
+    values: {}
     t: "04:42"
-    accord: nuance
-    nouveau: false
+    agreement: nuances
+    new: false
   - theme: stencil
-    claim: "Frotter sert surtout quand le stencil n'est plus utile dans la zone déjà tatouée ; on choisit tamponner ou essuyer avec l'expérience."
-    valeurs: {}
+    claim: "Rubbing is mainly for when the stencil is no longer needed in the already tattooed area; choosing dab or wipe comes with experience."
+    values: {}
     t: "05:13"
-    accord: nouveau
-    nouveau: true
+    agreement: new
+    new: true
   - theme: lining
-    claim: "Frotter fort abîme la peau et déchire peu à peu les dépôts d'encre, ce qui modifie le rendu du trait ; essuyer sans pression, en laissant glisser le papier sur une fine couche de pommade."
-    valeurs: {}
+    claim: "Hard rubbing damages skin and gradually tears ink deposits, changing how the line looks; wipe without pressure, letting the paper glide on a thin ointment layer."
+    values: {}
     t: "06:19"
-    accord: nouveau
-    nouveau: true
-  - theme: reglages-machine
-    claim: "Exemple de démonstration sur peau synthétique : ligne avec un 9 round shader autour de 6 V, main accordée à la tension, un peu de pommade avant de tirer le trait de A à B."
-    valeurs: {aiguille: "9RS", tension_v: 6, technique: lining}
+    agreement: new
+    new: true
+  - theme: machine-settings
+    claim: "Demo example on synthetic skin: lining with a 9 round shader at about 6 V, hand speed matched to voltage, a little ointment before pulling the line from A to B."
+    values: {needle: "9RS", voltage: 6, technique: lining}
     t: "02:05"
-    accord: nouveau
-    nouveau: false
+    agreement: new
+    new: false
 ---
 
-Vidéo pédagogique (démo sur peau synthétique, matériel moderne sans-fil) centrée sur le geste d'essuyage : tamponner d'abord, frotter légèrement seulement quand le stencil n'est plus nécessaire. Principe transposable à l'old school (stencil à préserver). Contredit en nuance la consigne « essuyer souvent » de TECHNIQUES.md ; aucun réglage utile au-delà de l'exemple à 6 V.
+Teaching video (demo on synthetic skin, modern wireless gear) focused on the wiping motion: dab first, rub lightly only once the stencil is no longer needed. The principle transfers to old school (stencil to preserve). Mildly contradicts the "wipe often" guidance in TECHNIQUES.md; no useful setting beyond the 6 V example.

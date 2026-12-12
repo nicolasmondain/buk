@@ -1,6 +1,6 @@
-"""Bibliothèque commune buk : lecture du SVG au contrat buk, géométrie approchée, données.
+"""Shared buk library: reading SVGs under the buk contract, approximate geometry, data.
 
-Aucune dépendance hors bibliothèque standard Python (>= 3.9).
+No dependencies beyond the Python standard library (>= 3.9).
 """
 from __future__ import annotations
 
@@ -20,12 +20,12 @@ HERE = Path(__file__).resolve().parent
 ASSETS = HERE.parent / "assets"
 
 PALETTE = {
-    "noir": "#111111",
-    "rouge": "#C1121F",
-    "blanc": "#FFFFFF",
-    "peau": "#F1D3B3",
+    "black": "#111111",
+    "red": "#C1121F",
+    "white": "#FFFFFF",
+    "skin": "#F1D3B3",
 }
-INKS = ("noir", "rouge", "blanc")
+INKS = ("black", "red", "white")
 SHAPES = ("path", "circle", "ellipse", "polygon", "polyline", "line", "rect")
 
 
@@ -39,10 +39,10 @@ def load_json(name: str) -> dict:
 
 
 def load_data() -> tuple[dict, dict]:
-    return load_json("techniques.json")["techniques"], load_json("aiguilles.json")["aiguilles"]
+    return load_json("techniques.json")["techniques"], load_json("needles.json")["needles"]
 
 
-# --------------------------------------------------------------------------- géométrie
+# --------------------------------------------------------------------------- geometry
 
 _TOKEN = re.compile(r"[MmLlHhVvCcSsQqTtAaZz]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
 _ARITY = {"M": 2, "L": 2, "T": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "A": 7, "Z": 0}
@@ -61,7 +61,7 @@ def _bez(p0, p1, p2, p3, steps=8):
 
 
 def path_subpaths(d: str) -> tuple[list[list[tuple[float, float]]], list[bool]]:
-    """Échantillonne un attribut `d` en polylignes. Renvoie (sous-chemins, fermé?)."""
+    """Sample a `d` attribute into polylines. Returns (subpaths, closed?)."""
     toks = _TOKEN.findall(d or "")
     subs: list[list[tuple[float, float]]] = []
     closed: list[bool] = []
@@ -83,7 +83,7 @@ def path_subpaths(d: str) -> tuple[list[list[tuple[float, float]]], list[bool]]:
                 last_ctrl = None
                 continue
         if cmd is None:
-            raise ValueError("chemin sans commande initiale")
+            raise ValueError("path without an initial command")
         n = _ARITY[cmd.upper()]
         vals = [float(v) for v in toks[i:i + n]]
         if len(vals) < n:
@@ -97,7 +97,7 @@ def path_subpaths(d: str) -> tuple[list[list[tuple[float, float]]], list[bool]]:
             start = cur
             subs.append([cur])
             closed.append(False)
-            cmd = "l" if rel else "L"  # coordonnées suivantes implicites = lineto
+            cmd = "l" if rel else "L"  # following implicit coordinates = lineto
             last_ctrl = None
             continue
         if not subs:
@@ -141,7 +141,7 @@ def _f(el, name, default=0.0):
 
 
 def shape_polygons(el: ET.Element) -> tuple[list[list[tuple[float, float]]], bool]:
-    """Polygones approchés d'une forme SVG et indicateur « fermée »."""
+    """Approximate polygons of an SVG shape and a "closed" flag."""
     t = tag(el)
     if t == "path":
         subs, closed = path_subpaths(el.get("d", ""))
@@ -170,7 +170,7 @@ def poly_area(pts) -> float:
 
 
 def inside(pt, polys) -> bool:
-    """Règle pair-impair sur l'ensemble des sous-polygones (gère les trous)."""
+    """Even-odd rule over all sub-polygons (handles holes)."""
     x, y = pt
     c = False
     for poly in polys:
@@ -189,7 +189,7 @@ def _seg_dist(p, a, b):
 
 
 def label_point(polys) -> tuple[float, float, float]:
-    """Point intérieur le plus éloigné des bords (recherche sur grille). Renvoie (x, y, marge)."""
+    """Interior point farthest from the edges (grid search). Returns (x, y, margin)."""
     pts = [p for poly in polys for p in poly]
     if not pts:
         return 0, 0, 0
@@ -271,7 +271,7 @@ def load_design(path: str | Path) -> Design:
             order = 0
         dirv = g.get("data-direction")
         d.layers.append(Layer(
-            el=g, id=g.get("id", f"couche{len(d.layers) + 1}"),
+            el=g, id=g.get("id", f"layer{len(d.layers) + 1}"),
             kind=g.get("data-buk-kind", ""), technique=g.get("data-technique", ""),
             needle=g.get("data-needle", ""), ink=g.get("data-ink", ""), order=order,
             direction=float(dirv) if dirv not in (None, "") else None,
@@ -280,14 +280,14 @@ def load_design(path: str | Path) -> Design:
 
 
 def coverage(d: "Design", step: float = 0.8) -> dict[str, float]:
-    """Proportions visibles (%) par échantillonnage : la zone la plus haute dans le document gagne.
+    """Visible proportions (%) by sampling: the zone highest in the document wins.
 
-    Base = points couverts par une zone ou intérieurs à un contour bold-line fermé.
-    Catégories : noir (solid-black), ombrage (whip, pepper), rouge, blanc, peau.
+    Base = points covered by a zone or inside a closed bold-line outline.
+    Categories: black (solid-black), shading (whip, pepper), red, white, skin.
     """
-    cat_of = {"solid-black": "noir", "whip": "ombrage", "pepper": "ombrage",
-              "solid-red": "rouge", "highlight-white": "blanc"}
-    zones = []   # (catégorie, polys, bbox) dans l'ordre d'empilement
+    cat_of = {"solid-black": "black", "whip": "shading", "pepper": "shading",
+              "solid-red": "red", "highlight-white": "white"}
+    zones = []   # (category, polys, bbox) in stacking order
     outlines = []
     for L in d.layers:
         for el in L.shapes:
@@ -300,7 +300,7 @@ def coverage(d: "Design", step: float = 0.8) -> dict[str, float]:
                 zones.append((cat_of[L.technique], polys, bb))
             elif L.technique == "bold-line":
                 outlines.append((polys, bb))
-    counts = {"noir": 0, "ombrage": 0, "rouge": 0, "blanc": 0, "peau": 0}
+    counts = {"black": 0, "shading": 0, "red": 0, "white": 0, "skin": 0}
     vx, vy, vw, vh = d.viewbox
     y = vy + step / 2
     while y < vy + vh:
@@ -313,7 +313,7 @@ def coverage(d: "Design", step: float = 0.8) -> dict[str, float]:
                     break
             if hit is None and any(bb[0] <= x <= bb[2] and bb[1] <= y <= bb[3] and inside((x, y), polys)
                                    for polys, bb in outlines):
-                hit = "peau"
+                hit = "skin"
             if hit:
                 counts[hit] += 1
             x += step

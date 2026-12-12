@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Mesure si la recherche vidéo a réuni assez de matière, et décide s'il faut continuer.
+"""Measure whether the video research has gathered enough material, and decide whether to go on.
 
-  python3 research/scripts/coverage.py           # tableau + écrit research/coverage.md
-  python3 research/scripts/coverage.py --json    # sortie machine
-  python3 research/scripts/coverage.py --quiet   # une ligne
+  python3 research/scripts/coverage.py           # table + writes research/coverage.md
+  python3 research/scripts/coverage.py --json    # machine output
+  python3 research/scripts/coverage.py --quiet   # one line
 
-Code de sortie : 0 = assez de matière (arrêter la transcription), 2 = continuer.
-Les notes dont le nom commence par « _ » (exemples) sont ignorées.
+Exit code: 0 = enough material (stop transcribing), 2 = continue.
+Notes whose name starts with "_" (examples) are ignored.
 """
 from __future__ import annotations
 
@@ -30,8 +30,8 @@ def read_note(path: Path) -> dict | None:
     try:
         _, fm, _ = text.split("---", 2)
         data = yaml.safe_load(fm) or {}
-    except Exception as exc:  # note mal formée : signalée, pas bloquante
-        print(f"  ! note illisible {path.name}: {exc}", file=sys.stderr)
+    except Exception as exc:  # malformed note: reported, not blocking
+        print(f"  ! unreadable note {path.name}: {exc}", file=sys.stderr)
         return None
     data["_file"] = path.name
     return data
@@ -40,14 +40,14 @@ def read_note(path: Path) -> dict | None:
 def load_notes(notes_dir: Path) -> list[dict]:
     notes = [read_note(p) for p in sorted(notes_dir.glob("*.md")) if not p.name.startswith("_")]
     notes = [n for n in notes if n]
-    notes.sort(key=lambda n: str(n.get("note_le", "")) + n["_file"])
+    notes.sort(key=lambda n: str(n.get("noted_on", "")) + n["_file"])
     return notes
 
 
 def compute(notes: list[dict], cfg: dict) -> dict:
     stop = cfg["stop"]
     themes = {k: {"required": bool(v.get("required")), "videos": set(), "channels": set(), "claims": 0,
-                  "accords": {"confirme": 0, "nuance": 0, "contredit": 0, "nouveau": 0}}
+                  "agreements": {"confirms": 0, "nuances": 0, "contradicts": 0, "new": 0}}
               for k, v in cfg["themes"].items()}
     unknown = set()
     for n in notes:
@@ -58,42 +58,42 @@ def compute(notes: list[dict], cfg: dict) -> dict:
                 continue
             t = themes[th]
             t["videos"].add(n.get("video_id"))
-            if n.get("chaine"):  # une chaîne inconnue ne compte pas comme chaîne distincte
-                t["channels"].add(n.get("chaine"))
+            if n.get("channel"):  # an unknown channel does not count as a distinct channel
+                t["channels"].add(n.get("channel"))
             t["claims"] += 1
-            acc = c.get("accord")
-            if acc in t["accords"]:
-                t["accords"][acc] += 1
+            acc = c.get("agreement")
+            if acc in t["agreements"]:
+                t["agreements"][acc] += 1
     out_t = {}
     for k, t in themes.items():
         sat = len(t["videos"]) >= stop["min_videos"] and len(t["channels"]) >= stop["min_channels"]
-        out_t[k] = {"required": t["required"], "videos": len(t["videos"]), "chaines": len(t["channels"]),
-                    "claims": t["claims"], "accords": t["accords"], "sature": sat}
+        out_t[k] = {"required": t["required"], "videos": len(t["videos"]), "channels": len(t["channels"]),
+                    "claims": t["claims"], "agreements": t["agreements"], "saturated": sat}
     recent = notes[-stop["window"]:]
     rc = [c for n in recent for c in (n.get("claims") or [])]
-    novelty = (sum(1 for c in rc if c.get("nouveau")) / len(rc)) if rc else 1.0
+    novelty = (sum(1 for c in rc if c.get("new")) / len(rc)) if rc else 1.0
     req = [k for k, v in out_t.items() if v["required"]]
-    all_sat = all(out_t[k]["sature"] for k in req)
+    all_sat = all(out_t[k]["saturated"] for k in req)
     dried = len(notes) >= stop["window"] and novelty < stop["novelty_threshold"]
     capped = len(notes) >= stop.get("max_videos", 10**9)
-    reason = ("tous les thèmes requis sont saturés" if all_sat else
-              f"nouveauté tarie ({novelty:.0%} sur les {stop['window']} dernières notes)" if dried else
-              f"plafond de {stop['max_videos']} vidéos atteint" if capped else None)
-    return {"notes": len(notes), "nouveaute_recente": round(novelty, 3), "arreter": bool(reason),
-            "raison": reason, "themes": out_t, "themes_inconnus": sorted(unknown),
-            "manquants": [k for k in req if not out_t[k]["sature"]]}
+    reason = ("all required themes are saturated" if all_sat else
+              f"novelty dried up ({novelty:.0%} over the last {stop['window']} notes)" if dried else
+              f"cap of {stop['max_videos']} videos reached" if capped else None)
+    return {"notes": len(notes), "recent_novelty": round(novelty, 3), "stop": bool(reason),
+            "reason": reason, "themes": out_t, "unknown_themes": sorted(unknown),
+            "missing": [k for k in req if not out_t[k]["saturated"]]}
 
 
 def report_md(r: dict) -> str:
     rows = "\n".join(
-        f"| {k} | {'oui' if v['required'] else 'non'} | {v['videos']} | {v['chaines']} | {v['claims']} | "
-        f"{v['accords']['confirme']}/{v['accords']['nuance']}/{v['accords']['contredit']}/{v['accords']['nouveau']} | "
-        f"{'✅' if v['sature'] else '…'} |" for k, v in r["themes"].items())
-    verdict = (f"**Arrêter la transcription** : {r['raison']}." if r["arreter"] else
-               f"**Continuer** — thèmes requis non saturés : {', '.join(r['manquants']) or '—'}.")
-    return (f"# Couverture de la recherche\n\n_Généré par coverage.py — ne pas éditer._\n\n"
-            f"{r['notes']} notes · nouveauté récente {r['nouveaute_recente']:.0%}\n\n{verdict}\n\n"
-            f"| Thème | Requis | Vidéos | Chaînes | Affirmations | conf./nuance/contre/nouv. | Saturé |\n"
+        f"| {k} | {'yes' if v['required'] else 'no'} | {v['videos']} | {v['channels']} | {v['claims']} | "
+        f"{v['agreements']['confirms']}/{v['agreements']['nuances']}/{v['agreements']['contradicts']}/{v['agreements']['new']} | "
+        f"{'✅' if v['saturated'] else '…'} |" for k, v in r["themes"].items())
+    verdict = (f"**Stop transcribing**: {r['reason']}." if r["stop"] else
+               f"**Continue**: required themes not saturated: {', '.join(r['missing']) or '-'}.")
+    return (f"# Research coverage\n\n_Generated by coverage.py, do not edit._\n\n"
+            f"{r['notes']} notes · recent novelty {r['recent_novelty']:.0%}\n\n{verdict}\n\n"
+            f"| Theme | Required | Videos | Channels | Claims | conf./nuance/contra./new | Saturated |\n"
             f"|---|---|---|---|---|---|---|\n{rows}\n")
 
 
@@ -110,13 +110,13 @@ def main() -> int:
     if a.json:
         print(json.dumps(r, ensure_ascii=False, indent=1))
     elif a.quiet:
-        print(("STOP — " + r["raison"]) if r["arreter"] else f"CONTINUER — manquants : {', '.join(r['manquants'])}")
+        print(("STOP: " + r["reason"]) if r["stop"] else f"CONTINUE: missing: {', '.join(r['missing'])}")
     else:
         md = report_md(r)
         print(md)
         if Path(a.notes) == ROOT / "notes":
             (ROOT / "coverage.md").write_text(md, encoding="utf-8")
-    return 0 if r["arreter"] else 2
+    return 0 if r["stop"] else 2
 
 
 if __name__ == "__main__":

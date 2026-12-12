@@ -1,8 +1,8 @@
-# Préférences de la personne
+# The person's preferences
 
-Goûts propres à la personne qui utilise buk, appris au fil des séances. buk lit ce fichier avant
-chaque dessin et l'enrichit quand la personne corrige un choix (une ligne par leçon, datée).
-Ce qui vaut pour tout le monde va plutôt dans `DESIGN_OLD_SCHOOL.md` ou `motifs/`.
+Tastes specific to the person using buk, learned over the sessions. buk reads this file before
+every drawing and adds to it when the person corrects a choice (one line per lesson, dated).
+What applies to everyone goes in `OLD_SCHOOL_DESIGN.md` or `motifs/` instead.
 
-| Date | Leçon | Contexte |
+| Date | Lesson | Context |
 |---|---|---|

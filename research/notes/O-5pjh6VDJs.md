@@ -1,31 +1,31 @@
 ---
 video_id: O-5pjh6VDJs
-titre: "Tattoo Practice Skins! Performance Testing Lining, Shading Colour Packing & More! Which One Wins?"
-chaine: "Jono Smith"
+title: "Tattoo Practice Skins! Performance Testing Lining, Shading Colour Packing & More! Which One Wins?"
+channel: "Jono Smith"
 url: https://www.youtube.com/watch?v=O-5pjh6VDJs
-langue: en
-note_le: 2026-11-05
-pertinence: faible
-themes: [stencil, stretch-prise]
+language: en
+noted_on: 2026-11-05
+relevance: low
+themes: [stencil, stretch-grip]
 claims:
   - theme: stencil
-    claim: "Sur peau d'entraînement, dégraisser à l'alcool avant le stencil, appliquer la solution de transfert, puis presser uniformément ; des fentes dans le papier l'aident à épouser une surface courbe."
-    valeurs: {}
+    claim: "On practice skin, degrease with alcohol before the stencil, apply transfer solution, then press evenly; slits in the paper help it follow a curved surface."
+    values: {}
     t: "01:31"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: stencil
-    claim: "Un stencil laissé sécher longtemps sur peau synthétique ne s'efface plus au frottement ; un peu d'eau de Javel dessus quelques heures le retire. Réservé aux supports d'entraînement, jamais à la peau humaine."
-    valeurs: {}
+    claim: "A stencil left to dry a long time on synthetic skin no longer rubs off; a little bleach left on for a few hours removes it. Practice surfaces only, never human skin."
+    values: {}
     t: "11:17"
-    accord: nouveau
-    nouveau: true
-  - theme: stretch-prise
-    claim: "Une peau d'entraînement qui s'étire permet de s'habituer à tendre avec la main libre ; les supports rigides font oublier ce réflexe."
-    valeurs: {}
+    agreement: new
+    new: true
+  - theme: stretch-grip
+    claim: "A practice skin that stretches builds the habit of stretching with the free hand; rigid surfaces make you forget that reflex."
+    values: {}
     t: "18:26"
-    accord: nouveau
-    nouveau: true
+    agreement: new
+    new: true
 ---
 
-Comparatif de cinq supports d'entraînement (orange, peau bon marché en ligne, couenne de porc, tapis type pin-up, peau synthétique premium). Peu utile pour l'old school : aucun réglage ni geste de style. Retenir seulement le support élastique pour apprendre le stretch, le stencil sur support d'entraînement, et l'avertissement que la couenne use les aiguilles et force la machine.
+Comparison of five practice surfaces (orange, cheap online skin, pig skin, pin-up style mat, premium synthetic skin). Of little use for old school: no settings or style motion. Keep only the stretchy surface for learning the stretch, stenciling on practice surfaces, and the warning that pig skin wears needles and strains the machine.

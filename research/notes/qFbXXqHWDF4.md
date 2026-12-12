@@ -1,73 +1,73 @@
 ---
 video_id: qFbXXqHWDF4
-titre: "HOW TO SET UP TATTOO STATION - STEP BY STEP"
-chaine: "Ben Fisher"
+title: "HOW TO SET UP TATTOO STATION - STEP BY STEP"
+channel: "Ben Fisher"
 url: https://www.youtube.com/watch?v=qFbXXqHWDF4
-langue: en
-note_le: 2026-11-05
-pertinence: moyenne
-themes: [hygiene, ordre-seance]
+language: en
+noted_on: 2026-11-05
+relevance: medium
+themes: [hygiene, session-order]
 claims:
   - theme: hygiene
-    claim: "Avant le montage : lavage des mains jusqu'aux coudes, puis gants dès qu'on touche quoi que ce soit dans la zone de travail, y compris pendant l'installation."
-    valeurs: {}
+    claim: "Before setup: wash hands up to the elbows, then gloves as soon as you touch anything in the work area, including during setup."
+    values: {}
     t: "01:33"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: hygiene
-    claim: "Recouvrir le plan de travail de film ou d'aluminium : surface plus propre et démontage final plus rapide, tout part en déchets cliniques."
-    valeurs: {}
+    claim: "Cover the work surface with film or foil: cleaner surface and faster teardown, everything goes into clinical waste."
+    values: {}
     t: "03:08"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: hygiene
-    claim: "Mettre l'alimentation sous sac plastique et gainer le câble et l'arrière de la machine pour éviter la contamination croisée, en plus du nettoyage final."
-    valeurs: {}
+    claim: "Bag the power supply and sleeve the cord and the back of the machine to avoid cross-contamination, on top of the final cleaning."
+    values: {}
     t: "03:39"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: hygiene
-    claim: "Le flacon de rinçage est lui aussi couvert d'un sac ; la solution est du savon vert concentré, l'auteur y ajoute un antiseptique pour calmer la rougeur."
-    valeurs: {}
+    claim: "The rinse bottle is bagged too; the solution is concentrated green soap, and the author adds an antiseptic to calm redness."
+    values: {}
     t: "04:10"
-    accord: nuance
-    nouveau: false
-  - theme: stretch-prise
-    claim: "Enrouler le corps de la machine d'un ruban de grip épaissit la prise, évite que la main glisse et amortit presque toutes les vibrations, utile contre la fatigue ou le tremblement."
-    valeurs: {}
+    agreement: nuances
+    new: false
+  - theme: stretch-grip
+    claim: "Wrapping the machine body in grip tape thickens the grip, stops the hand slipping and damps almost all vibration, useful against fatigue or tremor."
+    values: {}
     t: "05:13"
-    accord: nouveau
-    nouveau: true
-  - theme: ordre-seance
-    claim: "Préparer le poste avant l'arrivée du client ; aiguilles et encres restent scellées, on les ouvre devant le client pour le rassurer sur le neuf et le stérile."
-    valeurs: {}
+    agreement: new
+    new: true
+  - theme: session-order
+    claim: "Set up the station before the client arrives; needles and inks stay sealed and are opened in front of the client to reassure them they are new and sterile."
+    values: {}
     t: "08:50"
-    accord: confirme
-    nouveau: false
-  - theme: noir-plein
-    claim: "Pour chaque encre, un godet fixé au plan par une pointe de vaseline ; deux godets d'eau séparés, un pour les noirs, l'autre pour les clairs, sinon le blanc se grise."
-    valeurs: {}
+    agreement: confirms
+    new: false
+  - theme: solid-black
+    claim: "One cap per ink, stuck to the surface with a dab of petroleum jelly; two separate water cups, one for blacks, one for lights, otherwise white turns gray."
+    values: {}
     t: "07:17"
-    accord: nuance
-    nouveau: true
-  - theme: ordre-seance
-    claim: "Ordre : raser et nettoyer la peau, poser le stencil, ranger ce qui devient inutile (ciseaux, rasoir, alcool), ouvrir les aiguilles, verser les encres ; le blanc se verse tard pour ne pas rester inutilisé."
-    valeurs: {}
+    agreement: nuances
+    new: true
+  - theme: session-order
+    claim: "Order: shave and clean the skin, apply the stencil, put away what is no longer needed (scissors, razor, alcohol), open needles, pour inks; white is poured late so it is not wasted."
+    values: {}
     t: "09:21"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: hygiene
-    claim: "Après avoir piqué, tout le poste est contaminé, gants compris : pour reprendre un flacon ou un mouchoir propre, retirer les gants, se laver les mains, remettre des gants neufs sans toucher le poste."
-    valeurs: {}
+    claim: "Once tattooing starts, the whole station is contaminated, gloves included: to grab a clean bottle or tissue, remove gloves, wash hands, put on new gloves without touching the station."
+    values: {}
     t: "10:25"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: hygiene
-    claim: "Démontage : gants neufs, aiguilles au collecteur de tranchants, retirer sacs et films, rincer les godets dans un évier dédié, puis désinfecter tout le poste, le lit et l'accoudoir."
-    valeurs: {}
+    claim: "Teardown: new gloves, needles into the sharps container, remove bags and film, rinse caps in a dedicated sink, then disinfect the whole station, bed and armrest."
+    values: {}
     t: "10:58"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
 ---
 
-Vidéo de routine de montage et de démontage du poste, orientée noir et gris réaliste mais largement transposable. Confirme la chaîne propre/sale des références ; apporte surtout le ruban de grip contre vibrations et la séparation des eaux de rinçage. Aucune valeur de réglage ; le rouge n'est pas traité.
+Routine for setting up and tearing down the station, aimed at realistic black and gray but largely transferable. Confirms the clean/dirty chain in the references; mainly adds grip tape against vibration and separate rinse waters. No setting values; red is not covered.

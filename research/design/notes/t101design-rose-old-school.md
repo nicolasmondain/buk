@@ -3,50 +3,50 @@ image: t101design-rose-old-school.jpg
 source: https://tattooing101.com/learn/techniques/design/
 motif: rose
 support: flash
-mesures: {noir: 12.3, rouge: 3.2, clair: 45.5, autre: 39.0, trait_mediane_pct: 0.37}
+measurements: {black: 12.3, red: 3.2, light: 45.5, other: 39.0, line_median_pct: 0.37}
 ---
-Photo d'un flash peint posé sur un tapis de découpe (perspective, flou, fond à damier) : les
-mesures sont faussées (le damier gris compte en « autre » et en noir, médiane des traits
-non significative, décentrage du noir dû à la main et au tapis). Lisible pour l'analyse visuelle
-seulement.
+Photo of a painted flash lying on a cutting mat (perspective, blur, checkered background): the
+measurements are skewed (the gray checkerboard counts as "other" and as black, line median
+not significant, black off-center due to the hand and the mat). Readable for visual analysis
+only.
 
 ## Construction
-Rose de 3/4 haut, plus large que haute, encadrée d'un filet noir. Corolle : quatre à cinq grands
-pétales extérieurs aux bords arrondis, deux pétales avant qui se rejoignent au centre bas par un
-pli vertical, une coupe ouverte en haut montrant des petits pétales intérieurs en écailles
-(plusieurs petites arches empilées) plutôt qu'une spirale. Tige courte qui descend en bas à
-droite, terminée par un bout tranché ; une vrille spiralée part de la base. Cinq feuilles
-réparties autour (deux en haut en paire, une à gauche, deux à droite), orientées en rayons vers
-l'extérieur. Trois traits de mouvement courts à droite, purement décoratifs.
+Rose from a high 3/4, wider than tall, framed by a black border. Corolla: four to five large
+outer petals with rounded edges, two front petals meeting at the bottom center in a
+vertical fold, a cup open at the top showing small scale-like inner petals
+(several small stacked arches) rather than a spiral. Short stem going down to the bottom
+right, ending in a cut tip; a spiral tendril starts from the base. Five leaves
+spread around (two at the top as a pair, one on the left, two on the right), pointing outward like rays.
+Three short motion lines on the right, purely decorative.
 
-## Hiérarchie des traits
-Contour fin et régulier sur la fleur (flash peint au pinceau, pas encore la largeur tatouée) ;
-pas de pli dans les grands pétales extérieurs, détail concentré dans la coupe. Cadre noir épais
-autour de la planche.
+## Line hierarchy
+Thin, even outline on the flower (brush-painted flash, not yet tattooed width);
+no fold in the large outer petals, detail concentrated in the cup. Thick black frame
+around the sheet.
 
-## Noir et ombres
-Peu de noir plein : la coupe intérieure a ses écailles cernées et une ombre plus sombre au fond ;
-les pétales sont plus foncés à leur base et contre les plis. Feuilles foncées à la base, plus
-claires vers la pointe.
+## Black and shading
+Little solid black: the inner cup has its scales outlined and a darker shadow at the bottom;
+the petals are darker at their base and against the folds. Leaves dark at the base, lighter
+toward the tip.
 
-## Couleur et lumière
-Rouge dense, un peu plus clair sur les bords des pétales. Rehauts : un trait clair épousant le
-bord supérieur de la coupe, et des « coups de pinceau » jaunes en virgule le long des bords de
-pétales avant. Chaque feuille porte une étoile jaune à sa base (rayons d'insertion). Transposition
-buk : virgules jaunes → **réserves de peau** en virgule (ou blanc) sur le bord des pétales ;
-feuilles vertes → noir plein avec nervure réservée ; étoile jaune d'insertion → petite étoile en
-réserve de peau au point d'attache des feuilles groupées.
+## Color and light
+Dense red, slightly lighter at the petal edges. Highlights: a light stroke following the
+upper edge of the cup, and yellow comma "brush strokes" along the front petal
+edges. Each leaf carries a yellow star at its base (insertion rays). buk
+translation: yellow commas → comma-shaped **skin reserves** (or white) on the petal edge;
+green leaves → solid black with reserved vein; yellow insertion star → small skin-reserve star
+at the attachment point of grouped leaves.
 
-## Ce que buk doit retenir
-- Les rehauts suivent le **bord** du pétale en virgule (un par pétale avant, du même côté), pas
-  un reflet posé au milieu.
-- Le cœur peut se lire par de petites arches empilées dans la coupe (pétales intérieurs) au lieu
-  d'une spirale ; les deux sont canoniques.
-- Feuilles groupées par deux ou trois sur un même point d'attache, en rayons ; un petit élément
-  clair (étoile / réserve) marque l'insertion.
-- La tige tranchée + vrille spiralée revient : c'est un motif de remplissage standard de la rose.
+## What buk should keep
+- Highlights follow the petal **edge** as a comma (one per front petal, on the same side), not
+  a glint placed in the middle.
+- The heart can read through small arches stacked in the cup (inner petals) instead
+  of a spiral; both are canonical.
+- Leaves grouped in twos or threes on a single attachment point, like rays; a small
+  light element (star / reserve) marks the insertion.
+- The cut stem + spiral tendril comes back: it is a standard rose filler motif.
 
-## Écart avec buk
-buk n'a ni tige, ni vrille, ni groupe de feuilles à point d'attache commun (ses feuilles sont
-posées une à une sur le bord). Les rehauts de buk sont deux traits blancs isolés (lobe arrière,
-pointe droite), pas des virgules en bord de pétale. Pas d'option « écailles » pour le cœur.
+## Gap with buk
+buk has no stem, no tendril, no group of leaves with a shared attachment point (its leaves are
+placed one by one on the edge). buk highlights are two isolated white strokes (back lobe,
+right tip), not commas on the petal edge. No "scales" option for the heart.

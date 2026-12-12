@@ -1,4 +1,4 @@
-# Transcripts bruts : paroles des auteurs, gardées en local uniquement
+# Raw transcripts: the authors' words, kept locally only
 research/transcripts/*
 !research/transcripts/.gitkeep
 
@@ -8,13 +8,13 @@ __pycache__/
 dist/
 .DS_Store
 
-# Brouillons de séance personnels (photos de peau, etc.)
-flashs/**/prive/
-flashs/prive/
+# Personal session drafts (skin photos, etc.)
+flashes/**/private/
+flashes/private/
 
-# Images de blogs analysées : propriété de leurs auteurs, locales uniquement
+# Analyzed blog images: their authors' property, local only
 research/design/images/
 
-# Fichiers à supprimer à la main
+# Files to delete by hand
 _to_delete/
 .buk-repo.tgz

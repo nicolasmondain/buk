@@ -1,31 +1,31 @@
 ---
 video_id: 4bL2nDjRu4g
-titre: "Tattoo Design Shading and Colouring Tips | Gorilla from 3 Angles"
-chaine: "thebrokenpuppet"
+title: "Tattoo Design Shading and Colouring Tips | Gorilla from 3 Angles"
+channel: "thebrokenpuppet"
 url: https://www.youtube.com/watch?v=4bL2nDjRu4g
-langue: en
-note_le: 2026-11-05
-pertinence: faible          # tutoriel de dessin numérique (Procreate), pas de geste de tatouage
-themes: [design-old-school, noir-plein, rouge]
+language: en
+noted_on: 2026-11-05
+relevance: low          # digital drawing tutorial (Procreate), no tattooing motion
+themes: [design-old-school, solid-black, red]
 claims:
   - theme: design-old-school
-    claim: "Le dessin old school demande beaucoup de noir : ombres sombres, transition courte et nette, loin de la douceur du réalisme. (Dessin numérique, principe transposable.)"
-    valeurs: {}
+    claim: "Old school drawing needs lots of black: dark shadows, short crisp transition, far from the softness of realism. (Digital drawing, principle transfers.)"
+    values: {}
     t: "01:38"
-    accord: confirme
-    nouveau: false
-  - theme: noir-plein
-    claim: "Poser d'abord du noir dans les vides entre mèches de poils : l'espace négatif disparaît et sert de base pour fondre l'ombre vers l'extérieur."
-    valeurs: {}
+    agreement: confirms
+    new: false
+  - theme: solid-black
+    claim: "First lay black in the gaps between tufts of fur: the negative space disappears and becomes a base for fading the shadow outward."
+    values: {}
     t: "01:07"
-    accord: nouveau
-    nouveau: true
-  - theme: rouge
-    claim: "Garder une palette limitée (rouge, un peu de jaune doré, violet sourd) unifie le motif ; séparer la langue rouge de la bouche par un liseré de peau blanche."
-    valeurs: {}
+    agreement: new
+    new: true
+  - theme: red
+    claim: "Keep a limited palette (red, a little golden yellow, muted purple) to unify the design; separate the red tongue from the mouth with a thin band of bare skin."
+    values: {}
     t: "04:13"
-    accord: nouveau
-    nouveau: true
+    agreement: new
+    new: true
 ---
 
-Tutoriel de dessin numérique d'une tête de gorille traditionnelle sous trois angles, avec promotion d'un pack de pinceaux. Peu de contenu transposable au tatouage : ombre noire dense aux creux et coins, noir derrière les dents et les narines, couleurs peu nombreuses, liseré blanc entre aplats. Aucune valeur de machine ou d'aiguille.
+Digital drawing tutorial of a traditional gorilla head from three angles, with a brush pack promotion. Little that transfers to tattooing: dense black shadow in hollows and corners, black behind teeth and nostrils, few colors, a skin-white band between flat fills. No machine or needle values.

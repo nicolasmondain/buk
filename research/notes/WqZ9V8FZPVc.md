@@ -1,21 +1,21 @@
 ---
 video_id: WqZ9V8FZPVc
-titre: "BATMAN TATTOO - Lining, Color Packing and MORE - Enjoy the Process"
-chaine: "Art-Something"
+title: "BATMAN TATTOO - Lining, Color Packing and MORE - Enjoy the Process"
+channel: "Art-Something"
 url: https://www.youtube.com/watch?v=WqZ9V8FZPVc
-langue: en
-note_le: 2026-11-05
-pertinence: faible
-themes: [ordre-seance]
+language: en
+noted_on: 2026-11-05
+relevance: low
+themes: [session-order]
 claims:
-  - theme: ordre-seance
-    claim: "Séquence montrée sur une pièce en deux jours : contour complet le premier jour, puis noir plein, et seulement après la couleur ; aucun réglage ni explication donnée."
-    valeurs: {}
+  - theme: session-order
+    claim: "Sequence shown on a two-day piece: full outline on day one, then solid black, and only then color; no settings or explanation given."
+    values: {}
     t: "06:09"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
 ---
 
-Time-lapse quasi muet, style non old school (sujet Batman, couleurs multiples). Le transcript ne
-contient que des échanges avec le client ; seul l'ordre contour, noir, couleur est visible.
-Aucune valeur technique exploitable.
+Near-silent time-lapse, non old school style (Batman subject, many colors). The transcript
+only contains chat with the client; only the outline, black, color order is visible.
+No usable technical values.

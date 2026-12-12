@@ -1,97 +1,97 @@
 ---
 video_id: V9WRvsAEAmE
-titre: "3 Ways to Shade and Color Traditional Tattoo Art | Step by Step Easy Tutorial"
-chaine: "The Broken Puppet"
+title: "3 Ways to Shade and Color Traditional Tattoo Art | Step by Step Easy Tutorial"
+channel: "The Broken Puppet"
 url: https://www.youtube.com/watch?v=V9WRvsAEAmE
-langue: en
-note_le: 2026-11-05
-pertinence: moyenne   # tutoriel de dessin numérique (Procreate), pas de tatouage réel ; design transposable
-themes: [whip, noir-plein, rouge, blanc, design-old-school]
+language: en
+noted_on: 2026-11-05
+relevance: medium   # digital drawing tutorial (Procreate), no real tattooing; design transfers
+themes: [whip, solid-black, red, white, design-old-school]
 claims:
   - theme: whip
-    claim: "Dessin numérique : l'ombre old school n'est pas réaliste, c'est un dégradé court noir qui part des zones situées dessous ou derrière, ce qui évite un bord dur."
-    valeurs: {}
+    claim: "Digital drawing: old school shading is not realistic; it is a short black gradient starting from areas below or behind, which avoids a hard edge."
+    values: {}
     t: "02:38"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: whip
-    claim: "Le dégradé suit une courbe autour de la forme (feuille, pétale) pour arrondir les bords ; on peut aussi l'amener du centre, du bas ou du côté."
-    valeurs: {}
+    claim: "The gradient follows a curve around the shape (leaf, petal) to round the edges; it can also come from the center, bottom or side."
+    values: {}
     t: "03:09"
-    accord: nuance
-    nouveau: true
+    agreement: nuances
+    new: true
   - theme: whip
-    claim: "Ne pas monter l'ombre noire trop haut : noir sur noir fait perdre la définition ; garder des réserves pour la lisibilité du motif."
-    valeurs: {}
+    claim: "Do not bring the black shadow too high: black on black loses definition; keep reserves so the design stays readable."
+    values: {}
     t: "06:13"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: whip
-    claim: "Garder une méthode d'ombrage cohérente dans tout le dessin ; ne varier qu'entre zones distinctes, avec de rares exceptions pour éviter une zone trop lourde."
-    valeurs: {}
+    claim: "Keep one consistent shading method throughout the design; vary only between distinct areas, with rare exceptions to avoid an overly heavy area."
+    values: {}
     t: "08:18"
-    accord: nouveau
-    nouveau: true
-  - theme: noir-plein
-    claim: "Le noir plein sert en motif répétitif (éventail, bandes alternées) ; décaler l'ombre un élément sur deux donne un effet de relief sans mélange."
-    valeurs: {}
+    agreement: new
+    new: true
+  - theme: solid-black
+    claim: "Solid black works as a repeating pattern (fan, alternating bands); offsetting the shadow on every other element gives relief without blending."
+    values: {}
     t: "10:56"
-    accord: nouveau
-    nouveau: true
-  - theme: noir-plein
-    claim: "Sur la chair, ombrer très peu pour suggérer la courbure ; laisser la couleur raconter l'essentiel et garder la peau claire."
-    valeurs: {}
+    agreement: new
+    new: true
+  - theme: solid-black
+    claim: "On flesh, shade very little to suggest curvature; let the color tell most of it and keep the skin light."
+    values: {}
     t: "03:40"
-    accord: confirme
-    nouveau: false
-  - theme: blanc
-    claim: "Pour les cheveux, réduire le traçage à un fin trait réservé à chaque coude de mèche : il devient le brillant, le reste est noir."
-    valeurs: {}
+    agreement: confirms
+    new: false
+  - theme: white
+    claim: "For hair, reduce the linework to a thin line left open at each bend of a lock: it becomes the highlight, the rest is black."
+    values: {}
     t: "15:03"
-    accord: nouveau
-    nouveau: true
-  - theme: blanc
-    claim: "Une petite zone de peau laissée (ou effacée) en bord de forme donne un éclat brillant ; fonctionne aussi sur des gemmes bleues."
-    valeurs: {}
+    agreement: new
+    new: true
+  - theme: white
+    claim: "A small patch of skin left (or erased) at a shape's edge gives a shiny glint; also works on blue gems."
+    values: {}
     t: "23:37"
-    accord: confirme
-    nouveau: false
-  - theme: rouge
-    claim: "Certaines zones sont presque toujours en aplat (cœur de fleur) mais pas tout le dessin ; alterner aplat et dégradé garde du contraste."
-    valeurs: {}
+    agreement: confirms
+    new: false
+  - theme: red
+    claim: "Some areas are almost always flat fill (flower center) but not the whole design; alternating flat fill and gradient keeps contrast."
+    values: {}
     t: "18:54"
-    accord: nuance
-    nouveau: true
-  - theme: rouge
-    claim: "Le dégradé de couleur part du noir comme guide de direction, avec bord net et transition courte, en laissant une réserve claire au centre du pétale."
-    valeurs: {}
+    agreement: nuances
+    new: true
+  - theme: red
+    claim: "The color gradient starts from the black as a direction guide, with a crisp edge and short transition, leaving a light reserve in the petal center."
+    values: {}
     t: "26:10"
-    accord: nuance
-    nouveau: true
+    agreement: nuances
+    new: true
   - theme: design-old-school
-    claim: "Répéter chaque couleur au moins deux fois dans le motif pour la cohésion, sauf un élément volontairement mis en avant (visage, yeux)."
-    valeurs: {}
+    claim: "Repeat each color at least twice in the design for cohesion, except one element deliberately featured (face, eyes)."
+    values: {}
     t: "27:44"
-    accord: nouveau
-    nouveau: true
+    agreement: new
+    new: true
   - theme: design-old-school
-    claim: "Vérifier les valeurs en passant mentalement en gris : des couleurs de même luminosité côte à côte aplatissent ; varier clair et foncé."
-    valeurs: {}
+    claim: "Check values by mentally switching to grayscale: colors of equal brightness side by side look flat; vary light and dark."
+    values: {}
     t: "29:54"
-    accord: nouveau
-    nouveau: true
+    agreement: new
+    new: true
   - theme: design-old-school
-    claim: "Visage et peau simplifiés : une seule ombre et quelques repères suffisent ; trop de sombre dans un petit motif nuit à la lisibilité."
-    valeurs: {}
+    claim: "Simplified face and skin: one shadow and a few landmarks are enough; too much dark in a small design hurts readability."
+    values: {}
     t: "41:19"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: design-old-school
-    claim: "Ajouter un second ton clair au centre d'une zone, ou trop de détails, bascule vers le néo-traditionnel ; à limiter."
-    valeurs: {}
+    claim: "Adding a second light tone at an area's center, or too much detail, tips into neo-traditional; keep it limited."
+    values: {}
     t: "23:05"
-    accord: nouveau
-    nouveau: true
+    agreement: new
+    new: true
 ---
 
-Tutoriel de dessin numérique sur Procreate (pas de tatouage réel, aucun réglage machine). Utile pour la logique de design old school : ombre courbe partant du noir, aplats ciblés, réserves, couleurs répétées et valeurs contrastées. Transposable au flash, pas à l'exécution à la machine.
+Digital drawing tutorial in Procreate (no real tattooing, no machine settings). Useful for old school design logic: curved shadow starting from the black, targeted flat fills, reserves, repeated colors and contrasting values. Transfers to the flash, not to machine execution.

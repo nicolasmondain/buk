@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Génère l'aperçu couleur, les calques de transfert et la fiche technique d'un flash buk.
+"""Generate the color preview, the transfer stencils and the technical sheet of a buk flash.
 
-Exemples :
+Examples:
   python3 buk_stencil.py flash.svg --by needle
   python3 buk_stencil.py flash.svg --by technique --machine coil --mirror
-  python3 buk_stencil.py flash.svg --by both --scale 1.2 --out calques/
+  python3 buk_stencil.py flash.svg --by both --scale 1.2 --out stencils/
   python3 buk_stencil.py flash.svg --preview-only
 
-Sorties (dans <flash>_calques/ par défaut) :
-  apercu.svg             rendu couleur sur peau
-  calque-maitre.svg      le stencil à poser
-  calque-aiguille-*.svg  un calque par aiguille + encre (--by needle|both)
-  calque-technique-*.svg un calque par type d'ombrage (--by technique|both)
-  fiche.html             fiche imprimable A4, échelle 1:1, avec réglages et gestes
-  sequence.json          déroulé de séance lisible par l'agent
+Outputs (in <flash>_stencils/ by default):
+  preview.svg              color render on skin
+  stencil-master.svg       the stencil to apply
+  stencil-needle-*.svg     one stencil per needle + ink (--by needle|both)
+  stencil-technique-*.svg  one stencil per shading type (--by technique|both)
+  sheet.html               printable A4 sheet, 1:1 scale, with settings and steps
+  sequence.json            session run-through readable by the agent
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ from buk_lib import (PALETTE, SVG_NS, Design, Layer, clone, element_direction, f
 from buk_validate import validate
 
 TECH_ORDER = ["bold-line", "lining", "whip", "pepper", "solid-black", "solid-red", "highlight-white"]
-INK_FILL = {"noir": PALETTE["noir"], "rouge": PALETTE["rouge"], "blanc": PALETTE["blanc"]}
+INK_FILL = {"black": PALETTE["black"], "red": PALETTE["red"], "white": PALETTE["white"]}
 
 
 def q(name: str) -> str:
@@ -57,25 +57,25 @@ def strip_meta(el: ET.Element) -> ET.Element:
     return el
 
 
-# --------------------------------------------------------------------------- aperçu couleur
+# --------------------------------------------------------------------------- color preview
 
 def preview_svg(d: Design, scale: float = 1.0) -> ET.Element:
     svg = new_svg(d, scale)
     defs = ET.SubElement(svg, q("defs"))
-    pat = ET.SubElement(defs, q("pattern"), {"id": "poivre", "width": "1.2", "height": "1.2",
+    pat = ET.SubElement(defs, q("pattern"), {"id": "pepper", "width": "1.2", "height": "1.2",
                                               "patternUnits": "userSpaceOnUse"})
-    ET.SubElement(pat, q("circle"), {"cx": "0.3", "cy": "0.3", "r": "0.22", "fill": PALETTE["noir"]})
-    ET.SubElement(pat, q("circle"), {"cx": "0.9", "cy": "0.9", "r": "0.18", "fill": PALETTE["noir"]})
+    ET.SubElement(pat, q("circle"), {"cx": "0.3", "cy": "0.3", "r": "0.22", "fill": PALETTE["black"]})
+    ET.SubElement(pat, q("circle"), {"cx": "0.9", "cy": "0.9", "r": "0.18", "fill": PALETTE["black"]})
     vb = d.viewbox
     ET.SubElement(svg, q("rect"), {"x": fmt(vb[0]), "y": fmt(vb[1]), "width": fmt(vb[2]),
-                                   "height": fmt(vb[3]), "fill": PALETTE["peau"]})
+                                   "height": fmt(vb[3]), "fill": PALETTE["skin"]})
     n = 0
-    for L in d.layers:  # ordre du document = ordre d'empilement
-        g = ET.SubElement(svg, q("g"), {"id": f"apercu-{L.id}"})
+    for L in d.layers:  # document order = stacking order
+        g = ET.SubElement(svg, q("g"), {"id": f"preview-{L.id}"})
         for el in L.shapes:
             c = strip_meta(clone(el))
             if L.kind == "line":
-                c.set("stroke", PALETTE["noir"]); c.set("fill", "none")
+                c.set("stroke", PALETTE["black"]); c.set("fill", "none")
             elif L.technique == "whip":
                 n += 1
                 gid = f"whip{n}"
@@ -90,17 +90,17 @@ def preview_svg(d: Design, scale: float = 1.0) -> ET.Element:
                         "x2": fmt(0.5 + 0.5 * math.cos(a)), "y2": fmt(0.5 + 0.5 * math.sin(a))})
                     stops = [("0", "1"), ("0.35", "0.7"), ("1", "0")]
                 for off, op in stops:
-                    ET.SubElement(gr, q("stop"), {"offset": off, "stop-color": PALETTE["noir"], "stop-opacity": op})
+                    ET.SubElement(gr, q("stop"), {"offset": off, "stop-color": PALETTE["black"], "stop-opacity": op})
                 c.set("fill", f"url(#{gid})"); c.set("stroke", "none")
             elif L.technique == "pepper":
-                c.set("fill", "url(#poivre)"); c.set("stroke", "none")
+                c.set("fill", "url(#pepper)"); c.set("stroke", "none")
             else:
-                c.set("fill", INK_FILL.get(L.ink, PALETTE["noir"])); c.set("stroke", "none")
+                c.set("fill", INK_FILL.get(L.ink, PALETTE["black"])); c.set("stroke", "none")
             g.append(c)
     return svg
 
 
-# --------------------------------------------------------------------------- calques
+# --------------------------------------------------------------------------- stencils
 
 def _zone_marks(parent: ET.Element, el: ET.Element, L: Layer, code: str, color: str):
     polys, _ = shape_polygons(el)
@@ -125,7 +125,7 @@ def _zone_marks(parent: ET.Element, el: ET.Element, L: Layer, code: str, color: 
         ux, uy = math.cos(a), math.sin(a)
         length = max(2.5, min(6.0, margin * 1.6 if margin else 4))
         sx, sy = x - ux * length / 2, y - uy * length / 2
-        if code and area >= 6.0:  # la flèche passe à côté de la lettre
+        if code and area >= 6.0:  # the arrow goes beside the letter
             sx, sy = sx - uy * size * 0.9, sy + ux * size * 0.9
         ex, ey = sx + ux * length, sy + uy * length
         ET.SubElement(parent, q("line"), {"x1": fmt(sx), "y1": fmt(sy), "x2": fmt(ex), "y2": fmt(ey),
@@ -138,7 +138,7 @@ def _zone_marks(parent: ET.Element, el: ET.Element, L: Layer, code: str, color: 
 
 def stencil_svg(d: Design, selected: list[Layer], techniques: dict, *, context: str = "none",
                 mirror: bool = False, scale: float = 1.0) -> ET.Element:
-    """context : none | faint (traits non sélectionnés en gris clair) | dotted (contour bold-line en pointillé)."""
+    """context: none | faint (unselected lines in light grey) | dotted (bold-line outline dotted)."""
     svg = new_svg(d, scale)
     vb = d.viewbox
     ET.SubElement(svg, q("rect"), {"x": fmt(vb[0]), "y": fmt(vb[1]), "width": fmt(vb[2]),
@@ -149,7 +149,7 @@ def stencil_svg(d: Design, selected: list[Layer], techniques: dict, *, context: 
     sel_ids = {L.id for L in selected}
     others = [L for L in d.layers if L.id not in sel_ids]
     if context == "faint":
-        g = ET.SubElement(root, q("g"), {"id": "contexte"})
+        g = ET.SubElement(root, q("g"), {"id": "context"})
         for L in others:
             for el in L.shapes:
                 c = strip_meta(clone(el))
@@ -159,7 +159,7 @@ def stencil_svg(d: Design, selected: list[Layer], techniques: dict, *, context: 
                     c.set("stroke-dasharray", "0.6 0.8")
                 g.append(c)
     elif context == "dotted":
-        g = ET.SubElement(root, q("g"), {"id": "reperes"})
+        g = ET.SubElement(root, q("g"), {"id": "guides"})
         for L in others:
             if L.technique != "bold-line":
                 continue
@@ -169,7 +169,7 @@ def stencil_svg(d: Design, selected: list[Layer], techniques: dict, *, context: 
                 c.set("stroke-dasharray", "0.4 1.6")
                 g.append(c)
     for L in sorted(selected, key=lambda l: (l.kind != "zone", l.order)):
-        g = ET.SubElement(root, q("g"), {"id": f"calque-{L.id}"})
+        g = ET.SubElement(root, q("g"), {"id": f"stencil-{L.id}"})
         code = techniques.get(L.technique, {}).get("code", "")
         for el in L.shapes:
             c = strip_meta(clone(el))
@@ -185,20 +185,20 @@ def stencil_svg(d: Design, selected: list[Layer], techniques: dict, *, context: 
 
 
 def groups(d: Design, by: str) -> list[tuple[str, str, list[Layer]]]:
-    """Renvoie [(clé fichier, titre, couches)] triés par ordre de séance."""
+    """Return [(file key, title, layers)] sorted by session order."""
     buckets: dict[str, list[Layer]] = {}
     for L in d.layers:
         key = f"{L.needle}-{L.ink}" if by == "needle" else L.technique
         buckets.setdefault(key, []).append(L)
     out = []
     for key, layers in buckets.items():
-        title = (f"{layers[0].needle} · encre {layers[0].ink}" if by == "needle" else key)
+        title = (f"{layers[0].needle} · {layers[0].ink} ink" if by == "needle" else key)
         out.append((key, title, layers))
     out.sort(key=lambda t: min(l.order for l in t[2]))
     return out
 
 
-# --------------------------------------------------------------------------- fiche HTML
+# --------------------------------------------------------------------------- HTML sheet
 
 CSS = """
 :root{--ink:#111;--red:#C1121F;--paper:#FBF6EC;--line:#d9cfbf;--muted:#6b6257}
@@ -218,7 +218,7 @@ th,td{border-bottom:1px solid var(--line);padding:1.6mm 1.4mm;text-align:left;ve
 th{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .badge{display:inline-block;padding:0 1.8mm;border:1px solid currentColor;border-radius:2mm;
   font-size:10px;text-transform:uppercase;letter-spacing:.05em}
-.seed{color:#9a6b00}.source{color:#1d6b34}
+.seed{color:#9a6b00}.sourced{color:#1d6b34}
 .ink{display:inline-block;width:3mm;height:3mm;border:1px solid #111;vertical-align:-0.4mm;margin-right:1mm}
 .stencil{background:#fff;border:1px dashed #b9ae9c;display:inline-block;line-height:0}
 .preview{max-width:100%;height:auto}
@@ -234,7 +234,7 @@ ul{margin:1mm 0 2mm 4.5mm;padding:0}li{margin:.4mm 0}
   @page{size:A4;margin:0}}
 """
 
-INK_SWATCH = {"noir": PALETTE["noir"], "rouge": PALETTE["rouge"], "blanc": PALETTE["blanc"]}
+INK_SWATCH = {"black": PALETTE["black"], "red": PALETTE["red"], "white": PALETTE["white"]}
 
 
 def esc(s) -> str:
@@ -247,93 +247,93 @@ def ruler_svg() -> str:
         for i in range(0, 51))
     return (f'<svg width="52mm" height="8mm" viewBox="-1 -0.5 52 8">{ticks}'
             f'<line x1="0" y1="0" x2="50" y2="0" stroke="#111" stroke-width="0.3"/>'
-            f'<text x="25" y="7.2" font-size="2.6" text-anchor="middle" font-family="Arial">50 mm — à vérifier après impression</text></svg>')
+            f'<text x="25" y="7.2" font-size="2.6" text-anchor="middle" font-family="Arial">50 mm, check after printing</text></svg>')
 
 
 def tech_block(layers: list[Layer], tech: dict, needles: dict, machine: str) -> str:
     L = layers[0]
-    statut = tech.get("statut", "seed")
-    badge = (f'<span class="badge source">sourcé ({len(tech.get("sources", []))})</span>' if statut == "sourcé"
-             else '<span class="badge seed">seed · à ajuster</span>')
-    volts = tech.get("tension_v", {})
+    status = tech.get("status", "seed")
+    badge = (f'<span class="badge sourced">sourced ({len(tech.get("sources", []))})</span>' if status == "sourced"
+             else '<span class="badge seed">seed · to adjust</span>')
+    volts = tech.get("voltage", {})
     vtxt = " · ".join(f"{'<b>' if k == machine else ''}{k} {v}{'' if 'V' in v else ' V'}{'</b>' if k == machine else ''}"
                       for k, v in volts.items())
-    geste = "".join(f"<li>{esc(g)}</li>" for g in tech.get("geste", []))
-    errs = "".join(f"<li>{esc(g)}</li>" for g in tech.get("erreurs", []))
+    steps = "".join(f"<li>{esc(g)}</li>" for g in tech.get("steps", []))
+    errs = "".join(f"<li>{esc(g)}</li>" for g in tech.get("mistakes", []))
     rows = "".join(
-        f"<tr><td>{esc(l.id)}</td><td><b>{esc(l.needle)}</b> — {esc(needles.get(l.needle, {}).get('nom', ''))}"
-        f" · 0,35 mm · {esc(needles.get(l.needle, {}).get('taper', ''))}</td>"
+        f"<tr><td>{esc(l.id)}</td><td><b>{esc(l.needle)}</b> — {esc(needles.get(l.needle, {}).get('name', ''))}"
+        f" · 0.35 mm · {esc(needles.get(l.needle, {}).get('taper', ''))}</td>"
         f"<td><span class='ink' style='background:{INK_SWATCH.get(l.ink, '#111')}'></span>{esc(l.ink)}</td>"
         f"<td>{l.order}</td></tr>" for l in layers)
     return f"""
 <div class="tech">
-  <h2>{esc(tech.get('nom', L.technique))} {badge}</h2>
+  <h2>{esc(tech.get('name', L.technique))} {badge}</h2>
   <table>
-    <tr><th>Couche</th><th>Aiguille</th><th>Encre</th><th>Ordre</th></tr>
+    <tr><th>Layer</th><th>Needle</th><th>Ink</th><th>Order</th></tr>
     {rows}
   </table>
-  <div class="k">Réglages (point de départ)</div>
-  <div>Tension : {vtxt}<br>Course : {esc(tech.get('course_mm', '—'))} mm · Angle : {esc(tech.get('angle', '—'))}<br>
-  Main : {esc(tech.get('vitesse_main', '—'))}{('<br>Sortie d’aiguille : ' + esc(tech['sortie_aiguille'])) if tech.get('sortie_aiguille') else ''}{('<br>Profondeur : ' + esc(tech['profondeur'])) if tech.get('profondeur') else ''}</div>
-  <div class="k">Geste</div><ul>{geste}</ul>
-  <div class="k">Réussite</div><div>{esc(tech.get('reussite', ''))}</div>
-  <div class="k">Si ça rate</div><ul>{errs}</ul>
+  <div class="k">Settings (starting point)</div>
+  <div>Voltage: {vtxt}<br>Stroke: {esc(tech.get('stroke_mm', '—'))} mm · Angle: {esc(tech.get('angle', '—'))}<br>
+  Hand: {esc(tech.get('hand_speed', '—'))}{('<br>Needle hang: ' + esc(tech['needle_hang'])) if tech.get('needle_hang') else ''}{('<br>Depth: ' + esc(tech['depth'])) if tech.get('depth') else ''}</div>
+  <div class="k">Steps</div><ul>{steps}</ul>
+  <div class="k">Success</div><div>{esc(tech.get('success', ''))}</div>
+  <div class="k">If it goes wrong</div><ul>{errs}</ul>
 </div>"""
 
 
-def fiche_html(d: Design, report: dict, preview: str, master: str, sheets: list[dict],
+def sheet_html(d: Design, report: dict, preview: str, master: str, sheets: list[dict],
                techniques: dict, needles: dict, machine: str, mirror: bool, scale: float) -> str:
     layers = sorted(d.layers, key=lambda l: l.order)
     rows = "".join(
-        f"<tr><td><b>{L.order}</b></td><td>{esc(techniques.get(L.technique, {}).get('nom', L.technique))}"
+        f"<tr><td><b>{L.order}</b></td><td>{esc(techniques.get(L.technique, {}).get('name', L.technique))}"
         f"<div class='note'>{esc(L.id)}</div></td><td><b>{esc(L.needle)}</b></td>"
         f"<td><span class='ink' style='background:{INK_SWATCH.get(L.ink, '#111')}'></span>{esc(L.ink)}</td>"
-        f"<td>{esc(techniques.get(L.technique, {}).get('tension_v', {}).get(machine, '—').split(' (')[0].replace(' V', ''))} V</td></tr>"
+        f"<td>{esc(techniques.get(L.technique, {}).get('voltage', {}).get(machine, '—').split(' (')[0].replace(' V', ''))} V</td></tr>"
         for L in layers)
     carts: dict[str, list[str]] = {}
     for L in layers:
         carts.setdefault(f"{L.needle} ({L.ink})", []).append(L.id)
-    cart_li = "".join(f"<li>☐ Cartouche <b>{esc(k)}</b> — {esc(', '.join(v))}</li>" for k, v in carts.items())
-    inks = sorted({L.ink for L in layers}, key=["noir", "rouge", "blanc"].index)
-    ink_li = "".join(f"<li>☐ Encre {esc(i)} (conforme REACH, n° de lot noté)</li>" for i in inks)
+    cart_li = "".join(f"<li>☐ Cartridge <b>{esc(k)}</b> — {esc(', '.join(v))}</li>" for k, v in carts.items())
+    inks = sorted({L.ink for L in layers}, key=["black", "red", "white"].index)
+    ink_li = "".join(f"<li>☐ {esc(i).capitalize()} ink (REACH compliant, batch number noted)</li>" for i in inks)
     warn = ""
     if d.width_mm * scale > 186 or d.height_mm * scale > 273:
-        warn = "<p class='warn'>Le design dépasse la zone imprimable A4 : imprimer les calques en A3 (échelle 100 %).</p>"
-    if any(L.ink == "rouge" for L in layers):
-        warn += "<p class='warn'>Rouge présent : test cutané conseillé (pigment le plus allergisant).</p>"
-    val = "".join(f"<li>{esc(w)}</li>" for w in report["avertissements"]) or "<li>Rien à signaler.</li>"
-    ratios = report["infos"]["ratios_pct"]
+        warn = "<p class='warn'>The design exceeds the A4 printable area: print the stencils on A3 (100 % scale).</p>"
+    if any(L.ink == "red" for L in layers):
+        warn += "<p class='warn'>Red present: patch test recommended (the most allergenic pigment).</p>"
+    val = "".join(f"<li>{esc(w)}</li>" for w in report["warnings"]) or "<li>Nothing to report.</li>"
+    ratios = report["info"]["ratios_pct"]
 
     pages = [f"""
 <section class="page">
   <h1>{esc(d.title)}</h1>
-  <div class="meta">buk · fiche de séance · {date.today().isoformat()} · {fmt(d.width_mm * scale)} × {fmt(d.height_mm * scale)} mm
-   {('· ' + esc(d.placement)) if d.placement else ''} · machine : {esc(machine)} {'· calques en MIROIR' if mirror else ''}</div>
+  <div class="meta">buk · session sheet · {date.today().isoformat()} · {fmt(d.width_mm * scale)} × {fmt(d.height_mm * scale)} mm
+   {('· ' + esc(d.placement)) if d.placement else ''} · machine: {esc(machine)} {'· MIRRORED stencils' if mirror else ''}</div>
   <div class="rule"></div>
   <div class="row">
     <div class="col" style="flex:0 0 68mm"><div class="preview">{preview}</div>
-      <div class="note">Surfaces visibles ≈ noir {ratios['noir']} % · ombrage {ratios['ombrage']} % · rouge {ratios['rouge']} % · blanc {ratios['blanc']} % · peau {ratios['peau']} %</div>
+      <div class="note">Visible surfaces ≈ black {ratios['black']} % · shading {ratios['shading']} % · red {ratios['red']} % · white {ratios['white']} % · skin {ratios['skin']} %</div>
     </div>
     <div class="col">
-      <h2>Déroulé</h2>
-      <table><tr><th>#</th><th>Étape</th><th>Aiguille</th><th>Encre</th><th>{esc(machine)}</th></tr>{rows}</table>
-      <div class="k">Matériel</div>
+      <h2>Run-through</h2>
+      <table><tr><th>#</th><th>Step</th><th>Needle</th><th>Ink</th><th>{esc(machine)}</th></tr>{rows}</table>
+      <div class="k">Supplies</div>
       <ul class="mat">{cart_li}{ink_li}
-        <li>☐ Papier transfert + solution de pose · rasoir jetable · antiseptique</li>
-        <li>☐ Gants nitrile · film barrière · capsules · vaseline · abaisse-langues · sopalin</li>
-        <li>☐ Savon/solution de nettoyage · gobelet d'eau de rinçage · collecteur DASRI · pansement</li></ul>
+        <li>☐ Transfer paper + stencil application solution · disposable razor · antiseptic</li>
+        <li>☐ Nitrile gloves · barrier film · ink caps · petroleum jelly · tongue depressors · paper towels</li>
+        <li>☐ Green soap/cleaning solution · rinse cup · sharps container (DASRI in France) · dressing</li></ul>
       {warn}
     </div>
   </div>
-  <div class="k">Contrôle du design</div><ul>{val}</ul>
-  <div class="k">Légende des calques</div>
-  <div class="note">Trait plein = à tatouer · pointillé serré = limite de zone (ne pas ligner) ·
-   pointillé espacé = repère de contour · W whip · P poivré · N noir plein · R rouge · B blanc · flèche = sens du coup de fouet.
-   Les valeurs « seed » sont des points de départ : régler sur peau synthétique avant la peau.</div>
+  <div class="k">Design check</div><ul>{val}</ul>
+  <div class="k">Stencil key</div>
+  <div class="note">Solid line = to tattoo · tight dotted line = zone boundary (do not line) ·
+   wide dotted line = outline guide · W whip · P pepper · K solid black · R red · H white highlight · arrow = whip direction.
+   "seed" values are starting points: dial them in on synthetic skin before real skin.</div>
   <div class="ruler">{ruler_svg()}</div>
 </section>
 <section class="page">
-  <h1>Calque maître</h1><div class="meta">À poser sur la peau · échelle 1:1 · imprimer à 100 %</div>
+  <h1>Master stencil</h1><div class="meta">To apply on the skin · 1:1 scale · print at 100 %</div>
   <div class="rule"></div>
   <div class="stencil">{master}</div>
   <div class="ruler">{ruler_svg()}</div>
@@ -346,17 +346,17 @@ def fiche_html(d: Design, report: dict, preview: str, master: str, sheets: list[
         pages.append(f"""
 <section class="page">
   <div class="row" style="align-items:center"><span class="step">{sh['step']}</span>
-    <div><h1>{esc(sh['title'])}</h1><div class="meta">{esc(sh['kind_label'])} · fichier {esc(sh['file'])}</div></div></div>
+    <div><h1>{esc(sh['title'])}</h1><div class="meta">{esc(sh['kind_label'])} · file {esc(sh['file'])}</div></div></div>
   <div class="rule"></div>
   <div class="row">
     <div class="col" style="flex:0 0 auto"><div class="stencil">{sh['svg_faint']}</div>
-      <div class="note">Gris = reste du dessin, pour se repérer.</div></div>
+      <div class="note">Grey = rest of the design, for orientation.</div></div>
     <div class="col">{blocks}</div>
   </div>
 </section>""")
-    return (f"<!doctype html><html lang='fr'><head><meta charset='utf-8'>"
+    return (f"<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
-            f"<title>{esc(d.title)} — calques</title><style>{CSS}</style></head><body>{''.join(pages)}</body></html>")
+            f"<title>{esc(d.title)} — stencils</title><style>{CSS}</style></head><body>{''.join(pages)}</body></html>")
 
 
 # --------------------------------------------------------------------------- main
@@ -371,76 +371,76 @@ def write_svg(path: Path, el: ET.Element):
 
 def run(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("svg", help="flash au contrat buk")
+    ap.add_argument("svg", help="flash following the buk contract")
     ap.add_argument("--by", choices=["needle", "technique", "both"], default="both",
-                    help="découpage des calques : par aiguille, par technique d'ombrage, ou les deux")
-    ap.add_argument("--out", help="dossier de sortie (défaut : <flash>_calques)")
-    ap.add_argument("--mirror", action="store_true", help="calques en miroir (papier jet d'encre, voir CALQUES.md)")
-    ap.add_argument("--scale", type=float, default=1.0, help="facteur d'échelle d'impression (1.0 = taille du design)")
-    ap.add_argument("--machine", choices=["pen", "rotary", "coil"], default="pen")
-    ap.add_argument("--preview-only", action="store_true", help="n'écrire que apercu.svg")
-    ap.add_argument("--force", action="store_true", help="générer malgré des erreurs de validation")
+                    help="how to split the stencils: per needle, per shading technique, or both")
+    ap.add_argument("--out", help="output folder (default: <flash>_stencils)")
+    ap.add_argument("--mirror", action="store_true", help="mirrored stencils (inkjet paper, see STENCILS.md)")
+    ap.add_argument("--scale", type=float, default=1.0, help="print scale factor (1.0 = design size)")
+    ap.add_argument("--machine", choices=["pen", "rotary", "coil"], default="pen", help="machine type for the voltages")
+    ap.add_argument("--preview-only", action="store_true", help="write preview.svg only")
+    ap.add_argument("--force", action="store_true", help="generate despite validation errors")
     a = ap.parse_args(argv)
 
     report = validate(a.svg)
-    if report["erreurs"] and not a.force:
-        print("Le flash ne respecte pas le contrat buk :", file=sys.stderr)
-        for e in report["erreurs"]:
+    if report["errors"] and not a.force:
+        print("The flash does not follow the buk contract:", file=sys.stderr)
+        for e in report["errors"]:
             print(f"  - {e}", file=sys.stderr)
-        print("Corriger le SVG (ou --force).", file=sys.stderr)
+        print("Fix the SVG (or use --force).", file=sys.stderr)
         return 1
 
     d = load_design(a.svg)
     techniques, needles = load_data()
-    out = Path(a.out) if a.out else d.path.with_name(d.path.stem + "_calques")
+    out = Path(a.out) if a.out else d.path.with_name(d.path.stem + "_stencils")
     out.mkdir(parents=True, exist_ok=True)
 
     prev = preview_svg(d, a.scale)
-    write_svg(out / "apercu.svg", prev)
+    write_svg(out / "preview.svg", prev)
     if a.preview_only:
-        print(out / "apercu.svg")
+        print(out / "preview.svg")
         return 0
 
     master = stencil_svg(d, d.layers, techniques, mirror=a.mirror, scale=a.scale)
-    write_svg(out / "calque-maitre.svg", master)
+    write_svg(out / "stencil-master.svg", master)
 
     modes = ["needle", "technique"] if a.by == "both" else [a.by]
     sheets = []
     for mode in modes:
         for i, (key, title, layers) in enumerate(groups(d, mode), 1):
-            prefix = "aiguille" if mode == "needle" else "technique"
-            fname = f"calque-{prefix}-{slug(key)}.svg"
+            prefix = "needle" if mode == "needle" else "technique"
+            fname = f"stencil-{prefix}-{slug(key)}.svg"
             write_svg(out / fname, stencil_svg(d, layers, techniques, context="dotted",
                                                mirror=a.mirror, scale=a.scale))
             faint = stencil_svg(d, layers, techniques, context="faint", mirror=a.mirror, scale=a.scale)
             if mode == "technique":
-                title = techniques.get(key, {}).get("nom", key)
+                title = techniques.get(key, {}).get("name", key)
             sheets.append({"step": min(l.order for l in layers), "title": title, "file": fname,
-                           "kind_label": "calque par aiguille" if mode == "needle" else "calque par technique",
+                           "kind_label": "stencil per needle" if mode == "needle" else "stencil per technique",
                            "layers": sorted(layers, key=lambda l: l.order), "svg_faint": to_str(faint)})
 
-    (out / "fiche.html").write_text(
-        fiche_html(d, report, to_str(preview_svg(d, 1.0)), to_str(master), sheets, techniques, needles,
+    (out / "sheet.html").write_text(
+        sheet_html(d, report, to_str(preview_svg(d, 1.0)), to_str(master), sheets, techniques, needles,
                    a.machine, a.mirror, a.scale), encoding="utf-8")
 
     seq = [{
-        "ordre": L.order, "couche": L.id, "technique": L.technique,
-        "technique_nom": techniques.get(L.technique, {}).get("nom"), "aiguille": L.needle, "encre": L.ink,
-        "tension_v": techniques.get(L.technique, {}).get("tension_v", {}).get(a.machine),
-        "statut": techniques.get(L.technique, {}).get("statut"),
-        "calque_aiguille": f"calque-aiguille-{slug(L.needle + '-' + L.ink)}.svg" if "needle" in modes else None,
-        "calque_technique": f"calque-technique-{slug(L.technique)}.svg" if "technique" in modes else None,
+        "order": L.order, "layer": L.id, "technique": L.technique,
+        "technique_name": techniques.get(L.technique, {}).get("name"), "needle": L.needle, "ink": L.ink,
+        "voltage": techniques.get(L.technique, {}).get("voltage", {}).get(a.machine),
+        "status": techniques.get(L.technique, {}).get("status"),
+        "stencil_needle": f"stencil-needle-{slug(L.needle + '-' + L.ink)}.svg" if "needle" in modes else None,
+        "stencil_technique": f"stencil-technique-{slug(L.technique)}.svg" if "technique" in modes else None,
     } for L in sorted(d.layers, key=lambda l: l.order)]
     (out / "sequence.json").write_text(json.dumps({
-        "titre": d.title, "taille_mm": [d.width_mm * a.scale, d.height_mm * a.scale], "machine": a.machine,
-        "miroir": a.mirror, "avertissements": report["avertissements"], "etapes": seq}, ensure_ascii=False, indent=2),
+        "title": d.title, "size_mm": [d.width_mm * a.scale, d.height_mm * a.scale], "machine": a.machine,
+        "mirror": a.mirror, "warnings": report["warnings"], "steps": seq}, ensure_ascii=False, indent=2),
         encoding="utf-8")
 
-    print(f"Calques générés dans {out}/")
+    print(f"Stencils written to {out}/")
     for p in sorted(out.iterdir()):
         print(f"  {p.name}")
-    for w in report["avertissements"]:
-        print(f"  ATTENTION  {w}")
+    for w in report["warnings"]:
+        print(f"  WARNING  {w}")
     return 0
 
 

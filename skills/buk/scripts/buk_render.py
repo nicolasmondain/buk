@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Les yeux de buk : rend un flash en images pour que Claude le regarde et le critique.
+"""buk's eyes: render a flash as images so Claude can look at it and critique it.
 
-Produit, dans <flash>_rendu/ :
-  apercu.png      le flash couleur sur peau (taille confortable à l'écran)
-  miniature.png   le flash réduit à ~2 cm de large : test de lisibilité de la silhouette
-  valeurs.png     niveaux de gris à fort contraste : test des trois valeurs (noir / ombre / clair)
-  planche.png     les 4 étapes de construction (silhouette, traits, noir, couleur)
+Writes, in <flash>_render/:
+  preview.png     the color flash on skin (comfortable on-screen size)
+  thumbnail.png   the flash shrunk to ~2 cm wide: silhouette readability test
+  values.png      high-contrast greyscale: three-value test (black / shadow / light)
+  plate.png       the 4 construction steps (silhouette, lines, black, color)
 
-Moteur de rendu, dans l'ordre : rsvg-convert (brew install librsvg), cairosvg (pip), Chrome /
-Chromium en mode headless. Usage : python3 buk_render.py flash.svg [--out dossier]
+Render engine, in order: rsvg-convert (brew install librsvg), cairosvg (pip), headless Chrome /
+Chromium. Usage: python3 buk_render.py flash.svg [--out folder]
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from buk_planche import planche
+from buk_plate import plate
 from buk_stencil import preview_svg, to_str
 from buk_lib import load_design
 
@@ -51,11 +51,11 @@ def render(svg_text: str, png: Path, width_px: int) -> None:
                             f"--window-size={width_px},{width_px * 2}", "--hide-scrollbars",
                             html.as_uri()], check=True, capture_output=True)
             return
-    sys.exit("Aucun moteur de rendu : brew install librsvg  (ou pip install cairosvg)")
+    sys.exit("No render engine: brew install librsvg  (or pip install cairosvg)")
 
 
-def valeurs_svg(svg_text: str) -> str:
-    """Filtre niveaux de gris + contraste : on juge les valeurs sans être distrait par le rouge."""
+def values_svg(svg_text: str) -> str:
+    """Greyscale + contrast filter: judge the values without being distracted by the red."""
     flt = ('<defs><filter id="v" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/>'
            '<feComponentTransfer><feFuncR type="discrete" tableValues="0 .55 .55 .55 .8 .8 1 1"/>'
            '<feFuncG type="discrete" tableValues="0 .55 .55 .55 .8 .8 1 1"/><feFuncB type="discrete" tableValues="0 .55 .55 .55 .8 .8 1 1"/>'
@@ -67,18 +67,18 @@ def valeurs_svg(svg_text: str) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("svg")
-    ap.add_argument("--out")
+    ap.add_argument("--out", help="output folder (default: <flash>_render)")
     a = ap.parse_args()
     d = load_design(a.svg)
-    out = Path(a.out) if a.out else d.path.with_name(d.path.stem + "_rendu")
+    out = Path(a.out) if a.out else d.path.with_name(d.path.stem + "_render")
     out.mkdir(parents=True, exist_ok=True)
     pv = to_str(preview_svg(d))
-    render(pv, out / "apercu.png", 700)
-    # 2 cm de large vus sur un écran ≈ 75 px : au-delà, le détail n'existe pas à distance.
-    render(pv, out / "miniature.png", 75)
-    render(valeurs_svg(pv), out / "valeurs.png", 500)
-    render(planche(a.svg), out / "planche.png", 1400)
-    for f in ("apercu.png", "miniature.png", "valeurs.png", "planche.png"):
+    render(pv, out / "preview.png", 700)
+    # 2 cm wide seen on a screen ≈ 75 px: beyond that, detail does not exist at a distance.
+    render(pv, out / "thumbnail.png", 75)
+    render(values_svg(pv), out / "values.png", 500)
+    render(plate(a.svg), out / "plate.png", 1400)
+    for f in ("preview.png", "thumbnail.png", "values.png", "plate.png"):
         print(out / f)
     return 0
 

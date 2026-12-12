@@ -1,44 +1,44 @@
 {
-  "_doc": "Une entrée par valeur de data-technique. Les scripts recopient ces champs dans la fiche de chaque calque. tension_v = point de départ par type de machine. statut: seed | sourcé ; sources = identifiants de notes research/notes/.",
+  "_doc": "One entry per data-technique value. The scripts copy these fields into each stencil's sheet. voltage = starting point per machine type. status: seed | sourced; sources = note ids in research/notes/.",
   "techniques": {
     "bold-line": {
-      "nom": "Contour extérieur (bold line)",
+      "name": "Outer outline (bold line)",
       "code": "",
       "kind": "line",
-      "encres": [
-        "noir"
+      "inks": [
+        "black"
       ],
-      "aiguilles_conseillees": [
+      "recommended_needles": [
         "RL11",
         "RL9",
         "RL14"
       ],
-      "tension_v": {
+      "voltage": {
         "coil": "7–8.5",
         "rotary": "7.5–8.5",
-        "pen": "7.5–8.5 V (≈ 90 Hz en mode hertz)"
+        "pen": "7.5–8.5 V (≈ 90 Hz in hertz mode)"
       },
-      "course_mm": "3.5–4.2",
-      "angle": "45–60°, on tire le trait vers soi",
-      "vitesse_main": "lente et constante : l'encre doit remplir toute la largeur de l'aiguille",
-      "geste": [
-        "Stretch en trois points, appui stable du tranchant de la main.",
-        "Machine lancée avant de toucher la peau ; poser, attendre une fraction de seconde, tirer.",
-        "Un trait = un seul mouvement le plus long possible ; raccorder en repartant dans le trait.",
-        "Commencer par le bas du dessin et le côté opposé à la main qui travaille.",
-        "Vitesse de main et profondeur constantes sur toute la ligne ; accélérer en cours de trait sature de façon inégale.",
-        "Entrer et sortir en douceur : la fin du trait s'effile au lieu de faire un bout épais ; on reprend un trait en reposant l'aiguille dans la partie déjà faite.",
-        "Repasser un trait une fois, deux au maximum ; au-delà, la peau retient mal le pigment.",
-        "Pour un trait plus épais, prendre une aiguille plus grosse plutôt qu'enfoncer davantage (cause n°1 des blowouts). Plus l'aiguille est grosse, plus on avance lentement.",
-        "Essuyer sans frotter : tamponner, ou laisser glisser le papier sur une fine couche de vaseline."
+      "stroke_mm": "3.5–4.2",
+      "angle": "45–60°, pull the line toward you",
+      "hand_speed": "slow and steady: the ink must fill the full width of the needle",
+      "steps": [
+        "Three-point stretch, the edge of the hand resting steadily.",
+        "Machine running before touching the skin; set down, wait a split second, pull.",
+        "One line = one single movement, as long as possible; join by restarting inside the line.",
+        "Start at the bottom of the design and on the side opposite the working hand.",
+        "Constant hand speed and depth along the whole line; speeding up mid-line saturates unevenly.",
+        "Go in and come out smoothly: the end of the line tapers instead of leaving a thick blob; pick a line back up by setting the needle down in the part already done.",
+        "Go over a line once, twice at most; beyond that the skin holds the pigment poorly.",
+        "For a thicker line, take a bigger needle rather than going deeper (the #1 cause of blowouts). The bigger the needle, the slower you move.",
+        "Wipe without rubbing: dab, or let the paper glide over a thin layer of petroleum jelly."
       ],
-      "reussite": "Trait plein et régulier après essuyage, bords nets, aucun halo.",
-      "erreurs": [
-        "Halo flou (blowout) : trop profond ou angle trop couché → remonter la sortie d'aiguille.",
-        "Trait pâle : main trop rapide ou cartouche à court d'encre → recharger, ralentir.",
-        "Trait peu net à frais : il sera pire cicatrisé — le reprendre tout de suite, proprement, une seule fois."
+      "success": "Solid, even line after wiping, clean edges, no halo.",
+      "mistakes": [
+        "Blurry halo (blowout): too deep or angle too flat → bring the needle hang back up.",
+        "Pale line: hand too fast or cartridge out of ink → reload, slow down.",
+        "Line not crisp when fresh: it will be worse healed; go over it right away, cleanly, once."
       ],
-      "statut": "sourcé",
+      "status": "sourced",
       "sources": [
         "gHHSXoFWTMQ",
         "fdVfV4WGc8U",
@@ -51,46 +51,46 @@
         "CsAH6Z2eaQE",
         "TXg915oDEi0"
       ],
-      "sortie_aiguille": "≈ 4 mm (flux d'encre généreux) ; plus sortie = moins d'encre"
+      "needle_hang": "≈ 4 mm (generous ink flow); more hang = less ink"
     },
     "lining": {
-      "nom": "Traits intérieurs (lining)",
+      "name": "Inner lines (lining)",
       "code": "",
       "kind": "line",
-      "encres": [
-        "noir"
+      "inks": [
+        "black"
       ],
-      "aiguilles_conseillees": [
+      "recommended_needles": [
         "RL7",
         "RL5",
         "RL9",
         "RL3"
       ],
-      "tension_v": {
+      "voltage": {
         "coil": "7–8.5",
         "rotary": "7.5–8.5",
-        "pen": "7.5–8.5 V (≈ 90 Hz en mode hertz)"
+        "pen": "7.5–8.5 V (≈ 90 Hz in hertz mode)"
       },
-      "course_mm": "3.5–4.2",
+      "stroke_mm": "3.5–4.2",
       "angle": "45–60°",
-      "vitesse_main": "constante, un peu plus rapide qu'au contour",
-      "geste": [
-        "Mêmes règles que le contour.",
-        "Les petites courbes se font en tournant la peau/le membre, pas le poignet.",
-        "Essuyer souvent pour garder le stencil visible.",
-        "Vitesse de main et profondeur constantes sur toute la ligne ; accélérer en cours de trait sature de façon inégale.",
-        "Entrer et sortir en douceur : la fin du trait s'effile au lieu de faire un bout épais ; on reprend un trait en reposant l'aiguille dans la partie déjà faite.",
-        "Repasser un trait une fois, deux au maximum ; au-delà, la peau retient mal le pigment.",
-        "Pour un trait plus épais, prendre une aiguille plus grosse plutôt qu'enfoncer davantage (cause n°1 des blowouts). Plus l'aiguille est grosse, plus on avance lentement.",
-        "Essuyer sans frotter : tamponner, ou laisser glisser le papier sur une fine couche de vaseline."
+      "hand_speed": "steady, a little faster than for the outline",
+      "steps": [
+        "Same rules as the outline.",
+        "Small curves are made by turning the skin/limb, not the wrist.",
+        "Wipe often to keep the stencil visible.",
+        "Constant hand speed and depth along the whole line; speeding up mid-line saturates unevenly.",
+        "Go in and come out smoothly: the end of the line tapers instead of leaving a thick blob; pick a line back up by setting the needle down in the part already done.",
+        "Go over a line once, twice at most; beyond that the skin holds the pigment poorly.",
+        "For a thicker line, take a bigger needle rather than going deeper (the #1 cause of blowouts). The bigger the needle, the slower you move.",
+        "Wipe without rubbing: dab, or let the paper glide over a thin layer of petroleum jelly."
       ],
-      "reussite": "Traits fins et réguliers, nettement plus fins que le contour.",
-      "erreurs": [
-        "Traits qui se touchent : écart < 1,5 mm sur le design → simplifier le design.",
-        "Trait tremblé : appui instable ou main trop lente.",
-        "Trait peu net à frais : il sera pire cicatrisé — le reprendre tout de suite, proprement, une seule fois."
+      "success": "Fine, even lines, clearly thinner than the outline.",
+      "mistakes": [
+        "Lines touching: gap < 1.5 mm in the design → simplify the design.",
+        "Shaky line: unsteady rest or hand too slow.",
+        "Line not crisp when fresh: it will be worse healed; go over it right away, cleanly, once."
       ],
-      "statut": "sourcé",
+      "status": "sourced",
       "sources": [
         "gHHSXoFWTMQ",
         "fdVfV4WGc8U",
@@ -103,47 +103,47 @@
         "CsAH6Z2eaQE",
         "TXg915oDEi0"
       ],
-      "sortie_aiguille": "≈ 4 mm (flux d'encre généreux) ; plus sortie = moins d'encre"
+      "needle_hang": "≈ 4 mm (generous ink flow); more hang = less ink"
     },
     "whip": {
-      "nom": "Ombrage au fouet (whip shading)",
+      "name": "Whip shading",
       "code": "W",
       "kind": "zone",
-      "encres": [
-        "noir"
+      "inks": [
+        "black"
       ],
-      "aiguilles_conseillees": [
+      "recommended_needles": [
         "RM9",
         "RM7",
         "RS7",
         "RM11"
       ],
-      "tension_v": {
+      "voltage": {
         "coil": "5–7",
         "rotary": "5–7",
-        "pen": "5–7 V (mode moteur « doux » si la machine le propose)"
+        "pen": "5–7 V (\"soft\" motor mode if the machine has one)"
       },
-      "course_mm": "3–4.2 (4.2 en mode doux)",
-      "angle": "plus droit qu'au lining ; le poignet fait le pendule",
-      "vitesse_main": "rapide : nombreux coups de fouet courts plutôt que des passages lents",
-      "geste": [
-        "Piquer côté sombre (contre le trait / départ de la flèche du calque).",
-        "Fouetter vers le côté clair en relevant l'aiguille : elle sort de la peau en fin de geste.",
-        "Construire la densité par couches légères ; ne pas insister au même endroit.",
-        "Essuyer pour lire le dégradé régulièrement.",
-        "Entrer, glisser, ressortir : ne jamais racler la peau.",
-        "Le pendule dépose le plus au centre du geste ; le retour de l'aiguille sert à lisser, pas à charger.",
-        "Avant un long dégradé depuis un trait, adoucir d'abord le bord par de petits ovales avec le coin de la magnum.",
-        "Traces d'aiguille visibles : repasser en hachures croisées en changeant de direction à chaque couche.",
-        "Ne pas monter le noir trop haut : garder des réserves de peau, sinon noir sur noir et le motif se perd.",
-        "Viser un peu plus foncé que le rendu voulu : cicatrisé, l'ombrage paraît ≈ 30 % plus clair."
+      "stroke_mm": "3–4.2 (4.2 in soft mode)",
+      "angle": "more upright than for lining; the wrist swings like a pendulum",
+      "hand_speed": "fast: many short whips rather than slow passes",
+      "steps": [
+        "Go in on the dark side (against the line / where the stencil arrow starts).",
+        "Whip toward the light side while lifting the needle: it leaves the skin at the end of the motion.",
+        "Build density in light layers; do not dwell on the same spot.",
+        "Wipe to read the gradient regularly.",
+        "Go in, glide, come out: never scrape the skin.",
+        "The pendulum deposits the most in the middle of the motion; the needle's return smooths, it does not load.",
+        "Before a long gradient from a line, first soften the edge with small ovals using the corner of the magnum.",
+        "Visible needle marks: go over in cross-hatching, changing direction with each layer.",
+        "Do not push the black too high: keep skin breaks, otherwise it is black on black and the motif gets lost.",
+        "Aim a little darker than the desired result: healed, shading looks ≈ 30 % lighter."
       ],
-      "reussite": "Dégradé continu du noir vers la peau, sans traînées, ronds ni trous.",
-      "erreurs": [
-        "Traînées visibles : coups trop longs ou trop lents.",
-        "Dégradé tout gris : départ pas assez dense contre le trait."
+      "success": "Continuous gradient from black to skin, with no streaks, rings or holes.",
+      "mistakes": [
+        "Visible streaks: strokes too long or too slow.",
+        "All-grey gradient: start not dense enough against the line."
       ],
-      "statut": "sourcé",
+      "status": "sourced",
       "sources": [
         "tIQhfT3dc3w",
         "moIwII7lRJ8",
@@ -157,42 +157,42 @@
         "qFbXXqHWDF4",
         "f2OYQYdlno0"
       ],
-      "profondeur": "milieu du derme, ≈ 1–2 mm selon la personne",
-      "sortie_aiguille": "≈ 3 mm, à affiner par quarts de tour"
+      "depth": "mid-dermis, ≈ 1–2 mm depending on the person",
+      "needle_hang": "≈ 3 mm, fine-tune by quarter turns"
     },
     "pepper": {
-      "nom": "Ombrage poivré (stipple)",
+      "name": "Pepper shading (stipple)",
       "code": "P",
       "kind": "zone",
-      "encres": [
-        "noir"
+      "inks": [
+        "black"
       ],
-      "aiguilles_conseillees": [
+      "recommended_needles": [
         "RL3",
         "RL5",
         "RL7",
         "RS7"
       ],
-      "tension_v": {
+      "voltage": {
         "coil": "5",
         "rotary": "5",
         "pen": "5 V (≈ 100–110 cycles/s)"
       },
-      "course_mm": "4.2–5 (course longue ; une machine à course courte donne des points trop légers)",
-      "angle": "proche de la verticale",
-      "vitesse_main": "rapide avec machine lente, ou petits tapotements",
-      "geste": [
-        "Machine presque verticale : trop couchée, on fait des petits traits au lieu de points.",
-        "Piquer droit, ressortir droit, avancer : ne jamais glisser latéralement pendant l'appui.",
-        "La valeur vient de la densité des points, jamais de la profondeur ni d'une encre plus pâle.",
-        "Plusieurs passes croisées ; ne pas border tout le contour en points (on perd le fondu des bords).",
-        "Les zones de noir plein d'un pointillé se font à la magnum, bord fondu, puis on reprend le poivré."
+      "stroke_mm": "4.2–5 (long stroke; a short-stroke machine gives dots that are too light)",
+      "angle": "close to vertical",
+      "hand_speed": "fast with a slow machine, or small taps",
+      "steps": [
+        "Machine almost vertical: too flat and you make small dashes instead of dots.",
+        "Go in straight, come out straight, move on: never slide sideways while pressing.",
+        "Value comes from dot density, never from depth or a paler ink.",
+        "Several crossed passes; do not edge the whole outline in dots (you lose the soft fade at the edges).",
+        "Solid black areas of a stipple are done with the magnum, edge faded, then the pepper is picked back up."
       ],
-      "reussite": "Points nets et distincts, densité progressive.",
-      "erreurs": [
-        "Points qui fusionnent en tache : machine trop rapide ou main trop lente."
+      "success": "Crisp, distinct dots, progressive density.",
+      "mistakes": [
+        "Dots merging into a blotch: machine too fast or hand too slow."
       ],
-      "statut": "sourcé",
+      "status": "sourced",
       "sources": [
         "gHHSXoFWTMQ",
         "fdVfV4WGc8U",
@@ -206,39 +206,39 @@
       ]
     },
     "solid-black": {
-      "nom": "Noir plein (packing)",
-      "code": "N",
+      "name": "Solid black (packing)",
+      "code": "K",
       "kind": "zone",
-      "encres": [
-        "noir"
+      "inks": [
+        "black"
       ],
-      "aiguilles_conseillees": [
+      "recommended_needles": [
         "RM13",
         "M13",
         "RS9",
         "RM15"
       ],
-      "tension_v": {
+      "voltage": {
         "coil": "7.5–9",
         "rotary": "8–9",
-        "pen": "8–9 V (mode moteur moyen ≈ 90 Hz)"
+        "pen": "8–9 V (medium motor mode ≈ 90 Hz)"
       },
-      "course_mm": "3.5–4.2",
-      "angle": "proche de la verticale",
-      "vitesse_main": "lente : petits cercles serrés qui se chevauchent",
-      "geste": [
-        "Petite aiguille (RS9) contre les traits et dans les angles, grosse magnum au centre.",
-        "Petits cercles qui se chevauchent, ou passages croisés lents.",
-        "Saturer au premier passage ; vérifier en essuyant, combler les trous tout de suite.",
-        "Pointe trop sortie = remplissage difficile : la rentrer progressivement jusqu'à saturation régulière.",
-        "Deux passes maximum au round shader : la pression concentrée abîme vite la peau."
+      "stroke_mm": "3.5–4.2",
+      "angle": "close to vertical",
+      "hand_speed": "slow: small tight overlapping circles",
+      "steps": [
+        "Small needle (RS9) against the lines and in the corners, big magnum in the middle.",
+        "Small overlapping circles, or slow crossed passes.",
+        "Saturate on the first pass; check by wiping, fill holes right away.",
+        "Tip hanging out too far = hard to fill: bring it in gradually until saturation is even.",
+        "Two passes at most with a round shader: the concentrated pressure quickly damages the skin."
       ],
-      "reussite": "Noir uniforme, aucune peau visible, sans gonflement excessif.",
-      "erreurs": [
-        "Peau qui gonfle et rejette l'encre : zone surtravaillée → passer à une autre zone.",
-        "Trous après cicatrisation : main trop rapide."
+      "success": "Even black, no skin showing, without excessive swelling.",
+      "mistakes": [
+        "Skin swelling and rejecting the ink: zone overworked → move to another zone.",
+        "Holes after healing: hand too fast."
       ],
-      "statut": "sourcé",
+      "status": "sourced",
       "sources": [
         "20OjhHOgb5o",
         "t6441XZbolc",
@@ -253,39 +253,39 @@
       ]
     },
     "solid-red": {
-      "nom": "Rouge plein",
+      "name": "Solid red",
       "code": "R",
       "kind": "zone",
-      "encres": [
-        "rouge"
+      "inks": [
+        "red"
       ],
-      "aiguilles_conseillees": [
+      "recommended_needles": [
         "RM11",
         "RM9",
         "RS9"
       ],
-      "tension_v": {
+      "voltage": {
         "coil": "7.5–8.5",
         "rotary": "8–9.5",
         "pen": "8–9.5"
       },
-      "course_mm": "3.5–4.0",
-      "angle": "proche de la verticale",
-      "vitesse_main": "un peu plus lente que pour le noir",
-      "geste": [
-        "Couleur en dernier : le noir tache la couleur, pas l'inverse. Cartouche neuve, godet de rinçage dédié aux clairs.",
-        "Longer d'abord le bord du noir, puis remplir l'intérieur. Toucher le trait noir n'est pas grave : il ne se teinte pas.",
-        "Petits cercles lents qui se chevauchent ; essuyer après chaque zone pour repérer les manques.",
-        "Léger angle de la machine : plus d'encre déposée, moins de stries ; finir en hachures croisées pour effacer les traces.",
-        "Petite zone : round shader (RS9 ≈ 7 V) ; plus grande : magnum adaptée à la surface.",
-        "Si le rouge « ne monte pas », quitter la zone et revenir plus tard : la rougeur retombe."
+      "stroke_mm": "3.5–4.0",
+      "angle": "close to vertical",
+      "hand_speed": "a little slower than for black",
+      "steps": [
+        "Color last: black stains color, not the other way around. New cartridge, rinse cup dedicated to light colors.",
+        "First run along the edge of the black, then fill the inside. Touching the black line does not matter: it does not take the tint.",
+        "Small slow overlapping circles; wipe after each zone to spot gaps.",
+        "Slight machine angle: more ink deposited, fewer streaks; finish with cross-hatching to erase the marks.",
+        "Small zone: round shader (RS9 ≈ 7 V); larger: a magnum suited to the area.",
+        "If the red \"won't come up\", leave the zone and come back later: the redness settles down."
       ],
-      "reussite": "Rouge vif et uniforme, qui touche le contour partout.",
-      "erreurs": [
-        "Rouge qui grise : noir entraîné → essuyer, rincer dans le godet des clairs, cartouche neuve.",
-        "Rouge pâle ou troué cicatrisé : passes trop rapides ; saturer pleinement dès la première séance."
+      "success": "Bright, even red that meets the outline everywhere.",
+      "mistakes": [
+        "Red turning grey: black dragged in → wipe, rinse in the light-color cup, new cartridge.",
+        "Pale or patchy red when healed: passes too fast; fully saturate from the first session."
       ],
-      "statut": "sourcé",
+      "status": "sourced",
       "sources": [
         "20OjhHOgb5o",
         "t6441XZbolc",
@@ -302,35 +302,35 @@
       ]
     },
     "highlight-white": {
-      "nom": "Rehauts blancs",
-      "code": "B",
+      "name": "White highlights",
+      "code": "H",
       "kind": "zone",
-      "encres": [
-        "blanc"
+      "inks": [
+        "white"
       ],
-      "aiguilles_conseillees": [
+      "recommended_needles": [
         "RL5",
         "RL3",
         "RS5"
       ],
-      "tension_v": {
+      "voltage": {
         "coil": "7–8",
         "rotary": "8–9",
         "pen": "8–9"
       },
-      "course_mm": "3.5",
-      "angle": "proche de la verticale",
-      "vitesse_main": "lente, un seul passage propre",
-      "geste": [
-        "En tout dernier ; le blanc, épais, s'assouplit avec 1–2 gouttes de solution de mélange (sans racler le fond de la capsule).",
-        "Petites virgules ou réserves en bord de forme ; un godet de rinçage séparé des noirs, sinon le blanc grise.",
-        "Le blanc s'estompe un peu en cicatrisant : ne pas forcer, mais ne pas le poser trop timidement."
+      "stroke_mm": "3.5",
+      "angle": "close to vertical",
+      "hand_speed": "slow, a single clean pass",
+      "steps": [
+        "Very last; thick white loosens up with 1–2 drops of mixing solution (without scraping the bottom of the cap).",
+        "Small commas or breaks at the edge of shapes; a rinse cup separate from the blacks, otherwise the white turns grey.",
+        "White fades a little as it heals: do not force it, but do not lay it in too timidly either."
       ],
-      "reussite": "Reflets nets et petits.",
-      "erreurs": [
-        "Blanc qui rosit ou grisit : encre précédente entraînée → cartouche neuve."
+      "success": "Small, crisp highlights.",
+      "mistakes": [
+        "White turning pink or grey: previous ink dragged in → new cartridge."
       ],
-      "statut": "sourcé",
+      "status": "sourced",
       "sources": [
         "V9WRvsAEAmE",
         "4bL2nDjRu4g",
