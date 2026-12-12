@@ -1,32 +1,32 @@
 ---
-description: Pipeline de recherche YouTube → transcripts → notes → skill. Arguments : run (défaut) | status | synthese
-argument-hint: "[run|status|synthese] [taille de lot]"
+description: "YouTube research pipeline → transcripts → notes → skill. Arguments: run (default) | status | synthesis"
+argument-hint: "[run|status|synthesis] [batch size]"
 ---
 
-Mode demandé : `$ARGUMENTS` (vide = `run`, taille de lot par défaut 5).
+Requested mode: `$ARGUMENTS` (empty = `run`, default batch size 5).
 
 ## status
-Lance `python3 research/scripts/harvest.py status` et `python3 research/scripts/coverage.py`,
-puis résume en 5 lignes : vidéos cataloguées / transcrites / notées, thèmes manquants, verdict.
+Run `python3 research/scripts/harvest.py status` and `python3 research/scripts/coverage.py`,
+then summarize in 5 lines: videos cataloged / transcribed / noted, missing themes, verdict.
 
-## run — boucle jusqu'à matière suffisante
+## run — loop until there is enough material
 
-1. Si `research/index.json` n'existe pas ou si `research/sources.yaml` a changé depuis :
+1. If `research/index.json` does not exist or if `research/sources.yaml` has changed since:
    `python3 research/scripts/harvest.py list`.
-2. `python3 research/scripts/coverage.py --quiet` → si la sortie commence par `STOP`, passe
-   directement au mode **synthese**.
-3. `python3 research/scripts/harvest.py fetch -n <lot>` (choisit d'abord les vidéos qui couvrent
-   les thèmes non saturés).
-4. Pour chaque transcript produit et pas encore noté (`research/transcripts/<id>.md` sans
-   `research/notes/<id>.md`), lance l'agent **buk-transcript-miner** avec l'id — tous en parallèle,
-   dans un seul message.
-5. Quand ils ont fini : `python3 research/scripts/coverage.py` et affiche le tableau.
-6. Reviens à l'étape 2. Arrête-toi aussi si `fetch` ne trouve plus de vidéo exploitable : dis
-   alors quelles chaînes ou recherches ajouter dans `research/sources.yaml` pour les thèmes
-   manquants.
+2. `python3 research/scripts/coverage.py --quiet` → if the output starts with `STOP`, go
+   straight to **synthesis** mode.
+3. `python3 research/scripts/harvest.py fetch -n <batch>` (picks first the videos that cover
+   unsaturated themes).
+4. For each transcript produced and not yet noted (`research/transcripts/<id>.md` without
+   `research/notes/<id>.md`), run the **buk-transcript-miner** agent with the id — all in parallel,
+   in a single message.
+5. When they are done: `python3 research/scripts/coverage.py` and display the table.
+6. Go back to step 2. Also stop if `fetch` no longer finds a usable video: then say
+   which channels or searches to add to `research/sources.yaml` for the missing
+   themes.
 
-Entre deux tours, donne une ligne d'avancement (notes, thèmes saturés, nouveauté récente).
+Between two rounds, give a one-line progress update (notes, saturated themes, recent novelty).
 
-## synthese
-Lance l'agent **buk-synthese**. Ensuite, propose (sans le faire d'office) de supprimer
-`research/transcripts/` puisque les notes suffisent désormais.
+## synthesis
+Run the **buk-synthesis** agent. Then offer (without doing it automatically) to delete
+`research/transcripts/` since the notes are now enough.

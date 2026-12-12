@@ -1,27 +1,27 @@
 ---
-description: Développe le sens artistique de buk à partir de blogs et d'images old school
-argument-hint: "[collecter|analyser|appliquer]"
+description: Develops buk's artistic sense from old school blogs and images
+argument-hint: "[collect|analyze|apply]"
 ---
 
-Mode : `$ARGUMENTS` (vide = `collecter` puis `analyser`).
+Mode: `$ARGUMENTS` (empty = `collect` then `analyze`).
 
-## collecter
-1. Lis `research/design/sources_design.yaml`. Pour chaque source de priorité 1 puis 2, ouvre la
-   page (WebFetch) et repère les images utiles (étapes de construction, schémas d'ombrage,
-   photos de tatouages traditionnels nets, idéalement cicatrisés).
-2. Télécharge-les (curl) dans `research/design/images/` avec un nom parlant
-   (`t101-rose-etape6.jpg`) et ajoute une ligne `nom ; url de l'image ; url de la page` dans
-   `research/design/images/sources.txt`. 30 images maximum par session. Ce dossier n'est pas
-   versionné : ce sont les images de leurs auteurs.
-3. Note en 3–5 lignes par page les principes écrits (reformulés) dans
+## collect
+1. Read `research/design/sources_design.yaml`. For each priority 1 then 2 source, open the
+   page (WebFetch) and spot the useful images (construction steps, shading diagrams,
+   sharp photos of traditional tattoos, ideally healed).
+2. Download them (curl) into `research/design/images/` with a descriptive name
+   (`t101-rose-step6.jpg`) and add a line `name ; image url ; page url` to
+   `research/design/images/sources.txt`. 30 images maximum per session. This folder is not
+   versioned: these are their authors' images.
+3. Note in 3–5 lines per page the written principles (rephrased) in
    `research/design/notes/_pages.md`.
 
-## analyser
-Lance l'agent **buk-flash-analyst** par lots de 3–4 images, plusieurs lots en parallèle. Puis
-affiche `research/design/SYNTHESE.md`.
+## analyze
+Run the **buk-flash-analyst** agent in batches of 3–4 images, several batches in parallel. Then
+display `research/design/SYNTHESIS.md`.
 
-## appliquer
-Pour chaque proposition de `SYNTHESE.md` validée par la personne : modifie la fiche motif et/ou
-la pièce dans `assets/composants/buk_composants.py`, régénère la planche du motif, passe la
-boucle de `skills/buk/references/CRITIQUE.md` (buk_render.py + regarder les images) et montre
-l'avant/après.
+## apply
+For each proposal in `SYNTHESIS.md` approved by the person: modify the motif sheet and/or
+the part in `assets/components/buk_components.py`, regenerate the motif's plate, run the
+loop from `skills/buk/references/CRITIQUE.md` (buk_render.py + look at the images) and show
+the before/after.

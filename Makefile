@@ -1,22 +1,22 @@
 PY ?= python3
 SKILL := skills/buk
-DEMO := flashs/dague-coeur
+DEMO := flashes/dagger-heart
 
-# Toutes les cibles commencent par buk- (le « : » est réservé par make).
-.PHONY: buk-help buk-link buk-test buk-demo buk-classiques buk-motifs buk-package \
+# Every target starts with buk- (":" is reserved by make).
+.PHONY: buk-help buk-link buk-test buk-demo buk-classics buk-motifs buk-package \
         buk-research-list buk-research-fetch buk-coverage buk-clean
 
 buk-help:
-	@echo "make buk-link            relie le skill pour Claude Code (.claude/skills/buk)"
-	@echo "make buk-test            tests de bout en bout"
-	@echo "make buk-demo            régénère le flash d'exemple dague-cœur et ses calques"
-	@echo "make buk-classiques      régénère la bibliothèque de vrais flashs (images CC0 requises)"
-	@echo "make buk-motifs          régénère les pièces dessinées et leurs planches"
-	@echo "make buk-package         dist/buk.zip à importer dans claude.ai (Skills)"
-	@echo "make buk-research-list   catalogue les vidéos (research/sources.yaml)"
-	@echo "make buk-research-fetch  transcrit un lot de 5 vidéos (s'arrête si couverture atteinte)"
-	@echo "make buk-coverage        état de la couverture de recherche"
-	@echo "make buk-clean           supprime dist/ et les caches"
+	@echo "make buk-link            link the skill for Claude Code (.claude/skills/buk)"
+	@echo "make buk-test            end-to-end tests"
+	@echo "make buk-demo            rebuild the dagger-heart example flash and its stencils"
+	@echo "make buk-classics        rebuild the library of real flashes (CC0 images required)"
+	@echo "make buk-motifs          rebuild the drawn pieces and their plates"
+	@echo "make buk-package         dist/buk.zip to upload to claude.ai (Skills)"
+	@echo "make buk-research-list   list the videos (research/sources.yaml)"
+	@echo "make buk-research-fetch  transcribe a batch of 5 videos (stops when coverage is reached)"
+	@echo "make buk-coverage        research coverage status"
+	@echo "make buk-clean           remove dist/ and caches"
 
 buk-link:
 	mkdir -p .claude/skills && rm -f .claude/skills/buk && ln -sfn ../../skills/buk .claude/skills/buk
@@ -26,22 +26,22 @@ buk-test:
 	$(PY) -m unittest discover -s tests -v
 
 buk-demo:
-	$(PY) $(SKILL)/assets/flash/_generer_dague_coeur.py
+	$(PY) $(SKILL)/assets/flash/_generate_dagger_heart.py
 	mkdir -p $(DEMO)
-	cp $(SKILL)/assets/flash/dague_coeur.svg $(DEMO)/dague-coeur.svg
-	$(PY) $(SKILL)/scripts/buk_validate.py $(DEMO)/dague-coeur.svg
-	$(PY) $(SKILL)/scripts/buk_stencil.py $(DEMO)/dague-coeur.svg --by both --out $(DEMO)/calques
+	cp $(SKILL)/assets/flash/dagger_heart.svg $(DEMO)/dagger-heart.svg
+	$(PY) $(SKILL)/scripts/buk_validate.py $(DEMO)/dagger-heart.svg
+	$(PY) $(SKILL)/scripts/buk_stencil.py $(DEMO)/dagger-heart.svg --by both --out $(DEMO)/stencils
 
-buk-classiques:
+buk-classics:
 	$(PY) research/design/flash_cc0.py
 
 buk-motifs:
-	$(PY) $(SKILL)/assets/composants/_generer_exemples.py
+	$(PY) $(SKILL)/assets/components/_generate_examples.py
 
 buk-package:
 	rm -rf dist && mkdir -p dist
 	cd skills && zip -rq ../dist/buk.zip buk -x '*/__pycache__/*' '*.pyc' '*/.DS_Store'
-	@echo "dist/buk.zip prêt"
+	@echo "dist/buk.zip ready"
 
 buk-research-list:
 	$(PY) research/scripts/harvest.py list

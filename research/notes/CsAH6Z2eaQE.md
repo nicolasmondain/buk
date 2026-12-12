@@ -1,31 +1,31 @@
 ---
 video_id: CsAH6Z2eaQE
-titre: "How To Make A Tattoo Stencil | Turn Any Photo Into a Tattoo Design"
-chaine: "Daniel Yuck"
+title: "How To Make A Tattoo Stencil | Turn Any Photo Into a Tattoo Design"
+channel: "Daniel Yuck"
 url: https://www.youtube.com/watch?v=CsAH6Z2eaQE
-langue: en
-note_le: 2026-11-05
-pertinence: faible          # workflow Procreate sur photo de rose, style semi-réaliste ; seul le côté simplification/export transpose
+language: en
+noted_on: 2026-11-05
+relevance: low          # Procreate workflow on a rose photo, semi-realistic style; only the simplify/export side transfers
 themes: [stencil]
 claims:
   - theme: stencil
-    claim: "Travailler sur un canevas à la taille du papier stencil (lettre, 8,5 x 11 pouces) donne un calque imprimé proche de l'échelle réelle."
-    valeurs: {canevas_pouces: "8.5x11"}
+    claim: "Working on a canvas the size of the stencil paper (letter, 8.5 x 11 inches) gives a printed stencil close to real scale."
+    values: {canvas_inches: "8.5x11"}
     t: "02:06"
-    accord: nuance
-    nouveau: true
+    agreement: nuances
+    new: true
   - theme: stencil
-    claim: "Dans l'application, redessiner le trait sur un calque vierge en couleur voyante, puis passer saturation et luminosité à zéro pour obtenir un noir pur imprimable en thermique."
-    valeurs: {}
+    claim: "In the app, redraw the line on a blank layer in a bright color, then set saturation and brightness to zero to get pure black for thermal printing."
+    values: {}
     t: "12:32"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: stencil
-    claim: "Lisser les textures photographiques en traits nets et simplifier les zones serrées (centre de fleur) pour que le dessin se tatoue lisiblement ; on construit de l'extérieur vers le centre."
-    valeurs: {}
+    claim: "Smooth photographic textures into clean lines and simplify tight areas (flower center) so the design tattoos legibly; build from the outside toward the center."
+    values: {}
     t: "07:20"
-    accord: nouveau
-    nouveau: true
+    agreement: new
+    new: true
 ---
 
-Tutoriel Procreate (photo de rose → stencil), hors style old school. Seuls apports transposables : dessiner à l'échelle du papier stencil et simplifier les textures en traits nets avant impression thermique. Aucun réglage machine.
+Procreate tutorial (rose photo → stencil), outside the old school style. Only transferable points: draw at stencil paper scale and simplify textures into clean lines before thermal printing. No machine settings.

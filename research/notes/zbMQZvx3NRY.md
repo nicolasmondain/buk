@@ -1,67 +1,67 @@
 ---
 video_id: zbMQZvx3NRY
-titre: "All Products You Need to Start Tattooing + Workstation Setup"
-chaine: "Fani Meherzi Tattoo"
+title: "All Products You Need to Start Tattooing + Workstation Setup"
+channel: "Fani Meherzi Tattoo"
 url: https://www.youtube.com/watch?v=zbMQZvx3NRY
-langue: en
-note_le: 2026-11-05
-pertinence: moyenne
-themes: [hygiene, rouge]
+language: en
+noted_on: 2026-11-05
+relevance: medium
+themes: [hygiene, red]
 claims:
   - theme: hygiene
-    claim: "Le plan de travail est entièrement filmé, puis recouvert d'une alèse médicale fixée pour qu'elle ne glisse pas pendant la séance."
-    valeurs: {}
+    claim: "The work surface is fully wrapped in film, then covered with a medical underpad fixed so it does not slide during the session."
+    values: {}
     t: "00:31"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: hygiene
-    claim: "Le flacon de savon vert est rempli avant de commencer puis filmé ; la machine est entièrement emballée tout en laissant l'accès aux réglages de course et d'aiguille."
-    valeurs: {}
+    claim: "The green soap bottle is filled before starting then wrapped; the machine is fully bagged while leaving access to the stroke and needle settings."
+    values: {}
     t: "01:05"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: hygiene
-    claim: "Le gobelet de rinçage est stabilisé avec un second gobelet découpé et fendu, emboîté pour ne pas se renverser ; eau distillée sur vraie peau."
-    valeurs: {}
+    claim: "The rinse cup is stabilized with a second cup cut and slit, nested so it does not tip over; distilled water on real skin."
+    values: {}
     t: "02:05"
-    accord: nuance
-    nouveau: true
+    agreement: nuances
+    new: true
   - theme: hygiene
-    claim: "La vaseline se prélève avec une spatule en bois posée sur le poste ; on ne plonge jamais le gant dans le pot d'origine."
-    valeurs: {}
+    claim: "Petroleum jelly is taken with a wooden spatula placed on the station; never dip the glove into the original jar."
+    values: {}
     t: "02:37"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: hygiene
-    claim: "Les capsules d'encre (11 mm) sont calées avec un peu de vaseline dessous sur un support en bois pour qu'elles restent stables."
-    valeurs: {diametre_mm: 11}
+    claim: "Ink caps (11 mm) are held in place with a little petroleum jelly underneath on a wooden holder so they stay stable."
+    values: {diameter_mm: 11}
     t: "03:08"
-    accord: nouveau
-    nouveau: true
-  - theme: rouge
-    claim: "Toute encre, noir comme gris, doit être bien secouée avant usage pour homogénéiser les pigments."
-    valeurs: {}
+    agreement: new
+    new: true
+  - theme: red
+    claim: "Every ink, black or gray, must be shaken well before use to homogenize the pigments."
+    values: {}
     t: "03:08"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: hygiene
-    claim: "Le blanc, plus épais, s'assouplit avec une ou deux gouttes de solution de mélange ; en mélangeant, ne pas toucher le fond de la capsule."
-    valeurs: {}
+    claim: "White, being thicker, is loosened with one or two drops of mixing solution; when stirring, do not touch the bottom of the cap."
+    values: {}
     t: "04:15"
-    accord: nuance
-    nouveau: true
+    agreement: nuances
+    new: true
   - theme: hygiene
-    claim: "Le stencil par déodorant ne convient qu'à la fausse peau et jamais à la vraie peau ; un sèche-cheveux accélère le développement. À ne pas reprendre pour la peau réelle."
-    valeurs: {}
+    claim: "Deodorant stenciling only suits fake skin, never real skin; a hair dryer speeds up developing. Not to be reused on real skin."
+    values: {}
     t: "05:48"
-    accord: contredit
-    nouveau: false
+    agreement: contradicts
+    new: false
   - theme: hygiene
-    claim: "Les aiguilles usagées vont dans un collecteur dédié, jamais dans les ordures ménagères."
-    valeurs: {}
+    claim: "Used needles go into a dedicated sharps container, never household trash."
+    values: {}
     t: "06:21"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
 ---
 
-Présentation d'un kit de débutant et du montage du poste, avec beaucoup de promotion de marques. Utile uniquement pour l'hygiène générale (films, alèse, vaseline à la spatule, capsules, collecteur). Aucun réglage ni geste ; gris lavés hors palette buk.
+Overview of a beginner kit and station setup, with much brand promotion. Useful only for general hygiene (film, underpad, petroleum jelly by spatula, caps, sharps container). No settings or motion; gray washes outside the buk palette.

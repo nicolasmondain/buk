@@ -1,73 +1,73 @@
 ---
 video_id: pN5dt1BQLnE
-titre: "How To Tattoo Dotwork! Everything Covered From Machine Setup to Stencil Making +The MASSIVE MISTAKE!"
-chaine: "Jono Smith"
+title: "How To Tattoo Dotwork! Everything Covered From Machine Setup to Stencil Making +The MASSIVE MISTAKE!"
+channel: "Jono Smith"
 url: https://www.youtube.com/watch?v=pN5dt1BQLnE
-langue: en
-note_le: 2026-11-05
-pertinence: moyenne        # dotwork (pas strictement old school) ; transposable au poivré
-themes: [pepper, reglages-machine, aiguilles, stencil]
+language: en
+noted_on: 2026-11-05
+relevance: medium        # dotwork (not strictly old school); transfers to pepper shading
+themes: [pepper, machine-settings, needles, stencil]
 claims:
   - theme: pepper
-    claim: "Dotwork : points pleins, tous de même saturation. Le stipple, lui, mélange points forts et faibles, de tailles variées. Vitesse, frappe et geste font la différence."
-    valeurs: {}
+    claim: "Dotwork: solid dots, all equally saturated. Stipple mixes strong and weak dots of varied sizes. Speed, hit and motion make the difference."
+    values: {}
     t: "02:00"
-    accord: nuance
-    nouveau: true
-  - theme: reglages-machine
-    claim: "Pour des points réguliers, l'auteur règle la machine autour de 100 à 110 cycles par seconde, ordre de grandeur indicatif, avec une frappe forte comme pour un liner."
-    valeurs: {technique: pepper, vitesse: "100-110 cps"}
+    agreement: nuances
+    new: true
+  - theme: machine-settings
+    claim: "For even dots, the author sets the machine around 100 to 110 cycles per second, a rough guide, with a hard hit like a liner."
+    values: {technique: pepper, speed: "100-110 cps"}
     t: "03:34"
-    accord: nuance
-    nouveau: true
-  - theme: reglages-machine
-    claim: "Sur bobines, la frappe se règle par la tension ; beaucoup de pens rotatives ont une frappe fixe non réglable. Si elle est réglable, la mettre forte."
-    valeurs: {}
+    agreement: nuances
+    new: true
+  - theme: machine-settings
+    claim: "On coils, the hit is set by voltage; many rotary pens have a fixed, non-adjustable hit. If adjustable, set it hard."
+    values: {}
     t: "04:04"
-    accord: nouveau
-    nouveau: true
-  - theme: aiguilles
-    claim: "Pour le dotwork de précision, petite aiguille ronde (3RL) ; groupements plus larges 5RL ou 7RL possibles selon le dessin."
-    valeurs: {aiguille: "RL3, RL5, RL7"}
+    agreement: new
+    new: true
+  - theme: needles
+    claim: "For precision dotwork, a small round needle (3RL); wider groupings 5RL or 7RL possible depending on the design."
+    values: {needle: "RL3, RL5, RL7"}
     t: "04:34"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: pepper
-    claim: "Geste du point : piquer droit, ressortir droit, puis avancer, mouvement mécanique. Ne jamais glisser latéralement à l'appui, sinon points irréguliers et petits traits."
-    valeurs: {}
+    claim: "Dot motion: go in straight, come out straight, then move on, a mechanical movement. Never slide sideways while in contact, or dots turn irregular and dash-like."
+    values: {}
     t: "05:06"
-    accord: nuance
-    nouveau: true
+    agreement: nuances
+    new: true
   - theme: stencil
-    claim: "Stencil conseillé : décalque simple et net de la forme générale (papier hectographique), sans reproduire chaque point, puis tamponner au sopalin pour retirer l'excès."
-    valeurs: {}
+    claim: "Recommended stencil: a simple clean tracing of the overall shape (hectograph paper), without reproducing each dot, then dab with paper towel to remove excess."
+    values: {}
     t: "06:08"
-    accord: nouveau
-    nouveau: true
+    agreement: new
+    new: true
   - theme: stencil
-    claim: "Un stencil imprimé très détaillé, point par point, devient illisible dès qu'il est essuyé ou taché. Il est inutile et dangereux pour la suite du travail."
-    valeurs: {}
+    claim: "A very detailed printed stencil, dot by dot, becomes unreadable once wiped or smudged. It is useless and risky for the rest of the work."
+    values: {}
     t: "08:11"
-    accord: nouveau
-    nouveau: true
+    agreement: new
+    new: true
   - theme: pepper
-    claim: "Au début, poser quelques points espacés au hasard sur le stencil comme repères de la forme : si le calque s'efface, on retrouve le dessin."
-    valeurs: {}
+    claim: "At the start, place a few randomly spaced dots on the stencil as shape markers: if the stencil fades, you can still find the design."
+    values: {}
     t: "05:37"
-    accord: nouveau
-    nouveau: true
+    agreement: new
+    new: true
   - theme: pepper
-    claim: "Erreur : border tout le contour en points par prudence ; on perd les bords dégradés. Ne marquer que le minimum, avec des points très espacés aux limites."
-    valeurs: {}
+    claim: "Mistake: bordering the whole outline in dots for safety; faded edges are lost. Mark only the minimum, with very spaced dots at the limits."
+    values: {}
     t: "09:42"
-    accord: nouveau
-    nouveau: true
+    agreement: new
+    new: true
   - theme: pepper
-    claim: "Le dégradé en dotwork vient de la densité, pas d'une encre plus pâle : points serrés pour le dense, espacés pour l'effet fondu."
-    valeurs: {}
+    claim: "Dotwork gradients come from density, not paler ink: tight dots for dense areas, spaced dots for the faded effect."
+    values: {}
     t: "11:16"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
 ---
 
-Vidéo de dotwork (pas du old school pur), utile pour le poivré : geste vertical sans glisser, dégradé par la densité des points, stencil minimal et repères de points espacés. Donne une vitesse indicative (100 à 110 cps), aucune tension ni course précise. Aucune pratique dangereuse.
+Dotwork video (not pure old school), useful for pepper shading: vertical motion without sliding, gradient by dot density, minimal stencil and spaced marker dots. Gives an indicative speed (100 to 110 cps), no precise voltage or stroke. No unsafe practice.

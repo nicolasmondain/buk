@@ -1,54 +1,53 @@
-# Importer un vrai flash
+# Importing a real flash
 
-`scripts/buk_flash_import.py` convertit un motif d'une planche (scan ou photo d'un dessin) en
-flash au contrat buk. C'est la voie principale pour un dessin de qualité.
+`scripts/buk_flash_import.py` converts a motif from a sheet (scan or photo of a drawing) into a
+flash that follows the buk contract. It is the main route to a quality drawing.
 
-## Ce que fait le script
+## What the script does
 
-| Étape | Méthode | Résultat buk |
+| Step | Method | buk result |
 |---|---|---|
-| Papier | couleur médiane des pixels clairs (jaune, crème, brun) ; tout est mesuré par rapport à lui | — |
-| Trait de plume | « black-hat » (plus sombre que son voisinage, même sur un aplat rouge), squelette, raccord des bouts coupés, lissage | `lining` RL5, 0,8 mm |
-| Silhouette | union de tout ce qui est dessiné, trous bouchés, contour lissé | `bold-line` RL11, 1,4 mm |
-| Aplats | chaque région fermée par les traits prend la couleur qui y domine et se remplit jusque sous le trait | rouge → `solid-red` ; noir épais et vert → `solid-black` ; bleu → `whip` |
-| Nettoyage | petits morceaux coupés par le cadre et aplats noirs au bord (œillets de planche) supprimés | — |
+| Paper | median color of the light pixels (yellow, cream, brown); everything is measured against it | — |
+| Pen line | "black-hat" (darker than its surroundings, even on a red fill), skeleton, joining broken ends, smoothing | `lining` RL5, 0.8 mm |
+| Silhouette | union of everything drawn, holes filled, smoothed outline | `bold-line` RL11, 1.4 mm |
+| Fills | each region closed by the lines takes its dominant color and fills up to under the line | red → `solid-red`; thick black and green → `solid-black`; blue → `whip` |
+| Cleanup | small pieces cut by the crop and black fills at the edge (sheet grommets) removed | — |
 
-## Cadrage
+## Cropping
 
-- Cadre serré autour du motif avec ~3 % de marge ; aucun morceau du motif voisin.
-- Repérer les coordonnées sur une version réduite de la planche à 1000 px avec une grille
-  (voir `research/design/flash_cc0.py`, qui garde l'échelle et la boîte de chaque motif).
+- Tight frame around the motif with ~3% margin; no piece of the neighboring motif.
+- Find the coordinates on a version of the sheet downscaled to 1000 px with a grid
+  (see `research/design/flash_cc0.py`, which keeps the scale and the box of each motif).
 
-## Après l'import : retouches habituelles
+## After the import: usual touch-ups
 
-1. `buk_render.py` puis la boucle de `CRITIQUE.md`.
-2. **Lettrage** : les petites lettres manuscrites (banderoles) sortent souvent déformées. Les
-   effacer et reposer le texte (même procédure pour changer le texte d'un classique) :
+1. `buk_render.py` then the `CRITIQUE.md` loop.
+2. **Lettering**: small handwritten letters (banners) often come out distorted. Erase them and
+   set the text again (same procedure to change the text of a classic):
 
    ```python
-   import sys; sys.path.insert(0, "skills/buk/assets/composants")
-   from buk_composants import Flash
-   from buk_classiques import lettrage
-   f = Flash.depuis_svg("skills/buk/assets/classiques/hirondelle_friends.svg")
-   f.masquer_forme("M27 67.5 L40 70.5 L53 77.5 L62 78.5 L63.5 82.5 L58 85 L46 81.5 L33 77 L26.5 73.5 Z")
-   lettrage(f, "MOM", 46.5, 77.6, 6.2, ang=24)     # centre (mm), hauteur, angle de la banderole
-   f.ecrire("flashs/hirondelle-mom/hirondelle-mom.svg")
+   import sys; sys.path.insert(0, "skills/buk/assets/components")
+   from buk_components import Flash
+   from buk_classics import lettering
+   f = Flash.from_svg("skills/buk/assets/classics/swallow_friends.svg")
+   f.mask_shape("M27 67.5 L40 70.5 L53 77.5 L62 78.5 L63.5 82.5 L58 85 L46 81.5 L33 77 L26.5 73.5 Z")
+   lettering(f, "MOM", 46.5, 77.6, 6.2, ang=24)     # center (mm), height, banner angle
+   f.write("flashes/swallow-mom/swallow-mom.svg")
    ```
-   Trouver la forme de la banderole et l'angle sur `buk_render.py` + une grille en mm.
-3. **Couleurs** : le bleu des vieux flashs devient de l'ombrage noir ; le vert devient noir plein.
-   Vérifier que ça reste lisible ; sinon passer la zone en peau.
-4. **Taille** : en dessous de ~5 cm, les hachures fines des feuilles se bouchent : les supprimer.
+   Find the banner shape and angle with `buk_render.py` + a mm grid.
+3. **Colors**: the blue of old flashes becomes black shading; green becomes solid black.
+   Check that it stays readable; otherwise turn the area into skin.
+4. **Size**: below ~5 cm, the fine hatching on leaves clogs up: remove it.
 
-## Ce qu'on importe, ce qu'on n'importe pas
+## What we import, what we don't
 
-Domaine public (CC0 : planches Smithsonian, catégories Wikimedia Commons — vérifier la qualité du dessin avant d'importer), dessins de la personne,
-flashs achetés avec licence d'usage. Jamais une image de blog, d'Instagram ou d'un artiste vivant
-sans son accord : on l'analyse (principes), on ne la recopie pas.
+Public domain (CC0: Smithsonian sheets, Wikimedia Commons categories — check the drawing quality before importing), the person's own drawings,
+flashes bought with a usage license. Never an image from a blog, Instagram or a living artist
+without their consent: we analyze it (principles), we don't copy it.
 
-## Banques d'images (Magnific/Freepik, etc.)
+## Stock image sites (Magnific/Freepik, etc.)
 
-Leurs licences gratuites autorisent l'usage dans **ton** projet final, mais interdisent de mettre
-les fichiers (originaux ou modifiés) dans une collection téléchargeable par d'autres — donc dans
-ce repo public. Pour un motif de banque d'images destiné à **ton** tatouage :
-importer dans `flashs/prive/<nom>/` (ignoré par git), garder la mention d'auteur exigée par la
-licence, ne jamais le committer ni le redistribuer.
+Their free licenses allow use in **your** final project, but forbid putting the files (original or
+modified) in a collection others can download — so in this public repo. For a stock motif meant for
+**your** tattoo: import it into `flashes/private/<name>/` (ignored by git), keep the author credit
+required by the license, never commit or redistribute it.

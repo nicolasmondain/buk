@@ -1,25 +1,25 @@
 ---
 video_id: TXg915oDEi0
-titre: "How to Tattoo Detailed Stencils (Without Getting Lost or Overwhelmed)"
-chaine: "Daniel Yuck"
+title: "How to Tattoo Detailed Stencils (Without Getting Lost or Overwhelmed)"
+channel: "Daniel Yuck"
 url: https://www.youtube.com/watch?v=TXg915oDEi0
-langue: en
-note_le: 2026-11-05
-pertinence: faible
+language: en
+noted_on: 2026-11-05
+relevance: low
 themes: [stencil, whip]
 claims:
   - theme: stencil
-    claim: "Face à un stencil dense ou qui s'efface, on tatoue d'abord ce dont on est certain, en gardant la référence à portée, sans deviner les zones illisibles."
-    valeurs: {}
+    claim: "With a dense or fading stencil, tattoo first what you are sure of, keeping the reference at hand, without guessing unreadable areas."
+    values: {}
     t: "01:02"
-    accord: nouveau
-    nouveau: true
+    agreement: new
+    new: true
   - theme: whip
-    claim: "Pour une texture de poils (style hors old school), on construit par mouvements de fouet en va-et-vient avec effilés, sans contourner puis remplir, ce qui donnerait des taches."
-    valeurs: {technique: whip}
+    claim: "For fur texture (non old school style), build with back-and-forth whip strokes with tapers, not outline-then-fill, which would leave blotches."
+    values: {technique: whip}
     t: "03:36"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
 ---
 
-Vidéo centrée sur l'état d'esprit face à un stencil chargé, avec une démonstration sur une petite tête texturée (rotative sans fil, rond liner, environ 6 V). Peu de contenu technique transposable à l'old school ; le seul apport est la règle de ne tatouer que ce qui est sûr.
+Video about mindset when facing a busy stencil, with a demo on a small textured head (wireless rotary, round liner, about 6 V). Little technical content transfers to old school; the only takeaway is the rule of tattooing only what is certain.

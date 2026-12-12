@@ -1,81 +1,81 @@
-# Dermographe et réglages
+# Tattoo machine and settings
 
-> Statut : sourcé (recherche vidéo, voir `SOURCES.md`). Les fourchettes restent des points de départ ; chaque machine diffère.
-> La règle d'or : **on règle à l'oreille et au résultat sur peau synthétique**, pas au chiffre.
+> Status: sourced (video research, see `SOURCES.md`). Ranges remain starting points; every machine is different.
+> The golden rule: **tune by ear and by the result on synthetic skin**, not by the number.
 
-## Familles de machines
+## Machine families
 
-| Type | Principe | Remarque |
+| Type | Principle | Note |
 |---|---|---|
-| Bobines (coil) | Électro-aimants, ressorts | Liner et shader sont souvent deux machines différentes ; tension plus élevée |
-| Rotative | Moteur + excentrique | Polyvalente, plus silencieuse |
-| Stylo (pen) | Rotative en forme de stylo, cartouches | Le plus courant pour débuter |
+| Coil | Electromagnets, springs | Liner and shader are often two different machines; higher voltage |
+| Rotary | Motor + cam | Versatile, quieter |
+| Pen | Pen-shaped rotary, cartridges | The most common for beginners |
 
-## Course (stroke)
+## Stroke
 
-Distance parcourue par l'aiguille. Machines à course réglable ou fixe.
+Distance the needle travels. Machines with adjustable or fixed stroke.
 
-| Course | Usage |
+| Stroke | Use |
 |---|---|
-| ~3,5–4,2 mm | Lining et remplissage : frappe franche, encre bien déposée |
-| ~2,5–3,5 mm | Ombrage doux (whip), moins de traumatisme |
+| ~3.5–4.2 mm | Lining and packing: solid hit, ink well deposited |
+| ~2.5–3.5 mm | Soft shading (whip), less trauma |
 
-## Tension (point de départ)
+## Voltage (starting point)
 
-| Tâche | Bobines | Rotative / stylo |
+| Task | Coil | Rotary / pen |
 |---|---|---|
-| Lining | 7–8,5 V | 8–9 V |
-| Whip / ombrage | 6–7,5 V | 7–8 V |
-| Noir plein | 7,5–9 V | 8,5–10 V |
-| Rouge plein | 7,5–8,5 V | 8–9,5 V |
-| Rehauts blancs | 7–8 V | 8–9 V |
+| Lining | 7–8.5 V | 8–9 V |
+| Whip / shading | 6–7.5 V | 7–8 V |
+| Solid black | 7.5–9 V | 8.5–10 V |
+| Solid red | 7.5–8.5 V | 8–9.5 V |
+| White highlights | 7–8 V | 8–9 V |
 
-Logique : plus la tension est haute, plus l'aiguille tape vite ; il faut alors que la main avance
-plus vite pour le même résultat. **Vitesse de main et vitesse machine vont ensemble.**
+Logic: the higher the voltage, the faster the needle hits; the hand then has to move faster for
+the same result. **Hand speed and machine speed go together.**
 
-## Prise en main
+## Handling
 
-- Tenir la machine comme un stylo, le petit doigt ou le tranchant de la main posé sur la peau
-  (point d'appui) pour stabiliser.
-- Angle : ~45–60° pour le lining (« tirer » le trait), plus droit pour le remplissage.
-- Pédale ou interrupteur : démarrer la machine **avant** de toucher la peau, la lever avant de
-  l'arrêter.
+- Hold the machine like a pen, the little finger or the edge of the hand resting on the skin
+  (anchor point) for stability.
+- Angle: ~45–60° for lining ("pulling" the line), more upright for packing.
+- Foot pedal or switch: start the machine **before** touching the skin, lift off before stopping
+  it.
 
-## Pendant la séance
+## During the session
 
-- Si le trait est tremblé ou « mâché » : main trop lente, tension trop haute, ou peau mal tendue.
-- Si le trait est pâle après essuyage : trop superficiel ou main trop rapide.
-- Si ça saigne beaucoup et que l'encre ne tient pas : trop profond ou zone surtravaillée.
+- If the line is shaky or "chewed": hand too slow, voltage too high, or skin not stretched enough.
+- If the line is pale after wiping: too shallow or hand too fast.
+- If it bleeds a lot and the ink won't hold: too deep or overworked area.
 
-## Sortie d'aiguille (needle hang) — le réglage qu'on oublie
+## Needle hang — the setting people forget
 
-Sur stylo à cartouches, la sortie de la pointe hors de la cartouche règle le **débit d'encre** :
+On a cartridge pen, how far the tip sticks out of the cartridge sets the **ink flow**:
 
-| Sortie | Effet | Usage |
+| Hang | Effect | Use |
 |---|---|---|
-| ≈ 4 mm | débit généreux | ligne bien alimentée |
-| ≈ 3 mm | débit moyen | ombrage (réglage habituel), à affiner par quarts de tour |
-| ≈ 5 mm | trop peu d'encre | — |
-| pointe presque rentrée | trop d'encre, travail inconfortable | — |
+| ≈ 4 mm | generous flow | well-fed line |
+| ≈ 3 mm | medium flow | shading (usual setting), fine-tune by quarter turns |
+| ≈ 5 mm | too little ink | — |
+| tip almost retracted | too much ink, uncomfortable to work | — |
 
-Règle : **plus la pointe sort, moins d'encre arrive**. Deux cartouches « identiques » peuvent avoir
-une ouverture différente : on règle par essais sur peau d'entraînement, par fractions de mm.
+Rule: **the further the tip sticks out, the less ink comes through**. Two "identical" cartridges
+can have a different opening: tune by trial on practice skin, by fractions of a mm.
 
-## Volts ou hertz
+## Volts or hertz
 
-Les machines sans fil récentes se règlent en **volts** (vitesse fixe, même si la peau résiste) ou en
-**hertz** (le moteur compense la résistance) — jamais les deux à la fois. Repère cité : 8 V ≈ 90 Hz.
-Mémoriser un préréglage « trait » et un préréglage « ombrage ». Sur une machine à **bobines**, la
-force de frappe dépend de la tension ; beaucoup de stylos rotatifs ont une frappe fixe.
+Recent wireless machines are set in **volts** (fixed speed, even if the skin resists) or in
+**hertz** (the motor compensates for resistance) — never both at once. Reference cited: 8 V ≈ 90 Hz.
+Save a "line" preset and a "shading" preset. On a **coil** machine, hitting force depends on the
+voltage; many rotary pens have a fixed hit.
 
-## Tension : la relation qui compte
+## Voltage: the relationship that matters
 
-Plus la tension est haute, plus les impacts sont rapprochés et moins on voit de traces d'aiguille —
-à condition d'avancer plus vite. À 5 V, les traces restent visibles : acceptable en traditionnel
-(c'est même le grain du whip), pas pour des fondus lisses de réalisme.
+The higher the voltage, the closer together the impacts and the fewer needle marks you see —
+provided you move faster. At 5 V, the marks stay visible: acceptable in traditional (it's even the
+grain of the whip), not for smooth realism gradients.
 
-## Prise
+## Grip
 
-Ne pas tenir la machine à 90° en lining ni en remplissage : un léger angle facilite l'entrée et
-améliore la saturation (exception : le poivré, presque vertical). Un ruban de grip autour du corps
-de la machine épaissit la prise et amortit les vibrations (fatigue, tremblement).
+Don't hold the machine at 90° for lining or packing: a slight angle makes entry easier and
+improves saturation (exception: pepper shading, almost vertical). Grip tape wrapped around the
+machine body thickens the grip and dampens vibration (fatigue, shaking).

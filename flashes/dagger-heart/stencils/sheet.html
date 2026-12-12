@@ -1,0 +1,845 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Dagger and heart — stencils</title><style>
+:root{--ink:#111;--red:#C1121F;--paper:#FBF6EC;--line:#d9cfbf;--muted:#6b6257}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e2d4;color:var(--ink);font:13px/1.45 "Helvetica Neue",Arial,sans-serif}
+.page{width:210mm;min-height:297mm;margin:12px auto;padding:12mm;background:var(--paper);
+  box-shadow:0 2px 12px rgba(0,0,0,.15);position:relative}
+h1,h2{font-family:Impact,"Arial Black","Helvetica Neue",sans-serif;letter-spacing:.04em;
+  text-transform:uppercase;margin:0}
+h1{font-size:30px}h2{font-size:20px;margin-bottom:2mm}
+.rule{height:3px;background:var(--red);margin:3mm 0 4mm;box-shadow:0 3px 0 var(--ink)}
+.meta{color:var(--muted);font-size:12px}
+.row{display:flex;gap:8mm;align-items:flex-start}
+.col{flex:1;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:11.5px}
+th,td{border-bottom:1px solid var(--line);padding:1.6mm 1.4mm;text-align:left;vertical-align:top}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.badge{display:inline-block;padding:0 1.8mm;border:1px solid currentColor;border-radius:2mm;
+  font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.seed{color:#9a6b00}.sourced{color:#1d6b34}
+.ink{display:inline-block;width:3mm;height:3mm;border:1px solid #111;vertical-align:-0.4mm;margin-right:1mm}
+.stencil{background:#fff;border:1px dashed #b9ae9c;display:inline-block;line-height:0}
+.preview{max-width:100%;height:auto}
+.preview svg{max-width:68mm;max-height:105mm;width:auto;height:auto}
+ul{margin:1mm 0 2mm 4.5mm;padding:0}li{margin:.4mm 0}
+.mat{font-size:11.5px;list-style:none;margin-left:0}
+.k{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.06em;margin-top:2.4mm}
+.ruler{margin-top:4mm}
+.note{font-size:11px;color:var(--muted)}
+.warn{color:var(--red);font-weight:600}
+.step{font-family:Impact,"Arial Black",sans-serif;color:var(--red);font-size:26px;line-height:1;margin-right:3mm}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none;background:#fff;min-height:0;page-break-after:always}
+  @page{size:A4;margin:0}}
+</style></head><body>
+<section class="page">
+  <h1>Dagger and heart</h1>
+  <div class="meta">buk · session sheet · 2026-12-12 · 87.5 × 132.5 mm
+   · forearm · machine: pen </div>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col" style="flex:0 0 68mm"><div class="preview"><svg xmlns="http://www.w3.org/2000/svg" width="87.5mm" height="132.5mm" viewBox="0 0 87.5 132.5"><defs><pattern id="pepper" width="1.2" height="1.2" patternUnits="userSpaceOnUse"><circle cx="0.3" cy="0.3" r="0.22" fill="#111111" /><circle cx="0.9" cy="0.9" r="0.18" fill="#111111" /></pattern><linearGradient id="whip1" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0" stop-color="#111111" stop-opacity="1" /><stop offset="0.35" stop-color="#111111" stop-opacity="0.7" /><stop offset="1" stop-color="#111111" stop-opacity="0" /></linearGradient><linearGradient id="whip2" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0" stop-color="#111111" stop-opacity="1" /><stop offset="0.35" stop-color="#111111" stop-opacity="0.7" /><stop offset="1" stop-color="#111111" stop-opacity="0" /></linearGradient><linearGradient id="whip3" x1="0.15" y1="0.85" x2="0.85" y2="0.15"><stop offset="0" stop-color="#111111" stop-opacity="1" /><stop offset="0.35" stop-color="#111111" stop-opacity="0.7" /><stop offset="1" stop-color="#111111" stop-opacity="0" /></linearGradient></defs><rect x="0" y="0" width="87.5" height="132.5" fill="#F1D3B3" /><g id="preview-shading-blade"><path fill="url(#whip1)" d="M 39.38 30.00 L 43.75 30.00 L 43.75 50.00 L 42.50 47.84 L 41.25 46.14 L 40.00 44.75 L 39.38 44.16 Z" stroke="none" />
+    <path fill="url(#whip2)" d="M 39.38 89.16 L 40.00 89.64 L 41.25 90.59 L 42.50 91.54 L 43.75 92.50 L 43.75 120.00 L 39.38 102.50 Z" stroke="none" />
+  </g><g id="preview-red"><path fill="#C1121F" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" stroke="none" />
+    <path fill="#C1121F" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" stroke="none" />
+    <path fill="#C1121F" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" stroke="none" />
+    <path fill="#C1121F" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" stroke="none" />
+  </g><g id="preview-shading-heart"><path fill="url(#whip3)" d="M 43.75 87.88 C 38.75 83.12 32.50 76.88 26.25 70.62 C 18.12 62.50 15.75 52.50 17.50 44.38 C 20.00 42.50 22.50 41.75 24.38 41.75 C 23.12 51.25 26.25 60.62 33.75 68.12 C 38.12 72.50 41.88 76.88 43.75 80.00 Z" stroke="none" />
+  </g><g id="preview-solid-black"><path fill="#111111" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 51.25 14.38 46.88 17.50 44.38 C 15.75 52.50 18.12 62.50 26.25 70.62 C 32.50 76.88 38.75 83.12 43.75 87.88 Z" stroke="none" />
+    <path fill="#111111" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" stroke="none" />
+    <path fill="#111111" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" stroke="none" />
+    <circle cx="43.75" cy="9.38" r="4.00" fill="#111111" stroke="none" />
+    <circle cx="23.75" cy="27.38" r="2.38" fill="#111111" stroke="none" />
+    <circle cx="63.75" cy="27.38" r="2.38" fill="#111111" stroke="none" />
+  </g><g id="preview-highlights"><path fill="#FFFFFF" d="M 61.25 45.00 C 65.62 45.00 69.38 48.25 70.00 53.25 C 67.75 50.50 64.50 48.25 61.25 47.50 C 60.12 47.12 60.12 45.25 61.25 45.00 Z" stroke="none" />
+    <circle cx="42.50" cy="8.00" r="0.94" fill="#FFFFFF" stroke="none" />
+    <circle cx="44.60" cy="126.76" r="0.63" fill="#FFFFFF" stroke="none" />
+    <circle cx="27.29" cy="87.36" r="0.77" fill="#FFFFFF" stroke="none" />
+    <circle cx="63.45" cy="93.62" r="0.70" fill="#FFFFFF" stroke="none" />
+  </g><g id="preview-outline"><path stroke-width="1.4" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" />
+    <path stroke-width="1.4" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 30.00 L 39.38 44.16" />
+    <path stroke-width="1.4" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" d="M 48.12 30.00 L 48.12 44.16" />
+    <path stroke-width="1.4" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 89.16 L 39.38 102.50 L 43.75 120.00 L 48.12 102.50 L 48.12 89.16" />
+    <path stroke-width="1.4" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" />
+    <path stroke-width="1.4" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" />
+    <circle cx="43.75" cy="9.38" r="4.00" stroke-width="1.4" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.75" cy="27.38" r="2.38" stroke-width="1.4" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="63.75" cy="27.38" r="2.38" stroke-width="1.4" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" />
+  </g><g id="preview-inner"><path stroke-width="1.0" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 30.00 L 43.75 50.00" />
+    <path stroke-width="1.0" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 L 43.75 116.25" />
+    <path stroke-width="1.0" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" />
+    <path stroke-width="1.0" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" />
+    <path stroke-width="1.0" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" />
+  </g></svg></div>
+      <div class="note">Visible surfaces ≈ black 21.4 % · shading 18.8 % · red 58.6 % · white 1.1 % · skin 0.0 %</div>
+    </div>
+    <div class="col">
+      <h2>Run-through</h2>
+      <table><tr><th>#</th><th>Step</th><th>Needle</th><th>Ink</th><th>pen</th></tr><tr><td><b>1</b></td><td>Outer outline (bold line)<div class='note'>outline</div></td><td><b>RL11</b></td><td><span class='ink' style='background:#111111'></span>black</td><td>7.5–8.5 V</td></tr><tr><td><b>2</b></td><td>Inner lines (lining)<div class='note'>inner</div></td><td><b>RL7</b></td><td><span class='ink' style='background:#111111'></span>black</td><td>7.5–8.5 V</td></tr><tr><td><b>3</b></td><td>Whip shading<div class='note'>shading-blade</div></td><td><b>RM7</b></td><td><span class='ink' style='background:#111111'></span>black</td><td>5–7 V</td></tr><tr><td><b>3</b></td><td>Whip shading<div class='note'>shading-heart</div></td><td><b>RM9</b></td><td><span class='ink' style='background:#111111'></span>black</td><td>5–7 V</td></tr><tr><td><b>4</b></td><td>Solid black (packing)<div class='note'>solid-black</div></td><td><b>RS9</b></td><td><span class='ink' style='background:#111111'></span>black</td><td>8–9 V</td></tr><tr><td><b>5</b></td><td>Solid red<div class='note'>red</div></td><td><b>RM11</b></td><td><span class='ink' style='background:#C1121F'></span>red</td><td>8–9.5 V</td></tr><tr><td><b>6</b></td><td>White highlights<div class='note'>highlights</div></td><td><b>RL5</b></td><td><span class='ink' style='background:#FFFFFF'></span>white</td><td>8–9 V</td></tr></table>
+      <div class="k">Supplies</div>
+      <ul class="mat"><li>☐ Cartridge <b>RL11 (black)</b> — outline</li><li>☐ Cartridge <b>RL7 (black)</b> — inner</li><li>☐ Cartridge <b>RM7 (black)</b> — shading-blade</li><li>☐ Cartridge <b>RM9 (black)</b> — shading-heart</li><li>☐ Cartridge <b>RS9 (black)</b> — solid-black</li><li>☐ Cartridge <b>RM11 (red)</b> — red</li><li>☐ Cartridge <b>RL5 (white)</b> — highlights</li><li>☐ Black ink (REACH compliant, batch number noted)</li><li>☐ Red ink (REACH compliant, batch number noted)</li><li>☐ White ink (REACH compliant, batch number noted)</li>
+        <li>☐ Transfer paper + stencil application solution · disposable razor · antiseptic</li>
+        <li>☐ Nitrile gloves · barrier film · ink caps · petroleum jelly · tongue depressors · paper towels</li>
+        <li>☐ Green soap/cleaning solution · rinse cup · sharps container (DASRI in France) · dressing</li></ul>
+      <p class='warn'>Red present: patch test recommended (the most allergenic pigment).</p>
+    </div>
+  </div>
+  <div class="k">Design check</div><ul><li>Nothing to report.</li></ul>
+  <div class="k">Stencil key</div>
+  <div class="note">Solid line = to tattoo · tight dotted line = zone boundary (do not line) ·
+   wide dotted line = outline guide · W whip · P pepper · K solid black · R red · H white highlight · arrow = whip direction.
+   "seed" values are starting points: dial them in on synthetic skin before real skin.</div>
+  <div class="ruler"><svg width="52mm" height="8mm" viewBox="-1 -0.5 52 8"><line x1="0" y1="0" x2="0" y2="4" stroke="#111" stroke-width="0.2"/><line x1="1" y1="0" x2="1" y2="2" stroke="#111" stroke-width="0.2"/><line x1="2" y1="0" x2="2" y2="2" stroke="#111" stroke-width="0.2"/><line x1="3" y1="0" x2="3" y2="2" stroke="#111" stroke-width="0.2"/><line x1="4" y1="0" x2="4" y2="2" stroke="#111" stroke-width="0.2"/><line x1="5" y1="0" x2="5" y2="2" stroke="#111" stroke-width="0.2"/><line x1="6" y1="0" x2="6" y2="2" stroke="#111" stroke-width="0.2"/><line x1="7" y1="0" x2="7" y2="2" stroke="#111" stroke-width="0.2"/><line x1="8" y1="0" x2="8" y2="2" stroke="#111" stroke-width="0.2"/><line x1="9" y1="0" x2="9" y2="2" stroke="#111" stroke-width="0.2"/><line x1="10" y1="0" x2="10" y2="4" stroke="#111" stroke-width="0.2"/><line x1="11" y1="0" x2="11" y2="2" stroke="#111" stroke-width="0.2"/><line x1="12" y1="0" x2="12" y2="2" stroke="#111" stroke-width="0.2"/><line x1="13" y1="0" x2="13" y2="2" stroke="#111" stroke-width="0.2"/><line x1="14" y1="0" x2="14" y2="2" stroke="#111" stroke-width="0.2"/><line x1="15" y1="0" x2="15" y2="2" stroke="#111" stroke-width="0.2"/><line x1="16" y1="0" x2="16" y2="2" stroke="#111" stroke-width="0.2"/><line x1="17" y1="0" x2="17" y2="2" stroke="#111" stroke-width="0.2"/><line x1="18" y1="0" x2="18" y2="2" stroke="#111" stroke-width="0.2"/><line x1="19" y1="0" x2="19" y2="2" stroke="#111" stroke-width="0.2"/><line x1="20" y1="0" x2="20" y2="4" stroke="#111" stroke-width="0.2"/><line x1="21" y1="0" x2="21" y2="2" stroke="#111" stroke-width="0.2"/><line x1="22" y1="0" x2="22" y2="2" stroke="#111" stroke-width="0.2"/><line x1="23" y1="0" x2="23" y2="2" stroke="#111" stroke-width="0.2"/><line x1="24" y1="0" x2="24" y2="2" stroke="#111" stroke-width="0.2"/><line x1="25" y1="0" x2="25" y2="2" stroke="#111" stroke-width="0.2"/><line x1="26" y1="0" x2="26" y2="2" stroke="#111" stroke-width="0.2"/><line x1="27" y1="0" x2="27" y2="2" stroke="#111" stroke-width="0.2"/><line x1="28" y1="0" x2="28" y2="2" stroke="#111" stroke-width="0.2"/><line x1="29" y1="0" x2="29" y2="2" stroke="#111" stroke-width="0.2"/><line x1="30" y1="0" x2="30" y2="4" stroke="#111" stroke-width="0.2"/><line x1="31" y1="0" x2="31" y2="2" stroke="#111" stroke-width="0.2"/><line x1="32" y1="0" x2="32" y2="2" stroke="#111" stroke-width="0.2"/><line x1="33" y1="0" x2="33" y2="2" stroke="#111" stroke-width="0.2"/><line x1="34" y1="0" x2="34" y2="2" stroke="#111" stroke-width="0.2"/><line x1="35" y1="0" x2="35" y2="2" stroke="#111" stroke-width="0.2"/><line x1="36" y1="0" x2="36" y2="2" stroke="#111" stroke-width="0.2"/><line x1="37" y1="0" x2="37" y2="2" stroke="#111" stroke-width="0.2"/><line x1="38" y1="0" x2="38" y2="2" stroke="#111" stroke-width="0.2"/><line x1="39" y1="0" x2="39" y2="2" stroke="#111" stroke-width="0.2"/><line x1="40" y1="0" x2="40" y2="4" stroke="#111" stroke-width="0.2"/><line x1="41" y1="0" x2="41" y2="2" stroke="#111" stroke-width="0.2"/><line x1="42" y1="0" x2="42" y2="2" stroke="#111" stroke-width="0.2"/><line x1="43" y1="0" x2="43" y2="2" stroke="#111" stroke-width="0.2"/><line x1="44" y1="0" x2="44" y2="2" stroke="#111" stroke-width="0.2"/><line x1="45" y1="0" x2="45" y2="2" stroke="#111" stroke-width="0.2"/><line x1="46" y1="0" x2="46" y2="2" stroke="#111" stroke-width="0.2"/><line x1="47" y1="0" x2="47" y2="2" stroke="#111" stroke-width="0.2"/><line x1="48" y1="0" x2="48" y2="2" stroke="#111" stroke-width="0.2"/><line x1="49" y1="0" x2="49" y2="2" stroke="#111" stroke-width="0.2"/><line x1="50" y1="0" x2="50" y2="4" stroke="#111" stroke-width="0.2"/><line x1="0" y1="0" x2="50" y2="0" stroke="#111" stroke-width="0.3"/><text x="25" y="7.2" font-size="2.6" text-anchor="middle" font-family="Arial">50 mm, check after printing</text></svg></div>
+</section>
+<section class="page">
+  <h1>Master stencil</h1><div class="meta">To apply on the skin · 1:1 scale · print at 100 %</div>
+  <div class="rule"></div>
+  <div class="stencil"><svg xmlns="http://www.w3.org/2000/svg" width="87.5mm" height="132.5mm" viewBox="0 0 87.5 132.5"><rect x="0" y="0" width="87.5" height="132.5" fill="#FFFFFF" /><g><g id="stencil-shading-blade"><path fill="none" d="M 39.38 30.00 L 43.75 30.00 L 43.75 50.00 L 42.50 47.84 L 41.25 46.14 L 40.00 44.75 L 39.38 44.16 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="41.56" y="33.65" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">W</text><line x1="39.82" y1="35.38" x2="43.31" y2="35.38" stroke="#000000" stroke-width="0.3" stroke-linecap="round" /><polygon points="43.31,35.38 42.31,35.93 42.31,34.83" fill="#000000" /><path fill="none" d="M 39.38 89.16 L 40.00 89.64 L 41.25 90.59 L 42.50 91.54 L 43.75 92.50 L 43.75 120.00 L 39.38 102.50 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+  <text x="41.56" y="95.45" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">W</text><line x1="39.82" y1="97.18" x2="43.31" y2="97.18" stroke="#000000" stroke-width="0.3" stroke-linecap="round" /><polygon points="43.31,97.18 42.31,97.73 42.31,96.63" fill="#000000" /></g><g id="stencil-shading-heart"><path fill="none" d="M 43.75 87.88 C 38.75 83.12 32.50 76.88 26.25 70.62 C 18.12 62.50 15.75 52.50 17.50 44.38 C 20.00 42.50 22.50 41.75 24.38 41.75 C 23.12 51.25 26.25 60.62 33.75 68.12 C 38.12 72.50 41.88 76.88 43.75 80.00 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+  <text x="21.45" y="56.36" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">W</text><line x1="21.38" y1="59.35" x2="25.59" y2="55.14" stroke="#000000" stroke-width="0.3" stroke-linecap="round" /><polygon points="25.59,55.14 25.27,56.23 24.49,55.45" fill="#000000" /></g><g id="stencil-solid-black"><path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 51.25 14.38 46.88 17.50 44.38 C 15.75 52.50 18.12 62.50 26.25 70.62 C 32.50 76.88 38.75 83.12 43.75 87.88 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="17.71" y="65.58" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text><path fill="none" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="43.75" y="22.55" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text><path fill="none" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="29.17" y="28.53" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text><circle cx="43.75" cy="9.38" r="4.00" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="43.75" y="10.53" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text><circle cx="23.75" cy="27.38" r="2.38" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="23.75" y="28.53" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text><circle cx="63.75" cy="27.38" r="2.38" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+  <text x="63.75" y="28.53" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text></g><g id="stencil-red"><path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="43.75" y="69.59" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">R</text><path fill="none" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="43.75" y="128.48" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">R</text><path fill="none" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="26.25" y="89.21" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">R</text><path fill="none" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+  <text x="62.5" y="95.4" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">R</text></g><g id="stencil-highlights"><path fill="none" d="M 61.25 45.00 C 65.62 45.00 69.38 48.25 70.00 53.25 C 67.75 50.50 64.50 48.25 61.25 47.50 C 60.12 47.12 60.12 45.25 61.25 45.00 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="64.8" y="48.17" font-size="2.13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">H</text><circle cx="42.50" cy="8.00" r="0.94" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <circle cx="44.60" cy="126.76" r="0.63" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <circle cx="27.29" cy="87.36" r="0.77" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <circle cx="63.45" cy="93.62" r="0.70" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+  </g><g id="stencil-outline"><path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" />
+    <path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 30.00 L 39.38 44.16" />
+    <path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 48.12 30.00 L 48.12 44.16" />
+    <path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 89.16 L 39.38 102.50 L 43.75 120.00 L 48.12 102.50 L 48.12 89.16" />
+    <path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" />
+    <path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" />
+    <circle cx="43.75" cy="9.38" r="4.00" stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.75" cy="27.38" r="2.38" stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="63.75" cy="27.38" r="2.38" stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" />
+  </g><g id="stencil-inner"><path stroke-width="1.0" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 30.00 L 43.75 50.00" />
+    <path stroke-width="1.0" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 L 43.75 116.25" />
+    <path stroke-width="1.0" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" />
+    <path stroke-width="1.0" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" />
+    <path stroke-width="1.0" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" />
+  </g></g></svg></div>
+  <div class="ruler"><svg width="52mm" height="8mm" viewBox="-1 -0.5 52 8"><line x1="0" y1="0" x2="0" y2="4" stroke="#111" stroke-width="0.2"/><line x1="1" y1="0" x2="1" y2="2" stroke="#111" stroke-width="0.2"/><line x1="2" y1="0" x2="2" y2="2" stroke="#111" stroke-width="0.2"/><line x1="3" y1="0" x2="3" y2="2" stroke="#111" stroke-width="0.2"/><line x1="4" y1="0" x2="4" y2="2" stroke="#111" stroke-width="0.2"/><line x1="5" y1="0" x2="5" y2="2" stroke="#111" stroke-width="0.2"/><line x1="6" y1="0" x2="6" y2="2" stroke="#111" stroke-width="0.2"/><line x1="7" y1="0" x2="7" y2="2" stroke="#111" stroke-width="0.2"/><line x1="8" y1="0" x2="8" y2="2" stroke="#111" stroke-width="0.2"/><line x1="9" y1="0" x2="9" y2="2" stroke="#111" stroke-width="0.2"/><line x1="10" y1="0" x2="10" y2="4" stroke="#111" stroke-width="0.2"/><line x1="11" y1="0" x2="11" y2="2" stroke="#111" stroke-width="0.2"/><line x1="12" y1="0" x2="12" y2="2" stroke="#111" stroke-width="0.2"/><line x1="13" y1="0" x2="13" y2="2" stroke="#111" stroke-width="0.2"/><line x1="14" y1="0" x2="14" y2="2" stroke="#111" stroke-width="0.2"/><line x1="15" y1="0" x2="15" y2="2" stroke="#111" stroke-width="0.2"/><line x1="16" y1="0" x2="16" y2="2" stroke="#111" stroke-width="0.2"/><line x1="17" y1="0" x2="17" y2="2" stroke="#111" stroke-width="0.2"/><line x1="18" y1="0" x2="18" y2="2" stroke="#111" stroke-width="0.2"/><line x1="19" y1="0" x2="19" y2="2" stroke="#111" stroke-width="0.2"/><line x1="20" y1="0" x2="20" y2="4" stroke="#111" stroke-width="0.2"/><line x1="21" y1="0" x2="21" y2="2" stroke="#111" stroke-width="0.2"/><line x1="22" y1="0" x2="22" y2="2" stroke="#111" stroke-width="0.2"/><line x1="23" y1="0" x2="23" y2="2" stroke="#111" stroke-width="0.2"/><line x1="24" y1="0" x2="24" y2="2" stroke="#111" stroke-width="0.2"/><line x1="25" y1="0" x2="25" y2="2" stroke="#111" stroke-width="0.2"/><line x1="26" y1="0" x2="26" y2="2" stroke="#111" stroke-width="0.2"/><line x1="27" y1="0" x2="27" y2="2" stroke="#111" stroke-width="0.2"/><line x1="28" y1="0" x2="28" y2="2" stroke="#111" stroke-width="0.2"/><line x1="29" y1="0" x2="29" y2="2" stroke="#111" stroke-width="0.2"/><line x1="30" y1="0" x2="30" y2="4" stroke="#111" stroke-width="0.2"/><line x1="31" y1="0" x2="31" y2="2" stroke="#111" stroke-width="0.2"/><line x1="32" y1="0" x2="32" y2="2" stroke="#111" stroke-width="0.2"/><line x1="33" y1="0" x2="33" y2="2" stroke="#111" stroke-width="0.2"/><line x1="34" y1="0" x2="34" y2="2" stroke="#111" stroke-width="0.2"/><line x1="35" y1="0" x2="35" y2="2" stroke="#111" stroke-width="0.2"/><line x1="36" y1="0" x2="36" y2="2" stroke="#111" stroke-width="0.2"/><line x1="37" y1="0" x2="37" y2="2" stroke="#111" stroke-width="0.2"/><line x1="38" y1="0" x2="38" y2="2" stroke="#111" stroke-width="0.2"/><line x1="39" y1="0" x2="39" y2="2" stroke="#111" stroke-width="0.2"/><line x1="40" y1="0" x2="40" y2="4" stroke="#111" stroke-width="0.2"/><line x1="41" y1="0" x2="41" y2="2" stroke="#111" stroke-width="0.2"/><line x1="42" y1="0" x2="42" y2="2" stroke="#111" stroke-width="0.2"/><line x1="43" y1="0" x2="43" y2="2" stroke="#111" stroke-width="0.2"/><line x1="44" y1="0" x2="44" y2="2" stroke="#111" stroke-width="0.2"/><line x1="45" y1="0" x2="45" y2="2" stroke="#111" stroke-width="0.2"/><line x1="46" y1="0" x2="46" y2="2" stroke="#111" stroke-width="0.2"/><line x1="47" y1="0" x2="47" y2="2" stroke="#111" stroke-width="0.2"/><line x1="48" y1="0" x2="48" y2="2" stroke="#111" stroke-width="0.2"/><line x1="49" y1="0" x2="49" y2="2" stroke="#111" stroke-width="0.2"/><line x1="50" y1="0" x2="50" y2="4" stroke="#111" stroke-width="0.2"/><line x1="0" y1="0" x2="50" y2="0" stroke="#111" stroke-width="0.3"/><text x="25" y="7.2" font-size="2.6" text-anchor="middle" font-family="Arial">50 mm, check after printing</text></svg></div>
+</section>
+<section class="page">
+  <div class="row" style="align-items:center"><span class="step">1</span>
+    <div><h1>RL11 · black ink</h1><div class="meta">stencil per needle · file stencil-needle-rl11-black.svg</div></div></div>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col" style="flex:0 0 auto"><div class="stencil"><svg xmlns="http://www.w3.org/2000/svg" width="87.5mm" height="132.5mm" viewBox="0 0 87.5 132.5"><rect x="0" y="0" width="87.5" height="132.5" fill="#FFFFFF" /><g><g id="context"><path fill="none" d="M 39.38 30.00 L 43.75 30.00 L 43.75 50.00 L 42.50 47.84 L 41.25 46.14 L 40.00 44.75 L 39.38 44.16 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 39.38 89.16 L 40.00 89.64 L 41.25 90.59 L 42.50 91.54 L 43.75 92.50 L 43.75 120.00 L 39.38 102.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 87.88 C 38.75 83.12 32.50 76.88 26.25 70.62 C 18.12 62.50 15.75 52.50 17.50 44.38 C 20.00 42.50 22.50 41.75 24.38 41.75 C 23.12 51.25 26.25 60.62 33.75 68.12 C 38.12 72.50 41.88 76.88 43.75 80.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 51.25 14.38 46.88 17.50 44.38 C 15.75 52.50 18.12 62.50 26.25 70.62 C 32.50 76.88 38.75 83.12 43.75 87.88 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="43.75" cy="9.38" r="4.00" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="23.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 61.25 45.00 C 65.62 45.00 69.38 48.25 70.00 53.25 C 67.75 50.50 64.50 48.25 61.25 47.50 C 60.12 47.12 60.12 45.25 61.25 45.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="42.50" cy="8.00" r="0.94" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="44.60" cy="126.76" r="0.63" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="27.29" cy="87.36" r="0.77" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.45" cy="93.62" r="0.70" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 30.00 L 43.75 50.00" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 L 43.75 116.25" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" />
+  </g><g id="stencil-outline"><path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" />
+    <path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 30.00 L 39.38 44.16" />
+    <path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 48.12 30.00 L 48.12 44.16" />
+    <path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 89.16 L 39.38 102.50 L 43.75 120.00 L 48.12 102.50 L 48.12 89.16" />
+    <path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" />
+    <path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" />
+    <circle cx="43.75" cy="9.38" r="4.00" stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.75" cy="27.38" r="2.38" stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="63.75" cy="27.38" r="2.38" stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" />
+  </g></g></svg></div>
+      <div class="note">Grey = rest of the design, for orientation.</div></div>
+    <div class="col">
+<div class="tech">
+  <h2>Outer outline (bold line) <span class="badge sourced">sourced (10)</span></h2>
+  <table>
+    <tr><th>Layer</th><th>Needle</th><th>Ink</th><th>Order</th></tr>
+    <tr><td>outline</td><td><b>RL11</b> — Round liner 11 · 0.35 mm · LT</td><td><span class='ink' style='background:#111111'></span>black</td><td>1</td></tr>
+  </table>
+  <div class="k">Settings (starting point)</div>
+  <div>Voltage: coil 7–8.5 V · rotary 7.5–8.5 V · <b>pen 7.5–8.5 V (≈ 90 Hz in hertz mode)</b><br>Stroke: 3.5–4.2 mm · Angle: 45–60°, pull the line toward you<br>
+  Hand: slow and steady: the ink must fill the full width of the needle<br>Needle hang: ≈ 4 mm (generous ink flow); more hang = less ink</div>
+  <div class="k">Steps</div><ul><li>Three-point stretch, the edge of the hand resting steadily.</li><li>Machine running before touching the skin; set down, wait a split second, pull.</li><li>One line = one single movement, as long as possible; join by restarting inside the line.</li><li>Start at the bottom of the design and on the side opposite the working hand.</li><li>Constant hand speed and depth along the whole line; speeding up mid-line saturates unevenly.</li><li>Go in and come out smoothly: the end of the line tapers instead of leaving a thick blob; pick a line back up by setting the needle down in the part already done.</li><li>Go over a line once, twice at most; beyond that the skin holds the pigment poorly.</li><li>For a thicker line, take a bigger needle rather than going deeper (the #1 cause of blowouts). The bigger the needle, the slower you move.</li><li>Wipe without rubbing: dab, or let the paper glide over a thin layer of petroleum jelly.</li></ul>
+  <div class="k">Success</div><div>Solid, even line after wiping, clean edges, no halo.</div>
+  <div class="k">If it goes wrong</div><ul><li>Blurry halo (blowout): too deep or angle too flat → bring the needle hang back up.</li><li>Pale line: hand too fast or cartridge out of ink → reload, slow down.</li><li>Line not crisp when fresh: it will be worse healed; go over it right away, cleanly, once.</li></ul>
+</div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="row" style="align-items:center"><span class="step">2</span>
+    <div><h1>RL7 · black ink</h1><div class="meta">stencil per needle · file stencil-needle-rl7-black.svg</div></div></div>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col" style="flex:0 0 auto"><div class="stencil"><svg xmlns="http://www.w3.org/2000/svg" width="87.5mm" height="132.5mm" viewBox="0 0 87.5 132.5"><rect x="0" y="0" width="87.5" height="132.5" fill="#FFFFFF" /><g><g id="context"><path fill="none" d="M 39.38 30.00 L 43.75 30.00 L 43.75 50.00 L 42.50 47.84 L 41.25 46.14 L 40.00 44.75 L 39.38 44.16 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 39.38 89.16 L 40.00 89.64 L 41.25 90.59 L 42.50 91.54 L 43.75 92.50 L 43.75 120.00 L 39.38 102.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 87.88 C 38.75 83.12 32.50 76.88 26.25 70.62 C 18.12 62.50 15.75 52.50 17.50 44.38 C 20.00 42.50 22.50 41.75 24.38 41.75 C 23.12 51.25 26.25 60.62 33.75 68.12 C 38.12 72.50 41.88 76.88 43.75 80.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 51.25 14.38 46.88 17.50 44.38 C 15.75 52.50 18.12 62.50 26.25 70.62 C 32.50 76.88 38.75 83.12 43.75 87.88 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="43.75" cy="9.38" r="4.00" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="23.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 61.25 45.00 C 65.62 45.00 69.38 48.25 70.00 53.25 C 67.75 50.50 64.50 48.25 61.25 47.50 C 60.12 47.12 60.12 45.25 61.25 45.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="42.50" cy="8.00" r="0.94" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="44.60" cy="126.76" r="0.63" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="27.29" cy="87.36" r="0.77" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.45" cy="93.62" r="0.70" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 30.00 L 39.38 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 48.12 30.00 L 48.12 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 89.16 L 39.38 102.50 L 43.75 120.00 L 48.12 102.50 L 48.12 89.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" />
+    <circle cx="43.75" cy="9.38" r="4.00" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="63.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+  </g><g id="stencil-inner"><path stroke-width="1.0" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 30.00 L 43.75 50.00" />
+    <path stroke-width="1.0" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 L 43.75 116.25" />
+    <path stroke-width="1.0" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" />
+    <path stroke-width="1.0" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" />
+    <path stroke-width="1.0" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" />
+  </g></g></svg></div>
+      <div class="note">Grey = rest of the design, for orientation.</div></div>
+    <div class="col">
+<div class="tech">
+  <h2>Inner lines (lining) <span class="badge sourced">sourced (10)</span></h2>
+  <table>
+    <tr><th>Layer</th><th>Needle</th><th>Ink</th><th>Order</th></tr>
+    <tr><td>inner</td><td><b>RL7</b> — Round liner 7 · 0.35 mm · LT</td><td><span class='ink' style='background:#111111'></span>black</td><td>2</td></tr>
+  </table>
+  <div class="k">Settings (starting point)</div>
+  <div>Voltage: coil 7–8.5 V · rotary 7.5–8.5 V · <b>pen 7.5–8.5 V (≈ 90 Hz in hertz mode)</b><br>Stroke: 3.5–4.2 mm · Angle: 45–60°<br>
+  Hand: steady, a little faster than for the outline<br>Needle hang: ≈ 4 mm (generous ink flow); more hang = less ink</div>
+  <div class="k">Steps</div><ul><li>Same rules as the outline.</li><li>Small curves are made by turning the skin/limb, not the wrist.</li><li>Wipe often to keep the stencil visible.</li><li>Constant hand speed and depth along the whole line; speeding up mid-line saturates unevenly.</li><li>Go in and come out smoothly: the end of the line tapers instead of leaving a thick blob; pick a line back up by setting the needle down in the part already done.</li><li>Go over a line once, twice at most; beyond that the skin holds the pigment poorly.</li><li>For a thicker line, take a bigger needle rather than going deeper (the #1 cause of blowouts). The bigger the needle, the slower you move.</li><li>Wipe without rubbing: dab, or let the paper glide over a thin layer of petroleum jelly.</li></ul>
+  <div class="k">Success</div><div>Fine, even lines, clearly thinner than the outline.</div>
+  <div class="k">If it goes wrong</div><ul><li>Lines touching: gap &lt; 1.5 mm in the design → simplify the design.</li><li>Shaky line: unsteady rest or hand too slow.</li><li>Line not crisp when fresh: it will be worse healed; go over it right away, cleanly, once.</li></ul>
+</div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="row" style="align-items:center"><span class="step">3</span>
+    <div><h1>RM7 · black ink</h1><div class="meta">stencil per needle · file stencil-needle-rm7-black.svg</div></div></div>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col" style="flex:0 0 auto"><div class="stencil"><svg xmlns="http://www.w3.org/2000/svg" width="87.5mm" height="132.5mm" viewBox="0 0 87.5 132.5"><rect x="0" y="0" width="87.5" height="132.5" fill="#FFFFFF" /><g><g id="context"><path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 87.88 C 38.75 83.12 32.50 76.88 26.25 70.62 C 18.12 62.50 15.75 52.50 17.50 44.38 C 20.00 42.50 22.50 41.75 24.38 41.75 C 23.12 51.25 26.25 60.62 33.75 68.12 C 38.12 72.50 41.88 76.88 43.75 80.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 51.25 14.38 46.88 17.50 44.38 C 15.75 52.50 18.12 62.50 26.25 70.62 C 32.50 76.88 38.75 83.12 43.75 87.88 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="43.75" cy="9.38" r="4.00" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="23.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 61.25 45.00 C 65.62 45.00 69.38 48.25 70.00 53.25 C 67.75 50.50 64.50 48.25 61.25 47.50 C 60.12 47.12 60.12 45.25 61.25 45.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="42.50" cy="8.00" r="0.94" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="44.60" cy="126.76" r="0.63" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="27.29" cy="87.36" r="0.77" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.45" cy="93.62" r="0.70" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 30.00 L 39.38 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 48.12 30.00 L 48.12 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 89.16 L 39.38 102.50 L 43.75 120.00 L 48.12 102.50 L 48.12 89.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" />
+    <circle cx="43.75" cy="9.38" r="4.00" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="63.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 30.00 L 43.75 50.00" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 L 43.75 116.25" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" />
+  </g><g id="stencil-shading-blade"><path fill="none" d="M 39.38 30.00 L 43.75 30.00 L 43.75 50.00 L 42.50 47.84 L 41.25 46.14 L 40.00 44.75 L 39.38 44.16 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="41.56" y="33.65" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">W</text><line x1="39.82" y1="35.38" x2="43.31" y2="35.38" stroke="#000000" stroke-width="0.3" stroke-linecap="round" /><polygon points="43.31,35.38 42.31,35.93 42.31,34.83" fill="#000000" /><path fill="none" d="M 39.38 89.16 L 40.00 89.64 L 41.25 90.59 L 42.50 91.54 L 43.75 92.50 L 43.75 120.00 L 39.38 102.50 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+  <text x="41.56" y="95.45" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">W</text><line x1="39.82" y1="97.18" x2="43.31" y2="97.18" stroke="#000000" stroke-width="0.3" stroke-linecap="round" /><polygon points="43.31,97.18 42.31,97.73 42.31,96.63" fill="#000000" /></g></g></svg></div>
+      <div class="note">Grey = rest of the design, for orientation.</div></div>
+    <div class="col">
+<div class="tech">
+  <h2>Whip shading <span class="badge sourced">sourced (11)</span></h2>
+  <table>
+    <tr><th>Layer</th><th>Needle</th><th>Ink</th><th>Order</th></tr>
+    <tr><td>shading-blade</td><td><b>RM7</b> — Round magnum 7 · 0.35 mm · MT</td><td><span class='ink' style='background:#111111'></span>black</td><td>3</td></tr>
+  </table>
+  <div class="k">Settings (starting point)</div>
+  <div>Voltage: coil 5–7 V · rotary 5–7 V · <b>pen 5–7 V ("soft" motor mode if the machine has one)</b><br>Stroke: 3–4.2 (4.2 in soft mode) mm · Angle: more upright than for lining; the wrist swings like a pendulum<br>
+  Hand: fast: many short whips rather than slow passes<br>Needle hang: ≈ 3 mm, fine-tune by quarter turns<br>Depth: mid-dermis, ≈ 1–2 mm depending on the person</div>
+  <div class="k">Steps</div><ul><li>Go in on the dark side (against the line / where the stencil arrow starts).</li><li>Whip toward the light side while lifting the needle: it leaves the skin at the end of the motion.</li><li>Build density in light layers; do not dwell on the same spot.</li><li>Wipe to read the gradient regularly.</li><li>Go in, glide, come out: never scrape the skin.</li><li>The pendulum deposits the most in the middle of the motion; the needle&#x27;s return smooths, it does not load.</li><li>Before a long gradient from a line, first soften the edge with small ovals using the corner of the magnum.</li><li>Visible needle marks: go over in cross-hatching, changing direction with each layer.</li><li>Do not push the black too high: keep skin breaks, otherwise it is black on black and the motif gets lost.</li><li>Aim a little darker than the desired result: healed, shading looks ≈ 30 % lighter.</li></ul>
+  <div class="k">Success</div><div>Continuous gradient from black to skin, with no streaks, rings or holes.</div>
+  <div class="k">If it goes wrong</div><ul><li>Visible streaks: strokes too long or too slow.</li><li>All-grey gradient: start not dense enough against the line.</li></ul>
+</div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="row" style="align-items:center"><span class="step">3</span>
+    <div><h1>RM9 · black ink</h1><div class="meta">stencil per needle · file stencil-needle-rm9-black.svg</div></div></div>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col" style="flex:0 0 auto"><div class="stencil"><svg xmlns="http://www.w3.org/2000/svg" width="87.5mm" height="132.5mm" viewBox="0 0 87.5 132.5"><rect x="0" y="0" width="87.5" height="132.5" fill="#FFFFFF" /><g><g id="context"><path fill="none" d="M 39.38 30.00 L 43.75 30.00 L 43.75 50.00 L 42.50 47.84 L 41.25 46.14 L 40.00 44.75 L 39.38 44.16 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 39.38 89.16 L 40.00 89.64 L 41.25 90.59 L 42.50 91.54 L 43.75 92.50 L 43.75 120.00 L 39.38 102.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 51.25 14.38 46.88 17.50 44.38 C 15.75 52.50 18.12 62.50 26.25 70.62 C 32.50 76.88 38.75 83.12 43.75 87.88 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="43.75" cy="9.38" r="4.00" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="23.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 61.25 45.00 C 65.62 45.00 69.38 48.25 70.00 53.25 C 67.75 50.50 64.50 48.25 61.25 47.50 C 60.12 47.12 60.12 45.25 61.25 45.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="42.50" cy="8.00" r="0.94" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="44.60" cy="126.76" r="0.63" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="27.29" cy="87.36" r="0.77" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.45" cy="93.62" r="0.70" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 30.00 L 39.38 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 48.12 30.00 L 48.12 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 89.16 L 39.38 102.50 L 43.75 120.00 L 48.12 102.50 L 48.12 89.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" />
+    <circle cx="43.75" cy="9.38" r="4.00" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="63.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 30.00 L 43.75 50.00" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 L 43.75 116.25" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" />
+  </g><g id="stencil-shading-heart"><path fill="none" d="M 43.75 87.88 C 38.75 83.12 32.50 76.88 26.25 70.62 C 18.12 62.50 15.75 52.50 17.50 44.38 C 20.00 42.50 22.50 41.75 24.38 41.75 C 23.12 51.25 26.25 60.62 33.75 68.12 C 38.12 72.50 41.88 76.88 43.75 80.00 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+  <text x="21.45" y="56.36" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">W</text><line x1="21.38" y1="59.35" x2="25.59" y2="55.14" stroke="#000000" stroke-width="0.3" stroke-linecap="round" /><polygon points="25.59,55.14 25.27,56.23 24.49,55.45" fill="#000000" /></g></g></svg></div>
+      <div class="note">Grey = rest of the design, for orientation.</div></div>
+    <div class="col">
+<div class="tech">
+  <h2>Whip shading <span class="badge sourced">sourced (11)</span></h2>
+  <table>
+    <tr><th>Layer</th><th>Needle</th><th>Ink</th><th>Order</th></tr>
+    <tr><td>shading-heart</td><td><b>RM9</b> — Round magnum 9 · 0.35 mm · MT</td><td><span class='ink' style='background:#111111'></span>black</td><td>3</td></tr>
+  </table>
+  <div class="k">Settings (starting point)</div>
+  <div>Voltage: coil 5–7 V · rotary 5–7 V · <b>pen 5–7 V ("soft" motor mode if the machine has one)</b><br>Stroke: 3–4.2 (4.2 in soft mode) mm · Angle: more upright than for lining; the wrist swings like a pendulum<br>
+  Hand: fast: many short whips rather than slow passes<br>Needle hang: ≈ 3 mm, fine-tune by quarter turns<br>Depth: mid-dermis, ≈ 1–2 mm depending on the person</div>
+  <div class="k">Steps</div><ul><li>Go in on the dark side (against the line / where the stencil arrow starts).</li><li>Whip toward the light side while lifting the needle: it leaves the skin at the end of the motion.</li><li>Build density in light layers; do not dwell on the same spot.</li><li>Wipe to read the gradient regularly.</li><li>Go in, glide, come out: never scrape the skin.</li><li>The pendulum deposits the most in the middle of the motion; the needle&#x27;s return smooths, it does not load.</li><li>Before a long gradient from a line, first soften the edge with small ovals using the corner of the magnum.</li><li>Visible needle marks: go over in cross-hatching, changing direction with each layer.</li><li>Do not push the black too high: keep skin breaks, otherwise it is black on black and the motif gets lost.</li><li>Aim a little darker than the desired result: healed, shading looks ≈ 30 % lighter.</li></ul>
+  <div class="k">Success</div><div>Continuous gradient from black to skin, with no streaks, rings or holes.</div>
+  <div class="k">If it goes wrong</div><ul><li>Visible streaks: strokes too long or too slow.</li><li>All-grey gradient: start not dense enough against the line.</li></ul>
+</div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="row" style="align-items:center"><span class="step">4</span>
+    <div><h1>RS9 · black ink</h1><div class="meta">stencil per needle · file stencil-needle-rs9-black.svg</div></div></div>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col" style="flex:0 0 auto"><div class="stencil"><svg xmlns="http://www.w3.org/2000/svg" width="87.5mm" height="132.5mm" viewBox="0 0 87.5 132.5"><rect x="0" y="0" width="87.5" height="132.5" fill="#FFFFFF" /><g><g id="context"><path fill="none" d="M 39.38 30.00 L 43.75 30.00 L 43.75 50.00 L 42.50 47.84 L 41.25 46.14 L 40.00 44.75 L 39.38 44.16 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 39.38 89.16 L 40.00 89.64 L 41.25 90.59 L 42.50 91.54 L 43.75 92.50 L 43.75 120.00 L 39.38 102.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 87.88 C 38.75 83.12 32.50 76.88 26.25 70.62 C 18.12 62.50 15.75 52.50 17.50 44.38 C 20.00 42.50 22.50 41.75 24.38 41.75 C 23.12 51.25 26.25 60.62 33.75 68.12 C 38.12 72.50 41.88 76.88 43.75 80.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 61.25 45.00 C 65.62 45.00 69.38 48.25 70.00 53.25 C 67.75 50.50 64.50 48.25 61.25 47.50 C 60.12 47.12 60.12 45.25 61.25 45.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="42.50" cy="8.00" r="0.94" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="44.60" cy="126.76" r="0.63" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="27.29" cy="87.36" r="0.77" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.45" cy="93.62" r="0.70" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 30.00 L 39.38 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 48.12 30.00 L 48.12 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 89.16 L 39.38 102.50 L 43.75 120.00 L 48.12 102.50 L 48.12 89.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" />
+    <circle cx="43.75" cy="9.38" r="4.00" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="63.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 30.00 L 43.75 50.00" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 L 43.75 116.25" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" />
+  </g><g id="stencil-solid-black"><path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 51.25 14.38 46.88 17.50 44.38 C 15.75 52.50 18.12 62.50 26.25 70.62 C 32.50 76.88 38.75 83.12 43.75 87.88 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="17.71" y="65.58" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text><path fill="none" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="43.75" y="22.55" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text><path fill="none" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="29.17" y="28.53" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text><circle cx="43.75" cy="9.38" r="4.00" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="43.75" y="10.53" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text><circle cx="23.75" cy="27.38" r="2.38" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="23.75" y="28.53" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text><circle cx="63.75" cy="27.38" r="2.38" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+  <text x="63.75" y="28.53" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text></g></g></svg></div>
+      <div class="note">Grey = rest of the design, for orientation.</div></div>
+    <div class="col">
+<div class="tech">
+  <h2>Solid black (packing) <span class="badge sourced">sourced (10)</span></h2>
+  <table>
+    <tr><th>Layer</th><th>Needle</th><th>Ink</th><th>Order</th></tr>
+    <tr><td>solid-black</td><td><b>RS9</b> — Round shader 9 · 0.35 mm · MT</td><td><span class='ink' style='background:#111111'></span>black</td><td>4</td></tr>
+  </table>
+  <div class="k">Settings (starting point)</div>
+  <div>Voltage: coil 7.5–9 V · rotary 8–9 V · <b>pen 8–9 V (medium motor mode ≈ 90 Hz)</b><br>Stroke: 3.5–4.2 mm · Angle: close to vertical<br>
+  Hand: slow: small tight overlapping circles</div>
+  <div class="k">Steps</div><ul><li>Small needle (RS9) against the lines and in the corners, big magnum in the middle.</li><li>Small overlapping circles, or slow crossed passes.</li><li>Saturate on the first pass; check by wiping, fill holes right away.</li><li>Tip hanging out too far = hard to fill: bring it in gradually until saturation is even.</li><li>Two passes at most with a round shader: the concentrated pressure quickly damages the skin.</li></ul>
+  <div class="k">Success</div><div>Even black, no skin showing, without excessive swelling.</div>
+  <div class="k">If it goes wrong</div><ul><li>Skin swelling and rejecting the ink: zone overworked → move to another zone.</li><li>Holes after healing: hand too fast.</li></ul>
+</div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="row" style="align-items:center"><span class="step">5</span>
+    <div><h1>RM11 · red ink</h1><div class="meta">stencil per needle · file stencil-needle-rm11-red.svg</div></div></div>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col" style="flex:0 0 auto"><div class="stencil"><svg xmlns="http://www.w3.org/2000/svg" width="87.5mm" height="132.5mm" viewBox="0 0 87.5 132.5"><rect x="0" y="0" width="87.5" height="132.5" fill="#FFFFFF" /><g><g id="context"><path fill="none" d="M 39.38 30.00 L 43.75 30.00 L 43.75 50.00 L 42.50 47.84 L 41.25 46.14 L 40.00 44.75 L 39.38 44.16 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 39.38 89.16 L 40.00 89.64 L 41.25 90.59 L 42.50 91.54 L 43.75 92.50 L 43.75 120.00 L 39.38 102.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 87.88 C 38.75 83.12 32.50 76.88 26.25 70.62 C 18.12 62.50 15.75 52.50 17.50 44.38 C 20.00 42.50 22.50 41.75 24.38 41.75 C 23.12 51.25 26.25 60.62 33.75 68.12 C 38.12 72.50 41.88 76.88 43.75 80.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 51.25 14.38 46.88 17.50 44.38 C 15.75 52.50 18.12 62.50 26.25 70.62 C 32.50 76.88 38.75 83.12 43.75 87.88 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="43.75" cy="9.38" r="4.00" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="23.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 61.25 45.00 C 65.62 45.00 69.38 48.25 70.00 53.25 C 67.75 50.50 64.50 48.25 61.25 47.50 C 60.12 47.12 60.12 45.25 61.25 45.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="42.50" cy="8.00" r="0.94" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="44.60" cy="126.76" r="0.63" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="27.29" cy="87.36" r="0.77" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.45" cy="93.62" r="0.70" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 30.00 L 39.38 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 48.12 30.00 L 48.12 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 89.16 L 39.38 102.50 L 43.75 120.00 L 48.12 102.50 L 48.12 89.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" />
+    <circle cx="43.75" cy="9.38" r="4.00" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="63.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 30.00 L 43.75 50.00" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 L 43.75 116.25" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" />
+  </g><g id="stencil-red"><path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="43.75" y="69.59" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">R</text><path fill="none" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="43.75" y="128.48" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">R</text><path fill="none" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="26.25" y="89.21" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">R</text><path fill="none" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+  <text x="62.5" y="95.4" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">R</text></g></g></svg></div>
+      <div class="note">Grey = rest of the design, for orientation.</div></div>
+    <div class="col">
+<div class="tech">
+  <h2>Solid red <span class="badge sourced">sourced (12)</span></h2>
+  <table>
+    <tr><th>Layer</th><th>Needle</th><th>Ink</th><th>Order</th></tr>
+    <tr><td>red</td><td><b>RM11</b> — Round magnum 11 · 0.35 mm · MT</td><td><span class='ink' style='background:#C1121F'></span>red</td><td>5</td></tr>
+  </table>
+  <div class="k">Settings (starting point)</div>
+  <div>Voltage: coil 7.5–8.5 V · rotary 8–9.5 V · <b>pen 8–9.5 V</b><br>Stroke: 3.5–4.0 mm · Angle: close to vertical<br>
+  Hand: a little slower than for black</div>
+  <div class="k">Steps</div><ul><li>Color last: black stains color, not the other way around. New cartridge, rinse cup dedicated to light colors.</li><li>First run along the edge of the black, then fill the inside. Touching the black line does not matter: it does not take the tint.</li><li>Small slow overlapping circles; wipe after each zone to spot gaps.</li><li>Slight machine angle: more ink deposited, fewer streaks; finish with cross-hatching to erase the marks.</li><li>Small zone: round shader (RS9 ≈ 7 V); larger: a magnum suited to the area.</li><li>If the red &quot;won&#x27;t come up&quot;, leave the zone and come back later: the redness settles down.</li></ul>
+  <div class="k">Success</div><div>Bright, even red that meets the outline everywhere.</div>
+  <div class="k">If it goes wrong</div><ul><li>Red turning grey: black dragged in → wipe, rinse in the light-color cup, new cartridge.</li><li>Pale or patchy red when healed: passes too fast; fully saturate from the first session.</li></ul>
+</div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="row" style="align-items:center"><span class="step">6</span>
+    <div><h1>RL5 · white ink</h1><div class="meta">stencil per needle · file stencil-needle-rl5-white.svg</div></div></div>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col" style="flex:0 0 auto"><div class="stencil"><svg xmlns="http://www.w3.org/2000/svg" width="87.5mm" height="132.5mm" viewBox="0 0 87.5 132.5"><rect x="0" y="0" width="87.5" height="132.5" fill="#FFFFFF" /><g><g id="context"><path fill="none" d="M 39.38 30.00 L 43.75 30.00 L 43.75 50.00 L 42.50 47.84 L 41.25 46.14 L 40.00 44.75 L 39.38 44.16 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 39.38 89.16 L 40.00 89.64 L 41.25 90.59 L 42.50 91.54 L 43.75 92.50 L 43.75 120.00 L 39.38 102.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 87.88 C 38.75 83.12 32.50 76.88 26.25 70.62 C 18.12 62.50 15.75 52.50 17.50 44.38 C 20.00 42.50 22.50 41.75 24.38 41.75 C 23.12 51.25 26.25 60.62 33.75 68.12 C 38.12 72.50 41.88 76.88 43.75 80.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 51.25 14.38 46.88 17.50 44.38 C 15.75 52.50 18.12 62.50 26.25 70.62 C 32.50 76.88 38.75 83.12 43.75 87.88 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="43.75" cy="9.38" r="4.00" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="23.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 30.00 L 39.38 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 48.12 30.00 L 48.12 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 89.16 L 39.38 102.50 L 43.75 120.00 L 48.12 102.50 L 48.12 89.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" />
+    <circle cx="43.75" cy="9.38" r="4.00" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="63.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 30.00 L 43.75 50.00" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 L 43.75 116.25" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" />
+  </g><g id="stencil-highlights"><path fill="none" d="M 61.25 45.00 C 65.62 45.00 69.38 48.25 70.00 53.25 C 67.75 50.50 64.50 48.25 61.25 47.50 C 60.12 47.12 60.12 45.25 61.25 45.00 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="64.8" y="48.17" font-size="2.13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">H</text><circle cx="42.50" cy="8.00" r="0.94" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <circle cx="44.60" cy="126.76" r="0.63" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <circle cx="27.29" cy="87.36" r="0.77" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <circle cx="63.45" cy="93.62" r="0.70" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+  </g></g></svg></div>
+      <div class="note">Grey = rest of the design, for orientation.</div></div>
+    <div class="col">
+<div class="tech">
+  <h2>White highlights <span class="badge sourced">sourced (8)</span></h2>
+  <table>
+    <tr><th>Layer</th><th>Needle</th><th>Ink</th><th>Order</th></tr>
+    <tr><td>highlights</td><td><b>RL5</b> — Round liner 5 · 0.35 mm · LT</td><td><span class='ink' style='background:#FFFFFF'></span>white</td><td>6</td></tr>
+  </table>
+  <div class="k">Settings (starting point)</div>
+  <div>Voltage: coil 7–8 V · rotary 8–9 V · <b>pen 8–9 V</b><br>Stroke: 3.5 mm · Angle: close to vertical<br>
+  Hand: slow, a single clean pass</div>
+  <div class="k">Steps</div><ul><li>Very last; thick white loosens up with 1–2 drops of mixing solution (without scraping the bottom of the cap).</li><li>Small commas or breaks at the edge of shapes; a rinse cup separate from the blacks, otherwise the white turns grey.</li><li>White fades a little as it heals: do not force it, but do not lay it in too timidly either.</li></ul>
+  <div class="k">Success</div><div>Small, crisp highlights.</div>
+  <div class="k">If it goes wrong</div><ul><li>White turning pink or grey: previous ink dragged in → new cartridge.</li></ul>
+</div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="row" style="align-items:center"><span class="step">1</span>
+    <div><h1>Outer outline (bold line)</h1><div class="meta">stencil per technique · file stencil-technique-bold-line.svg</div></div></div>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col" style="flex:0 0 auto"><div class="stencil"><svg xmlns="http://www.w3.org/2000/svg" width="87.5mm" height="132.5mm" viewBox="0 0 87.5 132.5"><rect x="0" y="0" width="87.5" height="132.5" fill="#FFFFFF" /><g><g id="context"><path fill="none" d="M 39.38 30.00 L 43.75 30.00 L 43.75 50.00 L 42.50 47.84 L 41.25 46.14 L 40.00 44.75 L 39.38 44.16 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 39.38 89.16 L 40.00 89.64 L 41.25 90.59 L 42.50 91.54 L 43.75 92.50 L 43.75 120.00 L 39.38 102.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 87.88 C 38.75 83.12 32.50 76.88 26.25 70.62 C 18.12 62.50 15.75 52.50 17.50 44.38 C 20.00 42.50 22.50 41.75 24.38 41.75 C 23.12 51.25 26.25 60.62 33.75 68.12 C 38.12 72.50 41.88 76.88 43.75 80.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 51.25 14.38 46.88 17.50 44.38 C 15.75 52.50 18.12 62.50 26.25 70.62 C 32.50 76.88 38.75 83.12 43.75 87.88 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="43.75" cy="9.38" r="4.00" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="23.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 61.25 45.00 C 65.62 45.00 69.38 48.25 70.00 53.25 C 67.75 50.50 64.50 48.25 61.25 47.50 C 60.12 47.12 60.12 45.25 61.25 45.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="42.50" cy="8.00" r="0.94" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="44.60" cy="126.76" r="0.63" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="27.29" cy="87.36" r="0.77" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.45" cy="93.62" r="0.70" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 30.00 L 43.75 50.00" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 L 43.75 116.25" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" />
+  </g><g id="stencil-outline"><path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" />
+    <path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 30.00 L 39.38 44.16" />
+    <path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 48.12 30.00 L 48.12 44.16" />
+    <path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 89.16 L 39.38 102.50 L 43.75 120.00 L 48.12 102.50 L 48.12 89.16" />
+    <path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" />
+    <path stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" />
+    <circle cx="43.75" cy="9.38" r="4.00" stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.75" cy="27.38" r="2.38" stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="63.75" cy="27.38" r="2.38" stroke-width="1.4" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" />
+  </g></g></svg></div>
+      <div class="note">Grey = rest of the design, for orientation.</div></div>
+    <div class="col">
+<div class="tech">
+  <h2>Outer outline (bold line) <span class="badge sourced">sourced (10)</span></h2>
+  <table>
+    <tr><th>Layer</th><th>Needle</th><th>Ink</th><th>Order</th></tr>
+    <tr><td>outline</td><td><b>RL11</b> — Round liner 11 · 0.35 mm · LT</td><td><span class='ink' style='background:#111111'></span>black</td><td>1</td></tr>
+  </table>
+  <div class="k">Settings (starting point)</div>
+  <div>Voltage: coil 7–8.5 V · rotary 7.5–8.5 V · <b>pen 7.5–8.5 V (≈ 90 Hz in hertz mode)</b><br>Stroke: 3.5–4.2 mm · Angle: 45–60°, pull the line toward you<br>
+  Hand: slow and steady: the ink must fill the full width of the needle<br>Needle hang: ≈ 4 mm (generous ink flow); more hang = less ink</div>
+  <div class="k">Steps</div><ul><li>Three-point stretch, the edge of the hand resting steadily.</li><li>Machine running before touching the skin; set down, wait a split second, pull.</li><li>One line = one single movement, as long as possible; join by restarting inside the line.</li><li>Start at the bottom of the design and on the side opposite the working hand.</li><li>Constant hand speed and depth along the whole line; speeding up mid-line saturates unevenly.</li><li>Go in and come out smoothly: the end of the line tapers instead of leaving a thick blob; pick a line back up by setting the needle down in the part already done.</li><li>Go over a line once, twice at most; beyond that the skin holds the pigment poorly.</li><li>For a thicker line, take a bigger needle rather than going deeper (the #1 cause of blowouts). The bigger the needle, the slower you move.</li><li>Wipe without rubbing: dab, or let the paper glide over a thin layer of petroleum jelly.</li></ul>
+  <div class="k">Success</div><div>Solid, even line after wiping, clean edges, no halo.</div>
+  <div class="k">If it goes wrong</div><ul><li>Blurry halo (blowout): too deep or angle too flat → bring the needle hang back up.</li><li>Pale line: hand too fast or cartridge out of ink → reload, slow down.</li><li>Line not crisp when fresh: it will be worse healed; go over it right away, cleanly, once.</li></ul>
+</div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="row" style="align-items:center"><span class="step">2</span>
+    <div><h1>Inner lines (lining)</h1><div class="meta">stencil per technique · file stencil-technique-lining.svg</div></div></div>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col" style="flex:0 0 auto"><div class="stencil"><svg xmlns="http://www.w3.org/2000/svg" width="87.5mm" height="132.5mm" viewBox="0 0 87.5 132.5"><rect x="0" y="0" width="87.5" height="132.5" fill="#FFFFFF" /><g><g id="context"><path fill="none" d="M 39.38 30.00 L 43.75 30.00 L 43.75 50.00 L 42.50 47.84 L 41.25 46.14 L 40.00 44.75 L 39.38 44.16 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 39.38 89.16 L 40.00 89.64 L 41.25 90.59 L 42.50 91.54 L 43.75 92.50 L 43.75 120.00 L 39.38 102.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 87.88 C 38.75 83.12 32.50 76.88 26.25 70.62 C 18.12 62.50 15.75 52.50 17.50 44.38 C 20.00 42.50 22.50 41.75 24.38 41.75 C 23.12 51.25 26.25 60.62 33.75 68.12 C 38.12 72.50 41.88 76.88 43.75 80.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 51.25 14.38 46.88 17.50 44.38 C 15.75 52.50 18.12 62.50 26.25 70.62 C 32.50 76.88 38.75 83.12 43.75 87.88 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="43.75" cy="9.38" r="4.00" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="23.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 61.25 45.00 C 65.62 45.00 69.38 48.25 70.00 53.25 C 67.75 50.50 64.50 48.25 61.25 47.50 C 60.12 47.12 60.12 45.25 61.25 45.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="42.50" cy="8.00" r="0.94" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="44.60" cy="126.76" r="0.63" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="27.29" cy="87.36" r="0.77" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.45" cy="93.62" r="0.70" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 30.00 L 39.38 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 48.12 30.00 L 48.12 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 89.16 L 39.38 102.50 L 43.75 120.00 L 48.12 102.50 L 48.12 89.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" />
+    <circle cx="43.75" cy="9.38" r="4.00" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="63.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+  </g><g id="stencil-inner"><path stroke-width="1.0" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 30.00 L 43.75 50.00" />
+    <path stroke-width="1.0" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 L 43.75 116.25" />
+    <path stroke-width="1.0" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" />
+    <path stroke-width="1.0" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" />
+    <path stroke-width="1.0" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" />
+  </g></g></svg></div>
+      <div class="note">Grey = rest of the design, for orientation.</div></div>
+    <div class="col">
+<div class="tech">
+  <h2>Inner lines (lining) <span class="badge sourced">sourced (10)</span></h2>
+  <table>
+    <tr><th>Layer</th><th>Needle</th><th>Ink</th><th>Order</th></tr>
+    <tr><td>inner</td><td><b>RL7</b> — Round liner 7 · 0.35 mm · LT</td><td><span class='ink' style='background:#111111'></span>black</td><td>2</td></tr>
+  </table>
+  <div class="k">Settings (starting point)</div>
+  <div>Voltage: coil 7–8.5 V · rotary 7.5–8.5 V · <b>pen 7.5–8.5 V (≈ 90 Hz in hertz mode)</b><br>Stroke: 3.5–4.2 mm · Angle: 45–60°<br>
+  Hand: steady, a little faster than for the outline<br>Needle hang: ≈ 4 mm (generous ink flow); more hang = less ink</div>
+  <div class="k">Steps</div><ul><li>Same rules as the outline.</li><li>Small curves are made by turning the skin/limb, not the wrist.</li><li>Wipe often to keep the stencil visible.</li><li>Constant hand speed and depth along the whole line; speeding up mid-line saturates unevenly.</li><li>Go in and come out smoothly: the end of the line tapers instead of leaving a thick blob; pick a line back up by setting the needle down in the part already done.</li><li>Go over a line once, twice at most; beyond that the skin holds the pigment poorly.</li><li>For a thicker line, take a bigger needle rather than going deeper (the #1 cause of blowouts). The bigger the needle, the slower you move.</li><li>Wipe without rubbing: dab, or let the paper glide over a thin layer of petroleum jelly.</li></ul>
+  <div class="k">Success</div><div>Fine, even lines, clearly thinner than the outline.</div>
+  <div class="k">If it goes wrong</div><ul><li>Lines touching: gap &lt; 1.5 mm in the design → simplify the design.</li><li>Shaky line: unsteady rest or hand too slow.</li><li>Line not crisp when fresh: it will be worse healed; go over it right away, cleanly, once.</li></ul>
+</div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="row" style="align-items:center"><span class="step">3</span>
+    <div><h1>Whip shading</h1><div class="meta">stencil per technique · file stencil-technique-whip.svg</div></div></div>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col" style="flex:0 0 auto"><div class="stencil"><svg xmlns="http://www.w3.org/2000/svg" width="87.5mm" height="132.5mm" viewBox="0 0 87.5 132.5"><rect x="0" y="0" width="87.5" height="132.5" fill="#FFFFFF" /><g><g id="context"><path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 51.25 14.38 46.88 17.50 44.38 C 15.75 52.50 18.12 62.50 26.25 70.62 C 32.50 76.88 38.75 83.12 43.75 87.88 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="43.75" cy="9.38" r="4.00" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="23.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 61.25 45.00 C 65.62 45.00 69.38 48.25 70.00 53.25 C 67.75 50.50 64.50 48.25 61.25 47.50 C 60.12 47.12 60.12 45.25 61.25 45.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="42.50" cy="8.00" r="0.94" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="44.60" cy="126.76" r="0.63" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="27.29" cy="87.36" r="0.77" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.45" cy="93.62" r="0.70" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 30.00 L 39.38 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 48.12 30.00 L 48.12 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 89.16 L 39.38 102.50 L 43.75 120.00 L 48.12 102.50 L 48.12 89.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" />
+    <circle cx="43.75" cy="9.38" r="4.00" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="63.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 30.00 L 43.75 50.00" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 L 43.75 116.25" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" />
+  </g><g id="stencil-shading-blade"><path fill="none" d="M 39.38 30.00 L 43.75 30.00 L 43.75 50.00 L 42.50 47.84 L 41.25 46.14 L 40.00 44.75 L 39.38 44.16 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="41.56" y="33.65" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">W</text><line x1="39.82" y1="35.38" x2="43.31" y2="35.38" stroke="#000000" stroke-width="0.3" stroke-linecap="round" /><polygon points="43.31,35.38 42.31,35.93 42.31,34.83" fill="#000000" /><path fill="none" d="M 39.38 89.16 L 40.00 89.64 L 41.25 90.59 L 42.50 91.54 L 43.75 92.50 L 43.75 120.00 L 39.38 102.50 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+  <text x="41.56" y="95.45" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">W</text><line x1="39.82" y1="97.18" x2="43.31" y2="97.18" stroke="#000000" stroke-width="0.3" stroke-linecap="round" /><polygon points="43.31,97.18 42.31,97.73 42.31,96.63" fill="#000000" /></g><g id="stencil-shading-heart"><path fill="none" d="M 43.75 87.88 C 38.75 83.12 32.50 76.88 26.25 70.62 C 18.12 62.50 15.75 52.50 17.50 44.38 C 20.00 42.50 22.50 41.75 24.38 41.75 C 23.12 51.25 26.25 60.62 33.75 68.12 C 38.12 72.50 41.88 76.88 43.75 80.00 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+  <text x="21.45" y="56.36" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">W</text><line x1="21.38" y1="59.35" x2="25.59" y2="55.14" stroke="#000000" stroke-width="0.3" stroke-linecap="round" /><polygon points="25.59,55.14 25.27,56.23 24.49,55.45" fill="#000000" /></g></g></svg></div>
+      <div class="note">Grey = rest of the design, for orientation.</div></div>
+    <div class="col">
+<div class="tech">
+  <h2>Whip shading <span class="badge sourced">sourced (11)</span></h2>
+  <table>
+    <tr><th>Layer</th><th>Needle</th><th>Ink</th><th>Order</th></tr>
+    <tr><td>shading-blade</td><td><b>RM7</b> — Round magnum 7 · 0.35 mm · MT</td><td><span class='ink' style='background:#111111'></span>black</td><td>3</td></tr><tr><td>shading-heart</td><td><b>RM9</b> — Round magnum 9 · 0.35 mm · MT</td><td><span class='ink' style='background:#111111'></span>black</td><td>3</td></tr>
+  </table>
+  <div class="k">Settings (starting point)</div>
+  <div>Voltage: coil 5–7 V · rotary 5–7 V · <b>pen 5–7 V ("soft" motor mode if the machine has one)</b><br>Stroke: 3–4.2 (4.2 in soft mode) mm · Angle: more upright than for lining; the wrist swings like a pendulum<br>
+  Hand: fast: many short whips rather than slow passes<br>Needle hang: ≈ 3 mm, fine-tune by quarter turns<br>Depth: mid-dermis, ≈ 1–2 mm depending on the person</div>
+  <div class="k">Steps</div><ul><li>Go in on the dark side (against the line / where the stencil arrow starts).</li><li>Whip toward the light side while lifting the needle: it leaves the skin at the end of the motion.</li><li>Build density in light layers; do not dwell on the same spot.</li><li>Wipe to read the gradient regularly.</li><li>Go in, glide, come out: never scrape the skin.</li><li>The pendulum deposits the most in the middle of the motion; the needle&#x27;s return smooths, it does not load.</li><li>Before a long gradient from a line, first soften the edge with small ovals using the corner of the magnum.</li><li>Visible needle marks: go over in cross-hatching, changing direction with each layer.</li><li>Do not push the black too high: keep skin breaks, otherwise it is black on black and the motif gets lost.</li><li>Aim a little darker than the desired result: healed, shading looks ≈ 30 % lighter.</li></ul>
+  <div class="k">Success</div><div>Continuous gradient from black to skin, with no streaks, rings or holes.</div>
+  <div class="k">If it goes wrong</div><ul><li>Visible streaks: strokes too long or too slow.</li><li>All-grey gradient: start not dense enough against the line.</li></ul>
+</div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="row" style="align-items:center"><span class="step">4</span>
+    <div><h1>Solid black (packing)</h1><div class="meta">stencil per technique · file stencil-technique-solid-black.svg</div></div></div>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col" style="flex:0 0 auto"><div class="stencil"><svg xmlns="http://www.w3.org/2000/svg" width="87.5mm" height="132.5mm" viewBox="0 0 87.5 132.5"><rect x="0" y="0" width="87.5" height="132.5" fill="#FFFFFF" /><g><g id="context"><path fill="none" d="M 39.38 30.00 L 43.75 30.00 L 43.75 50.00 L 42.50 47.84 L 41.25 46.14 L 40.00 44.75 L 39.38 44.16 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 39.38 89.16 L 40.00 89.64 L 41.25 90.59 L 42.50 91.54 L 43.75 92.50 L 43.75 120.00 L 39.38 102.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 87.88 C 38.75 83.12 32.50 76.88 26.25 70.62 C 18.12 62.50 15.75 52.50 17.50 44.38 C 20.00 42.50 22.50 41.75 24.38 41.75 C 23.12 51.25 26.25 60.62 33.75 68.12 C 38.12 72.50 41.88 76.88 43.75 80.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 61.25 45.00 C 65.62 45.00 69.38 48.25 70.00 53.25 C 67.75 50.50 64.50 48.25 61.25 47.50 C 60.12 47.12 60.12 45.25 61.25 45.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="42.50" cy="8.00" r="0.94" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="44.60" cy="126.76" r="0.63" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="27.29" cy="87.36" r="0.77" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.45" cy="93.62" r="0.70" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 30.00 L 39.38 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 48.12 30.00 L 48.12 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 89.16 L 39.38 102.50 L 43.75 120.00 L 48.12 102.50 L 48.12 89.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" />
+    <circle cx="43.75" cy="9.38" r="4.00" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="63.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 30.00 L 43.75 50.00" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 L 43.75 116.25" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" />
+  </g><g id="stencil-solid-black"><path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 51.25 14.38 46.88 17.50 44.38 C 15.75 52.50 18.12 62.50 26.25 70.62 C 32.50 76.88 38.75 83.12 43.75 87.88 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="17.71" y="65.58" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text><path fill="none" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="43.75" y="22.55" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text><path fill="none" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="29.17" y="28.53" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text><circle cx="43.75" cy="9.38" r="4.00" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="43.75" y="10.53" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text><circle cx="23.75" cy="27.38" r="2.38" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="23.75" y="28.53" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text><circle cx="63.75" cy="27.38" r="2.38" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+  <text x="63.75" y="28.53" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">K</text></g></g></svg></div>
+      <div class="note">Grey = rest of the design, for orientation.</div></div>
+    <div class="col">
+<div class="tech">
+  <h2>Solid black (packing) <span class="badge sourced">sourced (10)</span></h2>
+  <table>
+    <tr><th>Layer</th><th>Needle</th><th>Ink</th><th>Order</th></tr>
+    <tr><td>solid-black</td><td><b>RS9</b> — Round shader 9 · 0.35 mm · MT</td><td><span class='ink' style='background:#111111'></span>black</td><td>4</td></tr>
+  </table>
+  <div class="k">Settings (starting point)</div>
+  <div>Voltage: coil 7.5–9 V · rotary 8–9 V · <b>pen 8–9 V (medium motor mode ≈ 90 Hz)</b><br>Stroke: 3.5–4.2 mm · Angle: close to vertical<br>
+  Hand: slow: small tight overlapping circles</div>
+  <div class="k">Steps</div><ul><li>Small needle (RS9) against the lines and in the corners, big magnum in the middle.</li><li>Small overlapping circles, or slow crossed passes.</li><li>Saturate on the first pass; check by wiping, fill holes right away.</li><li>Tip hanging out too far = hard to fill: bring it in gradually until saturation is even.</li><li>Two passes at most with a round shader: the concentrated pressure quickly damages the skin.</li></ul>
+  <div class="k">Success</div><div>Even black, no skin showing, without excessive swelling.</div>
+  <div class="k">If it goes wrong</div><ul><li>Skin swelling and rejecting the ink: zone overworked → move to another zone.</li><li>Holes after healing: hand too fast.</li></ul>
+</div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="row" style="align-items:center"><span class="step">5</span>
+    <div><h1>Solid red</h1><div class="meta">stencil per technique · file stencil-technique-solid-red.svg</div></div></div>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col" style="flex:0 0 auto"><div class="stencil"><svg xmlns="http://www.w3.org/2000/svg" width="87.5mm" height="132.5mm" viewBox="0 0 87.5 132.5"><rect x="0" y="0" width="87.5" height="132.5" fill="#FFFFFF" /><g><g id="context"><path fill="none" d="M 39.38 30.00 L 43.75 30.00 L 43.75 50.00 L 42.50 47.84 L 41.25 46.14 L 40.00 44.75 L 39.38 44.16 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 39.38 89.16 L 40.00 89.64 L 41.25 90.59 L 42.50 91.54 L 43.75 92.50 L 43.75 120.00 L 39.38 102.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 87.88 C 38.75 83.12 32.50 76.88 26.25 70.62 C 18.12 62.50 15.75 52.50 17.50 44.38 C 20.00 42.50 22.50 41.75 24.38 41.75 C 23.12 51.25 26.25 60.62 33.75 68.12 C 38.12 72.50 41.88 76.88 43.75 80.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 51.25 14.38 46.88 17.50 44.38 C 15.75 52.50 18.12 62.50 26.25 70.62 C 32.50 76.88 38.75 83.12 43.75 87.88 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="43.75" cy="9.38" r="4.00" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="23.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 61.25 45.00 C 65.62 45.00 69.38 48.25 70.00 53.25 C 67.75 50.50 64.50 48.25 61.25 47.50 C 60.12 47.12 60.12 45.25 61.25 45.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="42.50" cy="8.00" r="0.94" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="44.60" cy="126.76" r="0.63" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="27.29" cy="87.36" r="0.77" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.45" cy="93.62" r="0.70" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 30.00 L 39.38 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 48.12 30.00 L 48.12 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 89.16 L 39.38 102.50 L 43.75 120.00 L 48.12 102.50 L 48.12 89.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" />
+    <circle cx="43.75" cy="9.38" r="4.00" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="63.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 30.00 L 43.75 50.00" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 L 43.75 116.25" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" />
+  </g><g id="stencil-red"><path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="43.75" y="69.59" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">R</text><path fill="none" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="43.75" y="128.48" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">R</text><path fill="none" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="26.25" y="89.21" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">R</text><path fill="none" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+  <text x="62.5" y="95.4" font-size="3.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">R</text></g></g></svg></div>
+      <div class="note">Grey = rest of the design, for orientation.</div></div>
+    <div class="col">
+<div class="tech">
+  <h2>Solid red <span class="badge sourced">sourced (12)</span></h2>
+  <table>
+    <tr><th>Layer</th><th>Needle</th><th>Ink</th><th>Order</th></tr>
+    <tr><td>red</td><td><b>RM11</b> — Round magnum 11 · 0.35 mm · MT</td><td><span class='ink' style='background:#C1121F'></span>red</td><td>5</td></tr>
+  </table>
+  <div class="k">Settings (starting point)</div>
+  <div>Voltage: coil 7.5–8.5 V · rotary 8–9.5 V · <b>pen 8–9.5 V</b><br>Stroke: 3.5–4.0 mm · Angle: close to vertical<br>
+  Hand: a little slower than for black</div>
+  <div class="k">Steps</div><ul><li>Color last: black stains color, not the other way around. New cartridge, rinse cup dedicated to light colors.</li><li>First run along the edge of the black, then fill the inside. Touching the black line does not matter: it does not take the tint.</li><li>Small slow overlapping circles; wipe after each zone to spot gaps.</li><li>Slight machine angle: more ink deposited, fewer streaks; finish with cross-hatching to erase the marks.</li><li>Small zone: round shader (RS9 ≈ 7 V); larger: a magnum suited to the area.</li><li>If the red &quot;won&#x27;t come up&quot;, leave the zone and come back later: the redness settles down.</li></ul>
+  <div class="k">Success</div><div>Bright, even red that meets the outline everywhere.</div>
+  <div class="k">If it goes wrong</div><ul><li>Red turning grey: black dragged in → wipe, rinse in the light-color cup, new cartridge.</li><li>Pale or patchy red when healed: passes too fast; fully saturate from the first session.</li></ul>
+</div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="row" style="align-items:center"><span class="step">6</span>
+    <div><h1>White highlights</h1><div class="meta">stencil per technique · file stencil-technique-highlight-white.svg</div></div></div>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col" style="flex:0 0 auto"><div class="stencil"><svg xmlns="http://www.w3.org/2000/svg" width="87.5mm" height="132.5mm" viewBox="0 0 87.5 132.5"><rect x="0" y="0" width="87.5" height="132.5" fill="#FFFFFF" /><g><g id="context"><path fill="none" d="M 39.38 30.00 L 43.75 30.00 L 43.75 50.00 L 42.50 47.84 L 41.25 46.14 L 40.00 44.75 L 39.38 44.16 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 39.38 89.16 L 40.00 89.64 L 41.25 90.59 L 42.50 91.54 L 43.75 92.50 L 43.75 120.00 L 39.38 102.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 87.88 C 38.75 83.12 32.50 76.88 26.25 70.62 C 18.12 62.50 15.75 52.50 17.50 44.38 C 20.00 42.50 22.50 41.75 24.38 41.75 C 23.12 51.25 26.25 60.62 33.75 68.12 C 38.12 72.50 41.88 76.88 43.75 80.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path fill="none" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 51.25 14.38 46.88 17.50 44.38 C 15.75 52.50 18.12 62.50 26.25 70.62 C 32.50 76.88 38.75 83.12 43.75 87.88 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <path fill="none" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="43.75" cy="9.38" r="4.00" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="23.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+    <circle cx="63.75" cy="27.38" r="2.38" fill="none" stroke="#C9C9C9" stroke-width="0.2" stroke-dasharray="0.6 0.8" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 C 27.50 80.00 12.50 70.00 12.50 56.25 C 12.50 46.25 20.00 40.00 28.75 40.00 C 36.25 40.00 41.25 45.00 43.75 50.00 C 46.25 45.00 51.25 40.00 58.75 40.00 C 67.50 40.00 75.00 46.25 75.00 56.25 C 75.00 70.00 60.00 80.00 43.75 92.50 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 30.00 L 39.38 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 48.12 30.00 L 48.12 44.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 39.38 89.16 L 39.38 102.50 L 43.75 120.00 L 48.12 102.50 L 48.12 89.16" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 24.75 L 61.25 24.75 L 61.25 30.00 L 26.25 30.00 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 40.75 13.25 L 40.25 24.75 L 47.25 24.75 L 46.75 13.25 Z" />
+    <circle cx="43.75" cy="9.38" r="4.00" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="63.75" cy="27.38" r="2.38" stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" />
+  <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 30.00 L 43.75 50.00" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 92.50 L 43.75 116.25" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 43.75 123.28 C 44.20 124.85 46.00 126.20 46.00 127.33 C 46.00 128.68 44.99 129.35 43.75 129.35 C 42.51 129.35 41.50 128.68 41.50 127.33 C 41.50 126.20 43.30 124.85 43.75 123.28 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 26.25 83.10 C 26.80 85.02 29.00 86.68 29.00 88.05 C 29.00 89.70 27.76 90.53 26.25 90.53 C 24.74 90.53 23.50 89.70 23.50 88.05 C 23.50 86.68 25.70 85.02 26.25 83.10 Z" />
+    <path stroke-width="0.35" fill="none" stroke="#C9C9C9" stroke-linecap="round" stroke-linejoin="round" d="M 62.50 89.75 C 63.00 91.50 65.00 93.00 65.00 94.25 C 65.00 95.75 63.88 96.50 62.50 96.50 C 61.12 96.50 60.00 95.75 60.00 94.25 C 60.00 93.00 62.00 91.50 62.50 89.75 Z" />
+  </g><g id="stencil-highlights"><path fill="none" d="M 61.25 45.00 C 65.62 45.00 69.38 48.25 70.00 53.25 C 67.75 50.50 64.50 48.25 61.25 47.50 C 60.12 47.12 60.12 45.25 61.25 45.00 Z" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <text x="64.8" y="48.17" font-size="2.13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#000000">H</text><circle cx="42.50" cy="8.00" r="0.94" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <circle cx="44.60" cy="126.76" r="0.63" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <circle cx="27.29" cy="87.36" r="0.77" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+    <circle cx="63.45" cy="93.62" r="0.70" fill="none" stroke="#000000" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+  </g></g></svg></div>
+      <div class="note">Grey = rest of the design, for orientation.</div></div>
+    <div class="col">
+<div class="tech">
+  <h2>White highlights <span class="badge sourced">sourced (8)</span></h2>
+  <table>
+    <tr><th>Layer</th><th>Needle</th><th>Ink</th><th>Order</th></tr>
+    <tr><td>highlights</td><td><b>RL5</b> — Round liner 5 · 0.35 mm · LT</td><td><span class='ink' style='background:#FFFFFF'></span>white</td><td>6</td></tr>
+  </table>
+  <div class="k">Settings (starting point)</div>
+  <div>Voltage: coil 7–8 V · rotary 8–9 V · <b>pen 8–9 V</b><br>Stroke: 3.5 mm · Angle: close to vertical<br>
+  Hand: slow, a single clean pass</div>
+  <div class="k">Steps</div><ul><li>Very last; thick white loosens up with 1–2 drops of mixing solution (without scraping the bottom of the cap).</li><li>Small commas or breaks at the edge of shapes; a rinse cup separate from the blacks, otherwise the white turns grey.</li><li>White fades a little as it heals: do not force it, but do not lay it in too timidly either.</li></ul>
+  <div class="k">Success</div><div>Small, crisp highlights.</div>
+  <div class="k">If it goes wrong</div><ul><li>White turning pink or grey: previous ink dragged in → new cartridge.</li></ul>
+</div></div>
+  </div>
+</section></body></html>

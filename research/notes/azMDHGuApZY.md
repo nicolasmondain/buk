@@ -1,15 +1,15 @@
 ---
 video_id: azMDHGuApZY
-titre: "Tattoo Time Lapse 3 Minutes! Stencil to Fully Healed Pikachu!"
-chaine: "Jono Smith"
+title: "Tattoo Time Lapse 3 Minutes! Stencil to Fully Healed Pikachu!"
+channel: "Jono Smith"
 url: https://www.youtube.com/watch?v=azMDHGuApZY
-langue: en
-note_le: 2026-11-05
-pertinence: faible
+language: en
+noted_on: 2026-11-05
+relevance: low
 themes: []
 claims: []
 ---
 
-Time-lapse sans voix : le transcript ne contient que de la musique puis un message de
-remerciement et d'abonnement. Aucune information technique exploitable (ni stencil, ni soins
-commentés), sujet hors old school (personnage coloré). Aucun claim retenu.
+Voiceless time-lapse: the transcript only contains music then a thank-you and subscribe
+message. No usable technical information (no stencil, no commented aftercare), subject outside
+old school (colorful character). No claims kept.

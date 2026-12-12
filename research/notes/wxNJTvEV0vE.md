@@ -1,61 +1,61 @@
 ---
 video_id: wxNJTvEV0vE
-titre: "Tattoo Needle Hang Explained – Lining, Shading & Packing Tips"
-chaine: "Fani Meherzi Tattoo"
+title: "Tattoo Needle Hang Explained – Lining, Shading & Packing Tips"
+channel: "Fani Meherzi Tattoo"
 url: https://www.youtube.com/watch?v=wxNJTvEV0vE
-langue: en
-note_le: 2026-11-05
-pertinence: moyenne
-themes: [aiguilles, reglages-machine, lining, whip, noir-plein]
+language: en
+noted_on: 2026-11-05
+relevance: medium
+themes: [needles, machine-settings, lining, whip, solid-black]
 claims:
-  - theme: reglages-machine
-    claim: "Principe de base : plus la pointe sort de la cartouche, moins d'encre arrive à la peau ; trop rentrée, l'encre afflue en excès."
-    valeurs: {}
+  - theme: machine-settings
+    claim: "Basic principle: the further the tip sticks out of the cartridge, the less ink reaches the skin; too far retracted, ink floods in excess."
+    values: {}
     t: "04:48"
-    accord: nuance
-    nouveau: true
+    agreement: nuances
+    new: true
   - theme: lining
-    claim: "Pour une ligne bien alimentée en encre, l'auteur règle la pointe à environ 4 mm hors de la cartouche ; près de 5 mm donne un flux moyen."
-    valeurs: {technique: lining, sortie_mm: 4}
+    claim: "For a well-fed line, the author sets the tip about 4 mm out of the cartridge; close to 5 mm gives medium flow."
+    values: {technique: lining, hang_mm: 4}
     t: "04:11"
-    accord: contredit
-    nouveau: true
+    agreement: contradicts
+    new: true
   - theme: lining
-    claim: "Une pointe quasi rentrée dans la cartouche charge trop d'encre : le travail reste possible mais devient inconfortable."
-    valeurs: {technique: lining}
+    claim: "A tip almost retracted into the cartridge loads too much ink: work remains possible but becomes uncomfortable."
+    values: {technique: lining}
     t: "04:11"
-    accord: nouveau
-    nouveau: true
+    agreement: new
+    new: true
   - theme: whip
-    claim: "Pour ombrer, il part de 5 mm (trop peu d'encre), puis 3 mm (bon, réglage habituel), et affine vers 2 mm par petits quarts de tour."
-    valeurs: {technique: shading, sortie_mm: 3}
+    claim: "For shading, he starts at 5 mm (too little ink), then 3 mm (good, usual setting), and fine-tunes toward 2 mm by small quarter turns."
+    values: {technique: shading, hang_mm: 3}
     t: "02:07"
-    accord: contredit
-    nouveau: true
-  - theme: noir-plein
-    claim: "Pour remplir un aplat, une pointe trop sortie rend le remplissage difficile ; on la rentre progressivement jusqu'à saturation régulière."
-    valeurs: {technique: packing}
+    agreement: contradicts
+    new: true
+  - theme: solid-black
+    claim: "To fill a flat area, a tip extended too far makes filling hard; retract it gradually until saturation is even."
+    values: {technique: packing}
     t: "03:10"
-    accord: nouveau
-    nouveau: true
-  - theme: reglages-machine
-    claim: "Le réglage se trouve par essais successifs sur peau d'essai, en ajustant la sortie par fractions de millimètre, et non par une valeur fixe."
-    valeurs: {}
+    agreement: new
+    new: true
+  - theme: machine-settings
+    claim: "The setting is found by successive tests on practice skin, adjusting the hang by fractions of a millimeter, not by a fixed value."
+    values: {}
     t: "02:39"
-    accord: confirme
-    nouveau: false
-  - theme: aiguilles
-    claim: "Deux cartouches de même configuration peuvent avoir une ouverture avant différente, ce qui change le flux d'encre ; on compense par le réglage."
-    valeurs: {}
+    agreement: confirms
+    new: false
+  - theme: needles
+    claim: "Two cartridges of the same configuration can have different front openings, which changes ink flow; compensate with the setting."
+    values: {}
     t: "00:31"
-    accord: nouveau
-    nouveau: true
-  - theme: aiguilles
-    claim: "Une encre trop épaisse nourrit mal l'aiguille ; on peut la fluidifier avec une solution de dilution compatible, en mélangeant bien."
-    valeurs: {}
+    agreement: new
+    new: true
+  - theme: needles
+    claim: "Ink that is too thick feeds the needle poorly; it can be thinned with a compatible mixing solution, stirred well."
+    values: {}
     t: "01:03"
-    accord: nuance
-    nouveau: true
+    agreement: nuances
+    new: true
 ---
 
-Vidéo centrée sur la sortie d'aiguille (needle hang) en cartouche, démontrée en macro pour lining, ombrage et remplissage. Elle donne des plages en mm plus grandes (2 à 5 mm) que la référence actuelle (1 à 2 mm) ; la mesure est probablement prise différemment (réglage de la molette, machine précise), à vérifier. Pas de tension ni de style old school précis ; la promotion de marques est ignorée.
+Video on cartridge needle hang, shown in macro for lining, shading and packing. It gives larger mm ranges (2 to 5 mm) than the current reference (1 to 2 mm); the measurement is probably taken differently (dial setting, specific machine), to be checked. No voltage or specific old school style; brand promotion ignored.

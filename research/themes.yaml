@@ -1,74 +1,74 @@
-# Thèmes que la recherche doit couvrir avant qu'on arrête de transcrire.
+# Themes the research must cover before we stop transcribing.
 #
-# Critère d'arrêt (coverage.py) :
-#   1. chaque thème `required: true` est SATURÉ : au moins `min_videos` vidéos distinctes et
-#      `min_channels` chaînes distinctes y apportent des affirmations ;
-#   2. OU la nouveauté s'est tarie : sur les `window` dernières notes, moins de
-#      `novelty_threshold` des affirmations sont marquées `nouveau: true`.
-# Tant qu'aucun des deux n'est vrai, on continue (harvest.py fetch choisit en priorité les
-# vidéos qui touchent les thèmes non saturés).
+# Stop criterion (coverage.py):
+#   1. every `required: true` theme is SATURATED: at least `min_videos` distinct videos and
+#      `min_channels` distinct channels contribute claims to it;
+#   2. OR novelty has dried up: over the last `window` notes, less than
+#      `novelty_threshold` of the claims are marked `new: true`.
+# As long as neither is true, we continue (harvest.py fetch picks first the
+# videos that touch unsaturated themes).
 
 stop:
   min_videos: 3
   min_channels: 2
   window: 6
   novelty_threshold: 0.15
-  max_videos: 60          # garde-fou absolu
+  max_videos: 60          # absolute safeguard
 
 themes:
-  aiguilles:
+  needles:
     required: true
-    cible: references/AIGUILLES.md, assets/aiguilles.json
+    target: references/NEEDLES.md, assets/needles.json
     keywords: [needle, needles, liner, magnum, mag, round shader, cartridge, configuration, aiguille]
-  reglages-machine:
+  machine-settings:
     required: true
-    cible: references/MACHINE.md, assets/techniques.json (tension_v, course_mm)
+    target: references/MACHINE.md, assets/techniques.json (voltage, stroke_mm)
     keywords: [voltage, volts, stroke, hang, machine setup, rotary, coil, pen, réglage, tension]
   stencil:
     required: true
-    cible: references/CALQUES.md
+    target: references/STENCILS.md
     keywords: [stencil, transfer, thermal, thermographic, hectograph, calque]
-  stretch-prise:
+  stretch-grip:
     required: true
-    cible: references/TECHNIQUES.md (stretch), references/MACHINE.md (prise)
+    target: references/TECHNIQUES.md (stretch), references/MACHINE.md (grip)
     keywords: [stretch, stretching, grip, hand position, posture, hold]
   lining:
     required: true
-    cible: assets/techniques.json (bold-line, lining)
+    target: assets/techniques.json (bold-line, lining)
     keywords: [line, lines, lining, linework, outline, ligne, trait]
   whip:
     required: true
-    cible: assets/techniques.json (whip)
+    target: assets/techniques.json (whip)
     keywords: [whip, shading, shade, pendulum, ombrage]
   pepper:
     required: false
-    cible: assets/techniques.json (pepper)
+    target: assets/techniques.json (pepper)
     keywords: [stipple, pepper, dotwork, poivré]
-  noir-plein:
+  solid-black:
     required: true
-    cible: assets/techniques.json (solid-black)
+    target: assets/techniques.json (solid-black)
     keywords: [packing, pack, solid black, black fill, saturation, remplissage]
-  rouge:
+  red:
     required: true
-    cible: assets/techniques.json (solid-red), references/ENCRES.md
+    target: assets/techniques.json (solid-red), references/INKS.md
     keywords: [color, colour, red, color packing, couleur, rouge]
-  blanc:
+  white:
     required: false
-    cible: assets/techniques.json (highlight-white)
+    target: assets/techniques.json (highlight-white)
     keywords: [white, highlight, highlights, blanc, rehaut]
-  ordre-seance:
+  session-order:
     required: true
-    cible: references/SEANCE.md
+    target: references/SESSION.md
     keywords: [process, step by step, full tattoo, start to finish, order, séance]
   hygiene:
     required: true
-    cible: references/SECURITE.md
+    target: references/SAFETY.md
     keywords: [setup, station, cross contamination, barrier, hygiene, sterile, hygiène]
-  soins:
+  aftercare:
     required: false
-    cible: references/SECURITE.md (aftercare)
+    target: references/SAFETY.md (aftercare)
     keywords: [aftercare, healing, heal, soins, cicatrisation]
   design-old-school:
     required: false
-    cible: references/DESIGN_OLD_SCHOOL.md
+    target: references/OLD_SCHOOL_DESIGN.md
     keywords: [traditional, old school, flash, american traditional, sailor jerry, design]

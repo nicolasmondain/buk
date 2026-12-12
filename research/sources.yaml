@@ -1,70 +1,70 @@
-# Chaînes et recherches YouTube à exploiter.
+# YouTube channels and searches to mine.
 #
-# - `channels` : ajoute ici les chaînes que tu veux faire analyser. `url` est facultatif :
-#   sans url, harvest.py retrouve la chaîne par une recherche YouTube sur `name` (vérifie le
-#   résultat dans research/index.json, champ `channel_url`).
-# - `searches` : requêtes libres, utiles pour couvrir un thème précis quel que soit l'auteur.
-# - `priority` : 1 (haute) à 3 (basse). Les vidéos des sources prioritaires passent d'abord.
+# - `channels`: add the channels you want analyzed here. `url` is optional:
+#   without a url, harvest.py finds the channel with a YouTube search on `name` (check the
+#   result in research/index.json, field `channel_url`).
+# - `searches`: free queries, useful to cover a specific theme whoever the author.
+# - `priority`: 1 (high) to 3 (low). Videos from priority sources go first.
 #
-# On privilégie les vidéos où l'artiste EXPLIQUE (tutoriels, breakdowns, Q&A) plutôt que les
-# time-lapses musicaux sans parole : sans parole, pas de transcript.
+# We favor videos where the artist EXPLAINS (tutorials, breakdowns, Q&A) over silent
+# music time-lapses: no speech, no transcript.
 
 channels:
-  # Sélection du 2026-11-04 : chaque chaîne a été vérifiée (existence, identifiant, au moins une
-  # vidéo pédagogique sur un thème de buk). La présence d'une narration n'a pas pu être confirmée
-  # partout (YouTube bloque la lecture des pages) : harvest.py marque `no-transcript` les vidéos
-  # sans parole, et les écarte.
+  # Selection of 2026-11-04: each channel was checked (exists, identifier, at least one
+  # teaching video on a buk theme). Whether there is narration could not be confirmed
+  # everywhere (YouTube blocks page reading): harvest.py marks speechless videos
+  # `no-transcript` and discards them.
 
-  # --- Priorité 1 : pédagogie + traditionnel / thèmes centraux
+  # --- Priority 1: teaching + traditional / core themes
   - name: Tattooing 101
     url: https://www.youtube.com/channel/UCGI6xGwOVkI7xq4_erDKG4A
     priority: 1
-    note: ~407K abonnés. Vidéo « Tattoo Shading Tips (Traditional Style) », guides lining/shading/color packing
+    note: ~407K subscribers. Video "Tattoo Shading Tips (Traditional Style)", lining/shading/color packing guides
   - name: Daniel Yuck
     url: https://www.youtube.com/channel/UCMcMROmEPiyJnkvt3SdK29Q
     priority: 1
-    note: « Traditional Fist Tattoo Tutorial » — lining et ombrage poivré sur un motif traditionnel
+    note: '"Traditional Fist Tattoo Tutorial" — lining and pepper shading on a traditional motif'
   - name: Fani Meherzi Tattoo
     url: https://www.youtube.com/channel/UCy3x_m2hOLuSx5LMJbfHLfA
     priority: 1
-    note: Noir plein (« Solid Black Packing ») et tutoriels débutants sur peau réelle
+    note: Solid black ("Solid Black Packing") and beginner tutorials on real skin
   - name: Axel Dale Tattoo
     url: https://www.youtube.com/channel/UC-zqhmHKsoERcjlKzC3epFQ
     priority: 1
-    note: « 11 Extremely Useful Lining and Shading Tips » — choix d'aiguilles (round shader, liner)
+    note: '"11 Extremely Useful Lining and Shading Tips" — needle choice (round shader, liner)'
 
-  # --- Priorité 2 : thèmes précis (rouge, whip) ou chaînes généralistes solides
+  # --- Priority 2: specific themes (red, whip) or solid general channels
   - name: Jono Smith
     url: https://www.youtube.com/channel/UCQO9EhbMxRdxaTbcRwYAqdw
     priority: 2
-    note: Remplissage des couleurs difficiles (utile pour le rouge)
+    note: Packing difficult colors (useful for red)
   - name: Art-Something
     url: https://www.youtube.com/channel/UC7Zv4MpYGHG5-EvNFZV-caA
     priority: 2
-    note: Color packing au round shader et à la magnum
+    note: Color packing with round shader and magnum
   - name: Arash Tattoo
     url: https://www.youtube.com/channel/UC1aVi8WhhTBisAwJEV-i10A
     priority: 2
-    note: « Whip Shading for Beginners »
+    note: '"Whip Shading for Beginners"'
   - name: Dakar tattooing
     url: https://www.youtube.com/channel/UCkPivum20-TWGT9_n7nxqMQ
     priority: 2
-    note: ~355K abonnés, apprentissage généraliste — filtrer sur les thèmes
+    note: ~355K subscribers, general learning — filter by theme
   - name: Fireside Tattoo Network
     url: https://www.youtube.com/channel/UC0R9GXffuI7Ef4aZ0S1JSqg
     priority: 2
-    note: Série de vidéos techniques + podcast ; style des invités non vérifié
+    note: Series of technical videos + podcast; guests' style not checked
 
-  # --- Priorité 3 : dessin du flash (thème design-old-school uniquement)
+  # --- Priority 3: flash drawing (design-old-school theme only)
   - name: thebrokenpuppet
     url: https://www.youtube.com/channel/UCarX4fHQibOwlYkuYuxQG_g
     priority: 3
-    note: Dessin et ombrage de flashs traditionnels (Procreate), pas de piquage
+    note: Drawing and shading traditional flashes (Procreate), no tattooing
 
-  # Écartées : The Real Bronson (introuvable de façon fiable), chaînes de tatouage japonais ou
-  # tibétain (autre tradition), interviews de style sans technique.
-  # Ajouter ici :
-  # - name: <chaîne>
+  # Left out: The Real Bronson (cannot be found reliably), Japanese or Tibetan tattoo
+  # channels (another tradition), style interviews without technique.
+  # Add here:
+  # - name: <channel>
   #   url: https://www.youtube.com/@handle
   #   priority: 1
 
@@ -93,8 +93,8 @@ searches:
     priority: 3
 
 limits:
-  videos_per_channel: 60      # nombre de vidéos listées par chaîne
-  results_per_search: 15      # nombre de résultats par recherche
-  min_duration_s: 180         # ignore les shorts
-  max_duration_s: 5400        # ignore les lives de plusieurs heures
-  languages: [fr, en]         # langues de sous-titres acceptées, par ordre de préférence
+  videos_per_channel: 60      # number of videos listed per channel
+  results_per_search: 15      # number of results per search
+  min_duration_s: 180         # skip shorts
+  max_duration_s: 5400        # skip multi-hour livestreams
+  languages: [fr, en]         # accepted subtitle languages, by order of preference

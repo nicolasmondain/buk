@@ -1,25 +1,25 @@
 ---
 video_id: coB1ziHQcSo
-titre: "Letting My Apprentice Tattoo Me | Blackout Tattoo With White Ink + Tattoo Apprentice Advice"
-chaine: "Tattooing 101"
+title: "Letting My Apprentice Tattoo Me | Blackout Tattoo With White Ink + Tattoo Apprentice Advice"
+channel: "Tattooing 101"
 url: https://www.youtube.com/watch?v=coB1ziHQcSo
-langue: en
-note_le: 2026-11-05
-pertinence: faible
-themes: [lining, blanc]
+language: en
+noted_on: 2026-11-05
+relevance: low
+themes: [lining, white]
 claims:
   - theme: lining
-    claim: "Sur une zone de noir déjà tatouée, le piège est de surtravailler la peau ; mieux vaut éviter les passages répétés."
-    valeurs: {}
+    claim: "On an area of black already tattooed, the trap is overworking the skin; better to avoid repeated passes."
+    values: {}
     t: "01:47"
-    accord: confirme
-    nouveau: false
+    agreement: confirms
+    new: false
   - theme: lining
-    claim: "Sur un ancien aplat noir cicatriciel, le trait se voit mal au premier passage : prévoir un trait plus épais ; la texture de la peau change et se sent vite."
-    valeurs: {}
+    claim: "On old scarred solid black, the line barely shows on the first pass: plan a thicker line; the skin texture changes and is felt quickly."
+    values: {}
     t: "02:18"
-    accord: nouveau
-    nouveau: true
+    agreement: new
+    new: true
 ---
 
-Interview courte, sans réglage, pendant qu'un apprenti tatoue un motif blanc/couleur sur un blackout. Seule leçon transposable : sur peau cicatricielle, trait plus gras et ne pas surtravailler. Contenu essentiellement anecdotique et promotionnel.
+Short interview, no settings, while an apprentice tattoos a white/color design over a blackout. Only transferable lesson: on scarred skin, use a bolder line and do not overwork. Mostly anecdotal and promotional content.

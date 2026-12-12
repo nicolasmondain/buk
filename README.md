@@ -1,258 +1,262 @@
-# ⚓ buk — tatoueur old school pour Claude
+<p align="center">
+  <img src="docs/assets/icon/buk.svg" width="128" alt="buk icon">
+</p>
 
-**buk** est un skill Claude qui joue le rôle d'un tatoueur traditionnel (American traditional /
-old school) en **noir, rouge et blanc**. Avec un dermographe et du papier transfert, il :
+# buk — an old school tattooer for Claude
 
-- **part d'un vrai flash** (bibliothèque de planches du domaine public, ou ton croquis) et
-  l'**adapte** à ta demande (taille, texte, emplacement) ;
-- **génère les calques de transfert** — un calque maître, plus un calque **par aiguille** ou
-  **par type d'ombrage** — et une **fiche imprimable** qui donne pour chaque calque l'aiguille,
-  l'encre, les réglages machine, le geste et les erreurs à éviter ;
-- **guide la séance** pas à pas, de la préparation du poste aux soins ;
-- s'appuie sur une **recherche vidéo** (20 tutoriels, 6 chaînes) synthétisée dans le skill.
+**buk** is a Claude skill that plays a traditional tattooer (American traditional /
+old school) in **black, red and white**. With a tattoo machine and transfer paper, it:
+
+- **starts from a real flash** (a library of public domain sheets, or your sketch) and
+  **adapts** it to your request (size, text, placement);
+- **generates the transfer stencils** — a master stencil, plus one stencil **per needle** or
+  **per shading type** — and a **printable sheet** giving, for each stencil, the needle,
+  the ink, the machine settings, the hand motion and the mistakes to avoid;
+- **guides the session** step by step, from setting up the station to aftercare;
+- relies on **video research** (20 tutorials, 6 channels) synthesized into the skill.
 
 | | | | |
 |---|---|---|---|
-| <img src="flashs/_classiques/rose_rendu/apercu.svg" height="160"> | <img src="flashs/_classiques/hirondelle_friends_rendu/apercu.svg" height="160"> | <img src="flashs/_classiques/ancre_usn_rendu/apercu.svg" height="160"> | <img src="flashs/_classiques/cartes_lucky_rendu/apercu.svg" height="160"> |
-| <img src="flashs/_classiques/papillon_rendu/apercu.svg" height="140"> | <img src="flashs/_classiques/dague_lune_rendu/apercu.svg" height="160"> | <img src="flashs/_classiques/trois_mats_rendu/apercu.svg" height="160"> | <img src="flashs/_classiques/coeur_bouclier_rendu/apercu.svg" height="160"> |
+| <img src="flashes/_classics/rose_render/preview.svg" height="160"> | <img src="flashes/_classics/swallow_friends_render/preview.svg" height="160"> | <img src="flashes/_classics/anchor_usn_render/preview.svg" height="160"> | <img src="flashes/_classics/cards_lucky_render/preview.svg" height="160"> |
+| <img src="flashes/_classics/butterfly_render/preview.svg" height="140"> | <img src="flashes/_classics/dagger_moon_render/preview.svg" height="160"> | <img src="flashes/_classics/ship_render/preview.svg" height="160"> | <img src="flashes/_classics/shield_heart_render/preview.svg" height="160"> |
 
-> ⚠️ buk ne remplace pas un apprentissage. Il impose l'hygiène (cartouches stériles à usage
-> unique, film barrière, protocole de gants), refuse les cas à risque et rappelle le cadre légal
-> (en France : formation hygiène de 21 h et déclaration ARS pour tatouer autrui). Le rouge est le
-> pigment le plus allergisant : test cutané conseillé. Voir
-> [`SECURITE.md`](skills/buk/references/SECURITE.md).
+> ⚠️ buk does not replace an apprenticeship. It enforces hygiene (sterile single-use
+> cartridges, barrier film, glove protocol), refuses risky cases and reminds you of the legal
+> framework (in France: 21-hour hygiene training and declaration to the regional health agency
+> (ARS) to tattoo other people). Red is the most allergenic pigment: a patch test is
+> recommended. See [`SAFETY.md`](skills/buk/references/SAFETY.md).
 
 ---
 
-## Vue d'ensemble
+## Overview
 
 ```mermaid
 flowchart LR
     subgraph Sources["Sources"]
-        CC0["Planches CC0<br/>Smithsonian"]
-        TOI["Tes croquis"]
-        YT["Tutoriels YouTube<br/>(20 vidéos, 6 chaînes)"]
-        BLOGS["Blogs / guides<br/>(analyse seulement)"]
+        CC0["CC0 sheets<br/>Smithsonian"]
+        YOU["Your sketches"]
+        YT["YouTube tutorials<br/>(20 videos, 6 channels)"]
+        BLOGS["Blogs / guides<br/>(analysis only)"]
     end
-    subgraph Skill["skills/buk — le skill"]
-        LIB["assets/classiques<br/>12 vrais flashs"]
-        REF["references/<br/>technique, sécurité,<br/>placement, motifs"]
-        DATA["techniques.json<br/>aiguilles.json"]
-        SCR["scripts/<br/>import · valide · rendu · calques"]
+    subgraph Skill["skills/buk — the skill"]
+        LIB["assets/classics<br/>12 real flashes"]
+        REF["references/<br/>technique, safety,<br/>placement, motifs"]
+        DATA["techniques.json<br/>needles.json"]
+        SCR["scripts/<br/>import · validate · render · stencils"]
     end
-    subgraph Sortie["Ce que tu obtiens"]
-        SVG["Flash SVG (mm)"]
-        CAL["Calques<br/>maître · par aiguille · par technique"]
-        FICHE["fiche.html A4 1:1"]
-        SEQ["Séance guidée<br/>étape par étape"]
+    subgraph Output["What you get"]
+        SVG["SVG flash (mm)"]
+        CAL["Stencils<br/>master · per needle · per technique"]
+        SHEET["sheet.html A4 1:1"]
+        SEQ["Guided session<br/>step by step"]
     end
     CC0 -->|buk_flash_import| LIB
-    TOI -->|buk_flash_import| SVG
+    YOU -->|buk_flash_import| SVG
     YT -->|/buk:research| DATA
     YT --> REF
     BLOGS -->|/buk:design-research| REF
     LIB --> SVG
     SCR --> SVG
     SVG -->|buk_stencil| CAL
-    CAL --> FICHE
-    DATA --> FICHE
-    FICHE --> SEQ
+    CAL --> SHEET
+    DATA --> SHEET
+    SHEET --> SEQ
     REF --> SEQ
 ```
 
-## Démarrage
+## Getting started
 
 ```bash
 git clone https://github.com/nicolasmondain/buk && cd buk
-make buk-link        # relie le skill pour Claude Code (.claude/skills/buk)
-make buk-test        # 19 tests de bout en bout
-make buk-demo        # régénère le flash d'exemple et ses calques
-open flashs/dague-coeur/calques/fiche.html
+make buk-link        # links the skill for Claude Code (.claude/skills/buk)
+make buk-test        # 19 end-to-end tests
+make buk-demo        # regenerates the example flash and its stencils
+open flashes/dagger-heart/stencils/sheet.html
 ```
 
-| Besoin | Installation |
+| Need | Install |
 |---|---|
-| Validation, calques, fiche | rien : Python ≥ 3.9, bibliothèque standard |
-| Import de vrais dessins (`buk_flash_import.py`) | `pip install -r requirements-trace.txt` (OpenCV, numpy, pillow) |
-| Rendu PNG pour la critique visuelle (`buk_render.py`) | `brew install librsvg` (ou cairosvg, ou Chrome) |
-| Recherche vidéo | `pip install -r requirements.txt` (yt-dlp, pyyaml) |
+| Validation, stencils, sheet | nothing: Python ≥ 3.9, standard library |
+| Importing real drawings (`buk_flash_import.py`) | `pip install -r requirements-trace.txt` (OpenCV, numpy, pillow) |
+| PNG rendering for visual critique (`buk_render.py`) | `brew install librsvg` (or cairosvg, or Chrome) |
+| Video research | `pip install -r requirements.txt` (yt-dlp, pyyaml) |
 
-## Toutes les commandes
+## All commands
 
-Commandes Claude Code (dans le repo) — toutes préfixées `buk:` :
+Claude Code commands (in the repo) — all prefixed `buk:`:
 
-| Commande | Ce qu'elle fait |
+| Command | What it does |
 |---|---|
-| `/buk:flash rose et dague, 10 cm, avant-bras` | Part du classique le plus proche (ou d'un import), l'adapte, le valide, le critique visuellement, montre l'aperçu |
-| `/buk:flash modifier rose : texte MOM sur la banderole` | Retouche le SVG existant |
-| `/buk:import croquis.jpg` | Convertit un vrai dessin en flash buk (droits vérifiés) |
-| `/buk:calques rose both --machine rotary` | Calques + fiche imprimable + séquence de séance |
-| `/buk:seance rose` | Guide la séance, une étape à la fois |
-| `/buk:research` · `status` · `synthese` | Recherche vidéo : collecte → notes → synthèse dans le skill |
-| `/buk:design-research` | Analyse d'images de référence (principes, jamais de copie) |
+| `/buk:flash rose and dagger, 10 cm, forearm` | Starts from the closest classic (or an import), adapts it, validates it, critiques it visually, shows the preview |
+| `/buk:flash edit rose: MOM text on the banner` | Touches up the existing SVG |
+| `/buk:import sketch.jpg` | Converts a real drawing into a buk flash (rights checked) |
+| `/buk:stencils rose both --machine rotary` | Stencils + printable sheet + session sequence |
+| `/buk:session rose` | Guides the session, one step at a time |
+| `/buk:research` · `status` · `synthesis` | Video research: harvest → notes → synthesis into the skill |
+| `/buk:design-research` | Analysis of reference images (principles, never copying) |
 
-Ou simplement, en langage naturel : « buk, je veux une rose old school de 8 cm sur le mollet ».
+Or simply, in plain language: "buk, I want an 8 cm old school rose on the calf".
 
-Agents : `buk` (le tatoueur), `buk-transcript-miner`, `buk-synthese`, `buk-flash-analyst`.
-Cibles make : `make buk-help` les liste toutes (`buk-link`, `buk-test`, `buk-demo`,
-`buk-classiques`, `buk-motifs`, `buk-package`, `buk-research-list`, `buk-research-fetch`,
+Agents: `buk` (the tattooer), `buk-transcript-miner`, `buk-synthesis`, `buk-flash-analyst`.
+Make targets: `make buk-help` lists them all (`buk-link`, `buk-test`, `buk-demo`,
+`buk-classics`, `buk-motifs`, `buk-package`, `buk-research-list`, `buk-research-fetch`,
 `buk-coverage`, `buk-clean`).
 
-## Du flash à la peau
+## From flash to skin
 
 ```mermaid
 flowchart TD
-    A["Demande<br/>« hirondelle MOM, 7 cm, avant-bras »"] --> B{"Un classique<br/>proche existe ?"}
-    B -- oui --> C["Copier assets/classiques/…svg<br/>dans flashs/&lt;nom&gt;/"]
-    B -- "non, j'ai un dessin" --> D["/buk:import<br/>buk_flash_import.py"]
-    B -- "non, élément simple" --> E["Pièces assets/composants/<br/>(banderole, lettrage, gouttes…)"]
-    C --> F["Adapter : Flash.depuis_svg<br/>masquer_forme + lettrage"]
+    A["Request<br/>“MOM swallow, 7 cm, forearm”"] --> B{"Is there a<br/>close classic?"}
+    B -- yes --> C["Copy assets/classics/…svg<br/>into flashes/&lt;name&gt;/"]
+    B -- "no, I have a drawing" --> D["/buk:import<br/>buk_flash_import.py"]
+    B -- "no, simple element" --> E["Parts in assets/components/<br/>(banner, lettering, drops…)"]
+    C --> F["Adapt: Flash.from_svg<br/>mask_shape + lettering"]
     D --> F
     E --> F
-    F --> G["buk_validate.py<br/>contrat, palette, aiguilles"]
-    G --> H["buk_render.py<br/>aperçu · miniature 2 cm · valeurs · étapes"]
-    H --> I{"Critique visuelle<br/>CRITIQUE.md"}
-    I -- "défauts" --> F
-    I -- "OK (≤ 3 tours)" --> J["/buk:calques<br/>buk_stencil.py"]
-    J --> K["calque-maitre.svg<br/>+ par aiguille / par technique"]
-    J --> L["fiche.html A4 1:1<br/>réglages · geste · erreurs"]
+    F --> G["buk_validate.py<br/>contract, palette, needles"]
+    G --> H["buk_render.py<br/>preview · 2 cm thumbnail · values · steps"]
+    H --> I{"Visual critique<br/>CRITIQUE.md"}
+    I -- "flaws" --> F
+    I -- "OK (≤ 3 rounds)" --> J["/buk:stencils<br/>buk_stencil.py"]
+    J --> K["stencil-master.svg<br/>+ per needle / per technique"]
+    J --> L["sheet.html A4 1:1<br/>settings · motion · mistakes"]
     J --> M["sequence.json"]
-    K --> N["Impression 100 %<br/>(miroir selon le papier)"]
-    M --> O["/buk:seance"]
+    K --> N["Print at 100 %<br/>(mirror depending on paper)"]
+    M --> O["/buk:session"]
     L --> O
 ```
 
-### Exemple réel (essai de bout en bout)
+### Real example (end-to-end run)
 
-« L'hirondelle FRIENDS de la planche, mais avec MOM » :
+"The FRIENDS swallow from the sheet, but with MOM":
 
 ```python
-import sys; sys.path.insert(0, "skills/buk/assets/composants")
-from buk_composants import Flash
-from buk_classiques import lettrage
-f = Flash.depuis_svg("skills/buk/assets/classiques/hirondelle_friends.svg")
-f.masquer_forme("M27 67.5 L40 70.5 L53 77.5 L62 78.5 L63.5 82.5 L58 85 L46 81.5 L33 77 L26.5 73.5 Z")
-lettrage(f, "MOM", 46.5, 77.6, 6.2, ang=24)
-f.ecrire("flashs/hirondelle-mom/hirondelle-mom.svg")
+import sys; sys.path.insert(0, "skills/buk/assets/components")
+from buk_components import Flash
+from buk_classics import lettering
+f = Flash.from_svg("skills/buk/assets/classics/swallow_friends.svg")
+f.mask_shape("M27 67.5 L40 70.5 L53 77.5 L62 78.5 L63.5 82.5 L58 85 L46 81.5 L33 77 L26.5 73.5 Z")
+lettering(f, "MOM", 46.5, 77.6, 6.2, ang=24)
+f.write("flashes/swallow-mom/swallow-mom.svg")
 ```
 
 ```bash
-python3 skills/buk/scripts/buk_validate.py flashs/hirondelle-mom/hirondelle-mom.svg
-python3 skills/buk/scripts/buk_stencil.py flashs/hirondelle-mom/hirondelle-mom.svg --by both --machine rotary
+python3 skills/buk/scripts/buk_validate.py flashes/swallow-mom/swallow-mom.svg
+python3 skills/buk/scripts/buk_stencil.py flashes/swallow-mom/swallow-mom.svg --by both --machine rotary
 ```
 
-## Les calques
+## The stencils
 
-| Sortie | Rôle |
+| Output | Role |
 |---|---|
-| `calque-maitre.svg` | le stencil à poser : traits pleins, limites de zones en pointillé, codes W/P/N/R/B |
-| `calque-aiguille-<aiguille>-<encre>.svg` | tout ce qu'on fait avec une cartouche |
-| `calque-technique-<technique>.svg` | tout ce qu'on fait avec un même geste (lining, whip, noir plein…) |
-| `fiche.html` | A4 imprimable à l'échelle 1:1 : aperçu, déroulé, matériel, une page par calque avec réglages (tension, course, sortie d'aiguille), geste, critère de réussite, erreurs |
-| `sequence.json` | ordre de séance pour l'agent |
+| `stencil-master.svg` | the stencil to apply: solid lines, dotted zone boundaries, W/P/K/R/H codes |
+| `stencil-needle-<needle>-<ink>.svg` | everything done with one cartridge |
+| `stencil-technique-<technique>.svg` | everything done with the same motion (lining, whip, solid black…) |
+| `sheet.html` | printable A4 at 1:1 scale: preview, run order, equipment, one page per stencil with settings (voltage, stroke, needle hang), motion, success criterion, mistakes |
+| `sequence.json` | session order for the agent |
 
-Options : `--by needle|technique|both`, `--machine pen|rotary|coil`, `--scale 1.2`, `--mirror`.
-Le papier décide du miroir : thermique ou hectographique → pas de miroir ; jet d'encre posé face
-contre la peau → `--mirror` ([`CALQUES.md`](skills/buk/references/CALQUES.md), avec la pose et la
-[petite histoire du stencil](skills/buk/references/HISTOIRE_STENCILS.md)).
+Options: `--by needle|technique|both`, `--machine pen|rotary|coil`, `--scale 1.2`, `--mirror`.
+The paper decides the mirroring: thermal or hectograph → no mirror; inkjet applied face down
+on the skin → `--mirror` ([`STENCILS.md`](skills/buk/references/STENCILS.md), with application and a
+[short history of the stencil](skills/buk/references/STENCIL_HISTORY.md)).
 
-## La séance
+## The session
 
 ```mermaid
 flowchart LR
-    P0["Poste<br/>film, gants,<br/>godets noirs / clairs"] --> P1["Peau<br/>rasage, désinfection,<br/>stencil, séchage"]
-    P1 --> S1["1 · Contour<br/>RL11 · ≈ 8 V"]
-    S1 --> S2["2 · Traits intérieurs<br/>RL5–7"]
+    P0["Station<br/>film, gloves,<br/>black / light caps"] --> P1["Skin<br/>shave, disinfect,<br/>stencil, dry"]
+    P1 --> S1["1 · Outline<br/>RL11 · ≈ 8 V"]
+    S1 --> S2["2 · Inner lines<br/>RL5–7"]
     S2 --> S3["3 · Whip<br/>RM9 · 5–7 V"]
-    S3 --> S4["4 · Noir plein<br/>RM13"]
-    S4 --> S5["5 · Rouge<br/>cartouche neuve"]
-    S5 --> S6["6 · Blanc<br/>en dernier"]
-    S6 --> F["Soins<br/>+ retouche 4–6 sem."]
+    S3 --> S4["4 · Solid black<br/>RM13"]
+    S4 --> S5["5 · Red<br/>new cartridge"]
+    S5 --> S6["6 · White<br/>last"]
+    S6 --> F["Aftercare<br/>+ touch-up 4–6 wks"]
 ```
 
-Les réglages viennent de [`techniques.json`](skills/buk/assets/techniques.json), sourcés par la
-recherche vidéo ([`SOURCES.md`](skills/buk/references/SOURCES.md)) ; l'emplacement et la douleur
-par zone dans [`PLACEMENT.md`](skills/buk/references/PLACEMENT.md).
+The settings come from [`techniques.json`](skills/buk/assets/techniques.json), sourced from the
+video research ([`SOURCES.md`](skills/buk/references/SOURCES.md)); placement and pain by zone
+are in [`PLACEMENT.md`](skills/buk/references/PLACEMENT.md).
 
-## L'import de vrais dessins
+## Importing real drawings
 
 ```mermaid
 flowchart LR
-    I["Image<br/>(planche CC0, croquis)"] --> P["Papier de référence<br/>(couleur médiane)"]
-    P --> T["Trait de plume<br/>black-hat → squelette<br/>→ raccords → lissage"]
-    P --> C["Couleurs relatives<br/>au papier"]
-    T --> L["lining RL5<br/>0,8 mm"]
+    I["Image<br/>(CC0 sheet, sketch)"] --> P["Reference paper<br/>(median color)"]
+    P --> T["Pen line<br/>black-hat → skeleton<br/>→ joins → smoothing"]
+    P --> C["Colors relative<br/>to the paper"]
+    T --> L["lining RL5<br/>0.8 mm"]
     T --> S["Silhouette<br/>bold-line RL11"]
-    C --> R["Régions fermées<br/>par les traits"]
-    R --> Z["rouge → solid-red<br/>noir/vert → solid-black<br/>bleu → whip"]
-    L & S & Z --> V["SVG au contrat buk"]
+    C --> R["Regions closed<br/>by the lines"]
+    R --> Z["red → solid-red<br/>black/green → solid-black<br/>blue → whip"]
+    L & S & Z --> V["SVG to the buk contract"]
 ```
 
-On n'importe que ce qu'on a le droit d'utiliser : domaine public (CC0), tes dessins. Les images
-de blogs, Pinterest ou d'artistes vivants servent à l'**analyse**, jamais à la copie ; une image
-de banque d'images va dans `flashs/prive/` (ignoré par git). Détails :
-[`IMPORT.md`](skills/buk/references/IMPORT.md), sources :
+We only import what we have the right to use: public domain (CC0), your own drawings. Images
+from blogs, Pinterest or living artists are for **analysis**, never for copying; a stock image
+goes in `flashes/private/` (ignored by git). Details:
+[`IMPORT.md`](skills/buk/references/IMPORT.md), sources:
 [`SOURCES_CC0.md`](research/design/SOURCES_CC0.md).
 
-## La recherche vidéo
+## The video research
 
 ```mermaid
 flowchart LR
-    SRC["sources.yaml<br/>10 chaînes, 11 requêtes"] --> LIST["harvest.py list<br/>catalogue"]
-    LIST --> FETCH["harvest.py fetch<br/>transcrit d'abord ce qui<br/>couvre les thèmes manquants"]
-    FETCH --> MINE["buk-transcript-miner<br/>1 note paraphrasée / vidéo"]
-    MINE --> COV{"coverage.py<br/>thèmes saturés ?<br/>nouveauté &lt; 15 % ?"}
-    COV -- non --> FETCH
-    COV -- "oui → STOP" --> SYN["buk-synthese<br/>seed → sourcé"]
-    SYN --> SK["techniques.json · aiguilles.json<br/>MACHINE · TECHNIQUES · SOURCES"]
+    SRC["sources.yaml<br/>10 channels, 11 queries"] --> LIST["harvest.py list<br/>catalog"]
+    LIST --> FETCH["harvest.py fetch<br/>transcribes first what<br/>covers missing themes"]
+    FETCH --> MINE["buk-transcript-miner<br/>1 paraphrased note / video"]
+    MINE --> COV{"coverage.py<br/>themes saturated?<br/>novelty &lt; 15 %?"}
+    COV -- no --> FETCH
+    COV -- "yes → STOP" --> SYN["buk-synthesis<br/>seed → sourced"]
+    SYN --> SK["techniques.json · needles.json<br/>MACHINE · TECHNIQUES · SOURCES"]
 ```
 
-État : **20 vidéos, 6 chaînes, 135 affirmations, synthèse faite** — toutes les techniques sont
-au statut *sourcé*. Les transcripts restent en local (`.gitignore`) ; le repo ne contient que des
-notes reformulées, avec lien vers chaque vidéo.
+Status: **20 videos, 6 channels, 135 claims, synthesis done** — every technique has
+status *sourced*. Transcripts stay local (`.gitignore`); the repo only holds
+paraphrased notes, with a link to each video.
 
-## Pièces dessinées (secours) et critique visuelle
+## Drawn parts (fallback) and visual critique
 
-Pour un élément simple qui n'existe pas dans un vrai flash, buk dispose de pièces
-paramétrables (`skills/buk/assets/composants/` : banderole, lettrage block A–Z/0–9, gouttes,
-étoile nautique, fer à cheval, dés, cartes, ancre, crâne, cœur, dague, panthère, serpent,
-flammes, toile, bateau, phare, pin-up) et de fiches de grammaire par motif
-(`references/motifs/`). Avant de montrer quoi que ce soit, il **regarde** son dessin
-(`buk_render.py` : aperçu, miniature 2 cm, carte des valeurs, planche d'étapes) et corrige.
-Planches : `flashs/_motifs/`.
+For a simple element that does not exist in a real flash, buk has parametric parts
+(`skills/buk/assets/components/`: banner, block lettering A–Z/0–9, drops,
+nautical star, horseshoe, dice, cards, anchor, skull, heart, dagger, panther, snake,
+flames, web, ship, lighthouse, pin-up) and grammar sheets per motif
+(`references/motifs/`). Before showing anything, it **looks** at its drawing
+(`buk_render.py`: preview, 2 cm thumbnail, value map, step plate) and corrects it.
+Plates: `flashes/_motifs/`.
 
-## Arborescence
+## Tree
 
 ```
 buk/
-├── skills/buk/                  ← le skill (ce qu'on installe dans Claude)
-│   ├── SKILL.md                 point d'entrée : rôle, déroulé, quand lire quoi
-│   ├── references/              sécurité, placement, technique, calques, motifs, sources
+├── skills/buk/                  ← the skill (what gets installed in Claude)
+│   ├── SKILL.md                 entry point: role, workflow, when to read what
+│   ├── references/              safety, placement, technique, stencils, motifs, sources
 │   ├── assets/
-│   │   ├── classiques/          12 vrais flashs CC0 au contrat buk
-│   │   ├── composants/          pièces paramétrables (+ Flash.depuis_svg pour retoucher)
-│   │   ├── techniques.json      réglages + gestes par technique (sourcés)
-│   │   └── aiguilles.json       catalogue des configurations
+│   │   ├── classics/            12 real CC0 flashes to the buk contract
+│   │   ├── components/          parametric parts (+ Flash.from_svg for touch-ups)
+│   │   ├── techniques.json      settings + motions per technique (sourced)
+│   │   └── needles.json         catalog of configurations
 │   └── scripts/                 buk_flash_import · buk_validate · buk_render · buk_stencil …
-├── research/                    recherche vidéo (notes, couverture) et design (CC0, analyses)
+├── research/                    video research (notes, coverage) and design (CC0, analyses)
 ├── .claude/
-│   ├── agents/                  buk · buk-transcript-miner · buk-synthese · buk-flash-analyst
-│   ├── commands/buk/            /buk:flash · import · calques · seance · research · design-research
+│   ├── agents/                  buk · buk-transcript-miner · buk-synthesis · buk-flash-analyst
+│   ├── commands/buk/            /buk:flash · import · stencils · session · research · design-research
 │   └── skills/buk → ../../skills/buk
-├── flashs/                      tes flashs (prive/ non versionné), _classiques/ et _motifs/ (aperçus)
-└── tests/                       tests de bout en bout
+├── flashes/                     your flashes (private/ not versioned), _classics/ and _motifs/ (previews)
+└── tests/                       end-to-end tests
 ```
 
-## Installer le skill dans claude.ai / Claude Desktop
+## Installing the skill in claude.ai / Claude Desktop
 
 ```bash
-make buk-package     # → dist/buk.zip (skill + bibliothèque de classiques)
+make buk-package     # → dist/buk.zip (skill + library of classics)
 ```
 
-Puis **Paramètres → Capacités → Skills → Importer** `dist/buk.zip` (exécution de code activée).
+Then **Settings → Capabilities → Skills → Upload** `dist/buk.zip` (code execution enabled).
 
-## Licence
+## License
 
-Code sous licence MIT. Flashs de la bibliothèque : planches du Smithsonian American Art Museum,
-CC0. Les notes de recherche citent leurs sources ; les vidéos et images de référence restent la
-propriété de leurs auteurs.
+Code under the MIT license. Library flashes: sheets from the Smithsonian American Art Museum,
+CC0. Research notes cite their sources; the reference videos and images remain the
+property of their authors.

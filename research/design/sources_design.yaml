@@ -1,109 +1,109 @@
-# Blogs, guides et archives sur le dessin old school (sélection du 2026-11-04).
+# Blogs, guides and archives on old school drawing (selection of 2026-11-04).
 #
-# But : nourrir le sens artistique de buk (composition, construction des motifs, valeurs),
-# pas ses réglages machine (ça, c'est research/sources.yaml).
+# Goal: feed buk's artistic sense (composition, construction of motifs, values),
+# not its machine settings (that is research/sources.yaml).
 #
-# Règle : on analyse et on reformule des PRINCIPES ; on ne recopie jamais un flash.
-# Les images téléchargées restent dans research/design/images/ (ignoré par git).
+# Rule: we analyze and rephrase PRINCIPLES; we never copy a flash.
+# Downloaded images stay in research/design/images/ (ignored by git).
 #
-# type : guide (texte + schémas pédagogiques) · blog (articles) · archive (planches historiques)
-# images : ce qu'on va y chercher pour l'analyse visuelle
+# type: guide (text + teaching diagrams) · blog (articles) · archive (historical sheets)
+# images: what we look for there for visual analysis
 
 sources:
-  # --- Guides pédagogiques : construction pas à pas, schémas d'ombrage
-  - nom: Tattooing 101 — dessiner le traditionnel
+  # --- Teaching guides: step-by-step construction, shading diagrams
+  - name: Tattooing 101 — drawing traditional
     url: https://tattooing101.com/learn/guides/draw-traditional/
     type: guide
-    priorite: 1
-    images: étapes de construction rose (6), crâne (8), hirondelle (12), styles de queue, schémas d'ombrage bon/mauvais
-  - nom: Tattooing 101 — ombrer le traditionnel américain
+    priority: 1
+    images: construction steps for rose (6), skull (8), swallow (12), tail styles, good/bad shading diagrams
+  - name: Tattooing 101 — shading American traditional
     url: https://tattooing101.com/learn/styles/how-to-shade-american-traditional-tattoos/
     type: guide
-    priorite: 1
-    images: schémas whip, packing, fond plus sombre que le sujet
-  - nom: Tattooing 101 — techniques de design
+    priority: 1
+    images: whip and packing diagrams, background darker than the subject
+  - name: Tattooing 101 — design techniques
     url: https://tattooing101.com/learn/techniques/design/
     type: guide
-    priorite: 2
-  - nom: Envato Tuts+ — hirondelles style rétro
+    priority: 2
+  - name: Envato Tuts+ — retro-style swallows
     url: https://design.tutsplus.com/tutorials/how-to-draw-a-group-of-swallows-in-a-retro-tattoo-style--cms-25075
     type: guide
-    priorite: 2
-    images: construction vectorielle d'hirondelles, composition en groupe
+    priority: 2
+    images: vector construction of swallows, group composition
 
-  # --- Grammaire des motifs et du style
-  - nom: Apollo Tattoo — grammaire de l'hirondelle
+  # --- Grammar of motifs and style
+  - name: Apollo Tattoo — swallow grammar
     url: https://losangelestattooshop.com/tattoos/ideas/swallow-tattoo-ideas/
     type: blog
-    priorite: 1
-  - nom: American Tattoo Society — American traditional
+    priority: 1
+  - name: American Tattoo Society — American traditional
     url: https://www.americantattoosociety.com/styles/american-traditional/
     type: blog
-    priorite: 2
-  - nom: Tattoodo — guide du traditionnel
+    priority: 2
+  - name: Tattoodo — guide to traditional
     url: https://www.tattoodo.com/guides/styles/traditional
     type: blog
-    priorite: 2
-    images: nombreuses photos de tatouages traditionnels cicatrisés
-  - nom: Holm Studio — règles de design
+    priority: 2
+    images: many photos of healed traditional tattoos
+  - name: Holm Studio — design rules
     url: https://www.holmstudio.co.uk/news/tattoo-design-rules-are-you-breaking-any
     type: blog
-    priorite: 2
-  - nom: Good Graces Tattoo — Bold will hold
+    priority: 2
+  - name: Good Graces Tattoo — Bold will hold
     url: https://goodgracestattoo.com/blog/bold-will-hold/
     type: blog
-    priorite: 2
-  - nom: Pink Panther Tattoo — Traditional flash
+    priority: 2
+  - name: Pink Panther Tattoo — Traditional flash
     url: https://www.pinkpanthertattoopdx.com/tattoo-blog-portland/traditional-flash
     type: blog
-    priorite: 3
+    priority: 3
 
-  # --- Histoire du flash (contexte, vocabulaire)
-  - nom: Wikipédia — Flash (tattoo)
+  # --- History of flash (context, vocabulary)
+  - name: Wikipedia — Flash (tattoo)
     url: https://en.wikipedia.org/wiki/Flash_(tattoo)
     type: blog
-    priorite: 3
-  - nom: Fine Lines Good Times — histoire du flash
+    priority: 3
+  - name: Fine Lines Good Times — history of flash
     url: https://www.finelinesgoodtimes.com/blog/history-and-legacy-of-flash-tattooing
     type: blog
-    priorite: 3
+    priority: 3
 
-  # --- Archives de planches historiques (analyse visuelle, consultation sur place/en ligne)
-  - nom: Tattoo Archive — flash
+  # --- Archives of historical sheets (visual analysis, viewing on site/online)
+  - name: Tattoo Archive — flash
     url: https://tattooarchivestore.com/flash/
     type: archive
-    priorite: 2
-    images: planches vintage (vignettes du catalogue)
-  - nom: Fat City Gallery — vintage flash
+    priority: 2
+    images: vintage sheets (catalog thumbnails)
+  - name: Fat City Gallery — vintage flash
     url: https://www.fatcitygallery.com/vintage-tattoo-flash
     type: archive
-    priorite: 2
-  - nom: Lyle Tuttle Collection
+    priority: 2
+  - name: Lyle Tuttle Collection
     url: https://lyletuttlecollection.com/
     type: archive
-    priorite: 3
-    images: peu de planches en ligne ; collection consultable sur demande
+    priority: 3
+    images: few sheets online; collection viewable on request
 
-  # --- Ajouts du 2026-11-06
-  - nom: Tattoo Archive — histoire des stencils (C.W. Eldridge)
+  # --- Additions of 2026-11-06
+  - name: Tattoo Archive — history of stencils (C.W. Eldridge)
     url: https://www.tattooarchive.com/history/stencils.php
     type: blog
-    priorite: 1
-    note: résumé dans skills/buk/references/HISTOIRE_STENCILS.md
-  - nom: Pinterest — Traditional Tattoo Stencils (tableau de infobryson0582)
+    priority: 1
+    note: summarized in skills/buk/references/STENCIL_HISTORY.md
+  - name: Pinterest — Traditional Tattoo Stencils (board by infobryson0582)
     url: https://uk.pinterest.com/infobryson0582/traditional-tattoo-stencils/
     type: blog
-    priorite: 2
-    images: flashs traditionnels contemporains signés (artistes vivants) — ANALYSE SEULEMENT,
-      jamais d'import ni de tracé ; principes reportés dans DESIGN_OLD_SCHOOL.md
-  - nom: Wikimedia Commons — Tattoo Flash SAAM 1998.84.50 A–F (CC0) — Clark & Sellers écartés (qualité)
+    priority: 2
+    images: signed contemporary traditional flashes (living artists) — ANALYSIS ONLY,
+      never imported or traced; principles carried into OLD_SCHOOL_DESIGN.md
+  - name: Wikimedia Commons — Tattoo Flash SAAM 1998.84.50 A–F (CC0) — Clark & Sellers left out (quality)
     url: https://commons.wikimedia.org/wiki/Category:Flash_(tattoo)
     type: archive
-    priorite: 1
-    images: planches CC0 importables (voir research/design/SOURCES_CC0.md)
-  - nom: Colin Tattoo — stencils traditionnels, placement, couleurs
+    priority: 1
+    images: importable CC0 sheets (see research/design/SOURCES_CC0.md)
+  - name: Colin Tattoo — traditional stencils, placement, colors
     url: https://colintattoo.com/traditional-tattoo-stencils/
     type: blog
-    priorite: 2
-    note: texte technique reformulé dans CALQUES.md, PLACEMENT.md, ENCRES.md ; site « All Rights
-      Reserved » — aucune image reprise
+    priority: 2
+    note: technical text rephrased in STENCILS.md, PLACEMENT.md, INKS.md; site "All Rights
+      Reserved" — no image reused
