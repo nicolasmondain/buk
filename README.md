@@ -21,10 +21,12 @@ old school) in **black, red and white**. With a tattoo machine and transfer pape
 - **guides the session** step by step, from setting up the station to aftercare;
 - relies on **video research** (20 tutorials, 6 channels) synthesized into the skill.
 
-<p align="center">
-  <img src="flashes/dagger-heart/dagger-heart_render/preview.png" height="220" alt="Dagger and heart flash">
-  <img src="flashes/diamond/diamond_render/preview.png" height="220" alt="Diamond flash">
-</p>
+<table>
+  <tr>
+    <td width="50%"><img src="flashes/dagger-heart/dagger-heart_render/montage.png" alt="Dagger and heart: step plate and one stencil per needle"></td>
+    <td width="50%"><img src="flashes/diamond/diamond_render/montage.png" alt="Diamond: step plate and one stencil per needle"></td>
+  </tr>
+</table>
 
 > ⚠️ buk does not replace an apprenticeship. It enforces hygiene (sterile single-use
 > cartridges, barrier film, glove protocol), refuses risky cases and reminds you of the legal
@@ -98,7 +100,7 @@ Claude Code commands (in the repo) — all prefixed `buk:`:
 | `/buk:import sketch.jpg` | Converts a real drawing into a buk flash (rights checked) |
 | `/buk:stencils rose both --machine rotary` | Stencils + printable sheet + session sequence |
 | `/buk:session rose` | Guides the session, one step at a time |
-| `/buk:research` · `status` · `synthesis` | Video research: harvest → notes → synthesis into the skill |
+| `/buk:research` · `status` · `web` · `synthesis` | Video research (harvest → notes), web research on the remaining gaps, synthesis into the skill |
 | `/buk:design-research` | Analysis of reference images (principles, never copying) |
 
 Or simply, in plain language: "buk, I want an 8 cm old school rose on the calf".
@@ -245,7 +247,7 @@ buk/
 │   └── scripts/                 buk_flash_import · buk_validate · buk_render · buk_stencil …
 ├── research/                    video research (notes, coverage) and design (CC0, analyses)
 ├── .claude/
-│   ├── agents/                  buk · buk-transcript-miner · buk-synthesis · buk-flash-analyst
+│   ├── agents/                  buk · buk-transcript-miner · buk-web-scout · buk-synthesis · buk-flash-analyst
 │   ├── commands/buk/            /buk:flash · import · stencils · session · research · design-research
 │   └── skills/buk → ../../skills/buk
 ├── flashes/                     your flashes (private/ not versioned)
