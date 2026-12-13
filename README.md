@@ -23,12 +23,8 @@ old school) in **black, red and white**. With a tattoo machine and transfer pape
 
 <table>
   <tr>
-    <td width="50%"><img src="flashes/dagger-heart/dagger-heart_render/plate.png" alt="Dagger and heart: silhouette, lines, black and shading, color"></td>
-    <td width="50%"><img src="flashes/dagger-heart/dagger-heart_render/montage.png" alt="Dagger and heart: one stencil per needle"></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="flashes/diamond/diamond_render/plate.png" alt="Diamond: silhouette, lines, black and shading, color"></td>
-    <td width="50%"><img src="flashes/diamond/diamond_render/montage.png" alt="Diamond: one stencil per needle"></td>
+    <td width="50%"><img src="flashes/dagger-heart/dagger-heart_render/montage.png" alt="Dagger and heart: step plate and one stencil per needle"></td>
+    <td width="50%"><img src="flashes/diamond/diamond_render/montage.png" alt="Diamond: step plate and one stencil per needle"></td>
   </tr>
 </table>
 
