@@ -45,6 +45,14 @@ Public domain (CC0: Smithsonian sheets, Wikimedia Commons categories — check t
 flashes bought with a usage license. Never an image from a blog, Instagram or a living artist
 without their consent: we analyze it (principles), we don't copy it.
 
+`/buk:import` and `/buk:flash` accept `--origin own|cc0|licensed|stock|analysis`: the person states the
+origin up front instead of being asked. It answers the question, it does not waive the rule: `analysis`
+imports nothing, `stock` goes to `flashes/private/`, and a visible signature or watermark wins over
+the declared value.
+
+`--private` (on `/buk:flash`, `/buk:import`, `/buk:stencils`, `/buk:session`) puts or reads the flash in
+`flashes/private/<name>/` (ignored by git) instead of `flashes/<name>/`.
+
 ## Stock image sites (Magnific/Freepik, etc.)
 
 Their free licenses allow use in **your** final project, but forbid putting the files (original or

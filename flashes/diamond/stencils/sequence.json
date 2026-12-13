@@ -1,0 +1,48 @@
+{
+  "title": "Diamond",
+  "size_mm": [
+    70.0,
+    85.9
+  ],
+  "machine": "pen",
+  "mirror": false,
+  "warnings": [],
+  "steps": [
+    {
+      "order": 1,
+      "layer": "outline",
+      "technique": "bold-line",
+      "technique_name": "Outer outline (bold line)",
+      "needle": "RL11",
+      "ink": "black",
+      "voltage": "7.5–8.5 V (≈ 90 Hz in hertz mode)",
+      "status": "sourced",
+      "stencil_needle": "stencil-needle-rl11-black.svg",
+      "stencil_technique": "stencil-technique-bold-line.svg"
+    },
+    {
+      "order": 2,
+      "layer": "inner",
+      "technique": "lining",
+      "technique_name": "Inner lines (lining)",
+      "needle": "RL7",
+      "ink": "black",
+      "voltage": "7.5–8.5 V (≈ 90 Hz in hertz mode)",
+      "status": "sourced",
+      "stencil_needle": "stencil-needle-rl7-black.svg",
+      "stencil_technique": "stencil-technique-lining.svg"
+    },
+    {
+      "order": 3,
+      "layer": "shading",
+      "technique": "whip",
+      "technique_name": "Whip shading",
+      "needle": "RM7",
+      "ink": "black",
+      "voltage": "5–7 V (\"soft\" motor mode if the machine has one)",
+      "status": "sourced",
+      "stencil_needle": "stencil-needle-rm7-black.svg",
+      "stencil_technique": "stencil-technique-whip.svg"
+    }
+  ]
+}

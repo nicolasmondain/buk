@@ -15,7 +15,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 IMAGES = ROOT / "research" / "design" / "images"
 OUT = ROOT / "skills" / "buk" / "assets" / "classics"   # SVGs: shipped with the skill
-RENDERS = ROOT / "flashes" / "_classics"                 # previews for the README
 SCRIPTS = ROOT / "skills" / "buk" / "scripts"
 
 # name: (image, scale of the reference grid, (x0, y0, x1, y1) on that grid, width mm, title)
@@ -50,9 +49,6 @@ def import_flash(name):
     r = subprocess.run([sys.executable, SCRIPTS / "buk_validate.py", svg], capture_output=True, text=True)
     if r.returncode:
         sys.exit(r.stdout)
-    RENDERS.mkdir(parents=True, exist_ok=True)
-    subprocess.run([sys.executable, SCRIPTS / "buk_stencil.py", svg, "--preview-only", "--out", RENDERS / f"{name}_render"],
-                   check=True, capture_output=True)
     print(f"  {name}: {svg.relative_to(ROOT)}")
     return True
 

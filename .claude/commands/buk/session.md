@@ -1,12 +1,12 @@
 ---
 description: Guides a tattoo session step by step from a flash's stencils
-argument-hint: "<flash name>"
+argument-hint: "<flash name> [--private]"
 ---
 
 Flash: $ARGUMENTS
 
 Use the **buk** agent. Read `skills/buk/references/SAFETY.md` and
-`skills/buk/references/SESSION.md`, then `flashes/<name>/stencils/sequence.json` (generate the stencils
+`skills/buk/references/SESSION.md`, then `flashes/<name>/stencils/sequence.json` (`flashes/private/<name>/…` with `--private`; generate the stencils
 first if they do not exist).
 
 Guide **one step at a time** and wait for the person's confirmation before the next one:

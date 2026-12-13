@@ -1,6 +1,6 @@
 # Bestiary, nautical and pin-up
 
-Pieces in `assets/components/buk_bestiary.py`; sheets `flashes/_motifs/bestiary.svg` and
+Pieces in `assets/components/buk_bestiary.py`; sheets `dist/motifs/bestiary.svg` and
 `marine_pinup.svg`. Shared tools: `curve()` (chain of Bézier curves → points), `band()` (body of
 variable thickness along a curve), `poly()`.
 

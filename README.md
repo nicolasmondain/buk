@@ -21,10 +21,10 @@ old school) in **black, red and white**. With a tattoo machine and transfer pape
 - **guides the session** step by step, from setting up the station to aftercare;
 - relies on **video research** (20 tutorials, 6 channels) synthesized into the skill.
 
-| | | | |
-|---|---|---|---|
-| <img src="flashes/_classics/rose_render/preview.svg" height="160"> | <img src="flashes/_classics/swallow_friends_render/preview.svg" height="160"> | <img src="flashes/_classics/anchor_usn_render/preview.svg" height="160"> | <img src="flashes/_classics/cards_lucky_render/preview.svg" height="160"> |
-| <img src="flashes/_classics/butterfly_render/preview.svg" height="140"> | <img src="flashes/_classics/dagger_moon_render/preview.svg" height="160"> | <img src="flashes/_classics/ship_render/preview.svg" height="160"> | <img src="flashes/_classics/shield_heart_render/preview.svg" height="160"> |
+<p align="center">
+  <img src="flashes/dagger-heart/dagger-heart_render/preview.png" height="220" alt="Dagger and heart flash">
+  <img src="flashes/diamond/diamond_render/preview.png" height="220" alt="Diamond flash">
+</p>
 
 > ⚠️ buk does not replace an apprenticeship. It enforces hygiene (sterile single-use
 > cartridges, barrier film, glove protocol), refuses risky cases and reminds you of the legal
@@ -229,7 +229,6 @@ nautical star, horseshoe, dice, cards, anchor, skull, heart, dagger, panther, sn
 flames, web, ship, lighthouse, pin-up) and grammar sheets per motif
 (`references/motifs/`). Before showing anything, it **looks** at its drawing
 (`buk_render.py`: preview, 2 cm thumbnail, value map, step plate) and corrects it.
-Plates: `flashes/_motifs/`.
 
 ## Tree
 
@@ -249,7 +248,7 @@ buk/
 │   ├── agents/                  buk · buk-transcript-miner · buk-synthesis · buk-flash-analyst
 │   ├── commands/buk/            /buk:flash · import · stencils · session · research · design-research
 │   └── skills/buk → ../../skills/buk
-├── flashes/                     your flashes (private/ not versioned), _classics/ and _motifs/ (previews)
+├── flashes/                     your flashes (private/ not versioned)
 └── tests/                       end-to-end tests
 ```
 
