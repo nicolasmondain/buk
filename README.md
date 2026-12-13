@@ -2,7 +2,13 @@
   <img src="docs/assets/icon/buk.svg" width="128" alt="buk icon">
 </p>
 
-# buk — an old school tattooer for Claude
+<h1 align="center">buk</h1>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/nicolasmondain/buk" alt="License: MIT"></a>
+  <a href="https://www.conventionalcommits.org"><img src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow.svg" alt="Conventional Commits 1.0.0"></a>
+  <a href="skills/buk/SKILL.md"><img src="https://img.shields.io/badge/works%20with-Claude%20Code-8A2BE2" alt="Works with Claude Code"></a>
+</p>
 
 **buk** is a Claude skill that plays a traditional tattooer (American traditional /
 old school) in **black, red and white**. With a tattoo machine and transfer paper, it:
