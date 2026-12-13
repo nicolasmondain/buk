@@ -2,7 +2,7 @@
   <img src="docs/assets/icon/buk.svg" width="128" alt="buk icon">
 </p>
 
-# buk — an old school tattooer for Claude
+# buk
 
 **buk** is a Claude skill that plays a traditional tattooer (American traditional /
 old school) in **black, red and white**. With a tattoo machine and transfer paper, it:

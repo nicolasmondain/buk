@@ -12,28 +12,12 @@
       <stop offset="100%" stop-color="#8A8A85" />
     </radialGradient>
 
-    <linearGradient id="jacket-grad" x1="0%" y1="0%" x2="100%" y2="25%">
-      <stop offset="0%" stop-color="#8E0D17" />
-      <stop offset="55%" stop-color="#C1121F" />
-      <stop offset="100%" stop-color="#D83A45" />
+    <!-- Bare shoulders and chest, lit from the right like the face -->
+    <linearGradient id="body-grad" x1="0%" y1="0%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#6E6E6A" />
+      <stop offset="50%" stop-color="#B4B4AF" />
+      <stop offset="100%" stop-color="#DCDCD8" />
     </linearGradient>
-
-    <linearGradient id="collar-grad" x1="20%" y1="0%" x2="80%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#D9D9D5" />
-    </linearGradient>
-
-    <!-- Corduroy ribs of the jacket -->
-    <pattern id="corduroy" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
-      <rect width="1.6" height="5" fill="#111111" opacity="0.22" />
-    </pattern>
-
-    <!-- Small flowers of the shirt -->
-    <pattern id="flowers" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
-      <circle cx="3" cy="3" r="1.5" fill="#C1121F" />
-      <circle cx="8.5" cy="8" r="1.1" fill="#111111" opacity="0.7" />
-      <path d="M 3 4.5 L 3.6 7" stroke="#111111" stroke-width="0.6" opacity="0.6" />
-    </pattern>
 
     <!-- Stubble: short white and dark hairs -->
     <pattern id="stubble" width="23" height="19" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)">
@@ -57,23 +41,41 @@
   <rect x="8" y="8" width="240" height="240" rx="52" fill="#111111" />
 
   <g clip-path="url(#clip-icon)">
-    <!-- Red corduroy jacket -->
-    <path d="M 12 252 C 26 222, 58 208, 90 198 L 166 198 C 198 208, 230 222, 244 252 Z" fill="url(#jacket-grad)" />
-    <path d="M 12 252 C 26 222, 58 208, 90 198 L 166 198 C 198 208, 230 222, 244 252 Z" fill="url(#corduroy)" />
-    <path d="M 70 206 L 108 252 L 86 252 L 54 214 Z" fill="#6E0A12" opacity="0.6" />
-    <path d="M 186 206 L 148 252 L 170 252 L 202 214 Z" fill="#E0505A" opacity="0.4" />
+    <!-- Bare shoulders and chest -->
+    <path d="M 0 256 C 10 224, 48 212, 92 198 L 164 198 C 208 212, 246 224, 256 256 Z" fill="url(#body-grad)" />
+    <path d="M 0 256 C 10 224, 48 212, 92 198 C 70 214, 52 234, 44 256 Z" fill="#3A3A38" opacity="0.35" />
 
     <!-- Neck and shadow under the jaw -->
-    <path d="M 90 182 L 92 226 L 164 226 L 166 182 Z" fill="#7C7C78" />
-    <path d="M 90 184 C 108 206, 148 206, 166 184 L 164 208 C 146 220, 110 220, 92 208 Z" fill="#3A3A38" opacity="0.8" />
+    <path d="M 90 182 L 90 204 C 108 216, 148 216, 166 204 L 166 182 Z" fill="#7C7C78" />
+    <path d="M 90 184 C 108 206, 148 206, 166 184 L 166 204 C 146 218, 110 218, 90 204 Z" fill="#3A3A38" opacity="0.8" />
 
-    <!-- Open floral shirt collar -->
-    <path d="M 88 196 L 126 232 L 104 252 L 74 216 Z" fill="url(#collar-grad)" />
-    <path d="M 168 196 L 130 232 L 152 252 L 182 216 Z" fill="url(#collar-grad)" />
-    <path d="M 88 196 L 126 232 L 104 252 L 74 216 Z" fill="url(#flowers)" />
-    <path d="M 168 196 L 130 232 L 152 252 L 182 216 Z" fill="url(#flowers)" />
-    <path d="M 126 232 L 116 252 L 140 252 L 130 232 Z" fill="#2A2A28" />
-    <path d="M 88 196 L 126 232 L 122 235 L 84 201 Z" fill="#8A8A85" opacity="0.5" />
+    <!-- Collarbones and sternum notch -->
+    <path d="M 60 222 C 80 214, 104 216, 122 224 M 196 222 C 176 214, 152 216, 134 224" stroke="#555552" stroke-width="2" fill="none" opacity="0.7" stroke-linecap="round" />
+    <path d="M 62 219 C 80 212, 102 213, 118 219 M 194 219 C 176 212, 154 213, 138 219" stroke="#F4F4F2" stroke-width="1.4" fill="none" opacity="0.6" stroke-linecap="round" />
+    <path d="M 128 228 L 128 256" stroke="#555552" stroke-width="1.6" opacity="0.45" stroke-linecap="round" />
+
+    <!-- Old school tattoos: swallow, red heart, anchor, stars -->
+    <g stroke="#111111" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Swallow on the left chest -->
+      <path d="M 34 226 C 46 226, 56 230, 63 237 C 66 229, 74 224, 88 223 C 84 231, 78 238, 71 243 L 80 254 L 69 249 L 66 258 L 61 247 C 50 243, 40 236, 34 226 Z" fill="#1B1B1B" stroke-width="1.2" />
+      <path d="M 61 240 C 64 238, 68 239, 70 242 C 68 246, 63 246, 61 240 Z" fill="#C1121F" stroke="none" />
+      <path d="M 44 229 C 50 231, 56 235, 60 240 M 80 226 C 76 230, 72 236, 70 241" stroke="#8A8A85" stroke-width="0.9" fill="none" />
+
+      <!-- Heart with a banner on the sternum -->
+      <path d="M 128 238 C 122 228, 107 232, 110 245 C 112 252, 120 258, 128 264 C 136 258, 144 252, 146 245 C 149 232, 134 228, 128 238 Z" fill="#C1121F" stroke-width="2" />
+      <path d="M 115 240 C 116 237, 119 235, 122 236" stroke="#FFFFFF" stroke-width="1.5" fill="none" />
+      <path d="M 102 246 C 112 250, 144 250, 154 246 L 156 254 C 144 258, 112 258, 100 254 Z" fill="#F4F4F2" stroke-width="1.5" />
+
+      <!-- Anchor on the right chest -->
+      <circle cx="190" cy="224" r="3" fill="none" stroke-width="2" />
+      <path d="M 190 227 L 190 252 M 182 232 L 198 232 M 177 242 C 179 254, 201 254, 203 242 M 177 242 L 174 247 M 177 242 L 182 245 M 203 242 L 206 247 M 203 242 L 198 245" fill="none" stroke-width="2.2" />
+      <path d="M 190 252 C 186 250, 181 247, 179 244" stroke="#C1121F" stroke-width="1" fill="none" />
+
+      <!-- Small stars under the collarbones -->
+      <path d="M 100 226 L 101.6 230.4 L 106 232 L 101.6 233.6 L 100 238 L 98.4 233.6 L 94 232 L 98.4 230.4 Z" fill="#1B1B1B" stroke="none" />
+      <path d="M 160 226 L 161.4 229.6 L 165 231 L 161.4 232.4 L 160 236 L 158.6 232.4 L 155 231 L 158.6 229.6 Z" fill="#C1121F" stroke="none" />
+      <path d="M 222 236 L 223.4 239.6 L 227 241 L 223.4 242.4 L 222 246 L 220.6 242.4 L 217 241 L 220.6 239.6 Z" fill="#1B1B1B" stroke="none" />
+    </g>
 
     <!-- Tousled grey hair, swept back, behind the skull -->
     <path d="M 60 112 C 46 98, 44 74, 54 56 C 50 46, 60 36, 70 38 C 74 24, 92 18, 102 22 C 112 12, 138 12, 148 20 C 162 14, 182 22, 186 36 C 198 36, 208 48, 202 60 C 212 76, 210 100, 196 112 L 184 70 L 72 70 Z"
