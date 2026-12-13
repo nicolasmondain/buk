@@ -12,7 +12,7 @@ from buk_bestiary import flames, lighthouse, panther, pinup, ship, snake, web  #
 from buk_classics import (anchor, card, dagger, die, heart, horseshoe,  # noqa: E402
                           lettering, skull, suit, text_banner)
 
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parents[3] / "flashes" / "_motifs"
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parents[3] / "dist" / "motifs"
 OUT.mkdir(parents=True, exist_ok=True)
 
 R, cx, cy = 20, 35, 30

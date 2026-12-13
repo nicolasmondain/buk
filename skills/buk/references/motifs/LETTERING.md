@@ -2,7 +2,7 @@
 
 Piece: `lettering(f, text, cx, cy, height, ang=0, arc=0)` and `text_banner(f, text, cx, cy,
 width)` in `assets/components/buk_classics.py`. Alphabet: A–Z, 0–9, `& ! ' - .`
-(sheet: `flashes/_motifs/lettering.svg`).
+(sheet: `dist/motifs/lettering.svg`, from `make buk-motifs`).
 
 ## Rules
 

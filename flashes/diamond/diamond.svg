@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="70mm" height="85.9mm" viewBox="0 0 70 85.9" data-buk-title="Diamond" data-buk-placement="forearm">
+  <!-- Retraced by hand from flashes/private/inbox/diamond.png, not versioned (the person's own drawing). -->
+  <!-- Zones first (preview stacking), lines next. Session order = data-order. -->
+  <g id="shading" data-buk-kind="zone" data-technique="whip" data-needle="RM7" data-ink="black" data-order="3" data-direction="90">
+    <path fill="#111111" d="M 2 35.3 L 20 35.3 L 35 81.7 Z"/>
+    <path fill="#111111" d="M 68 35.3 L 50 35.3 L 35 81.7 Z"/>
+    <path fill="#111111" d="M 15.5 24.4 L 35 24.4 L 20 35.3 Z"/>
+    <path fill="#111111" d="M 35 24.4 L 54.5 24.4 L 50 35.3 Z"/>
+  </g>
+  <g id="inner" data-buk-kind="line" data-technique="lining" data-needle="RL7" data-ink="black" data-order="2">
+    <path fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.0" d="M 2 35.3 L 68 35.3"/>
+    <path fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.0" d="M 15.5 24.4 L 20 35.3 L 35 24.4 L 50 35.3 L 54.5 24.4"/>
+    <path fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.0" d="M 20 35.3 L 35 81.7 L 50 35.3"/>
+  </g>
+  <g id="outline" data-buk-kind="line" data-technique="bold-line" data-needle="RL11" data-ink="black" data-order="1">
+    <path fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M 2 35.3 L 15.5 24.4 L 54.5 24.4 L 68 35.3 L 35 81.7 Z"/>
+    <path fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M 35 2.2 L 35 10"/>
+    <path fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M 22.5 4.5 L 25.2 11.4"/>
+    <path fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M 47.5 4.5 L 44.8 11.4"/>
+    <path fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M 12.7 10.6 L 16.7 15.1"/>
+    <path fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M 57.3 10.6 L 53.3 15.1"/>
+    <path fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M 5.3 17.8 L 10.6 20.4"/>
+    <path fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M 64.7 17.8 L 59.4 20.4"/>
+  </g>
+</svg>
