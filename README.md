@@ -22,8 +22,8 @@ old school) in **black, red and white**. With a tattoo machine and transfer pape
 - relies on **video research** (20 tutorials, 6 channels) synthesized into the skill.
 
 <p align="center">
-  <img src="flashes/dagger-heart/dagger-heart_render/preview.png" height="220" alt="Dagger and heart flash">
-  <img src="flashes/diamond/diamond_render/preview.png" height="220" alt="Diamond flash">
+  <img src="flashes/dagger-heart/dagger-heart_render/plate.png" width="720" alt="Dagger and heart: silhouette, lines, black and shading, color">
+  <img src="flashes/diamond/diamond_render/plate.png" width="720" alt="Diamond: silhouette, lines, black and shading, color">
 </p>
 
 > ⚠️ buk does not replace an apprenticeship. It enforces hygiene (sterile single-use
@@ -160,6 +160,13 @@ python3 skills/buk/scripts/buk_stencil.py flashes/swallow-mom/swallow-mom.svg --
 | `stencil-technique-<technique>.svg` | everything done with the same motion (lining, whip, solid black…) |
 | `sheet.html` | printable A4 at 1:1 scale: preview, run order, equipment, one page per stencil with settings (voltage, stroke, needle hang), motion, success criterion, mistakes |
 | `sequence.json` | session order for the agent |
+
+Each plate with its stencils per needle, one tile per cartridge:
+
+<p align="center">
+  <img src="flashes/dagger-heart/dagger-heart_render/montage.png" width="720" alt="Dagger and heart: plate and one stencil per needle">
+  <img src="flashes/diamond/diamond_render/montage.png" width="720" alt="Diamond: plate and one stencil per needle">
+</p>
 
 Options: `--by needle|technique|both`, `--machine pen|rotary|coil`, `--scale 1.2`, `--mirror`.
 The paper decides the mirroring: thermal or hectograph → no mirror; inkjet applied face down
