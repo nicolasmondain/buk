@@ -35,6 +35,7 @@ MASS_MM = 2.4       # a dark shape is a mass to fill when it gets wider than thi
 HATCH_GAP_MM = 1.2  # strokes closer than this to each other are shading, not lines
 HATCH_MIN_MM = 2.4  # smallest width of a shaded area
 HATCH_MIN_AREA_MM2 = 10.0
+HATCH_MIN_MARKS = 4  # starting point: fewer separate strokes or dots than this is a line junction
 BLACK, RED = "#111111", "#C1121F"
 
 
@@ -150,8 +151,16 @@ def main() -> int:
     hatch = cv2.morphologyEx(cv2.morphologyEx(thin, cv2.MORPH_CLOSE, disc(HATCH_GAP_MM)), cv2.MORPH_OPEN, disc(HATCH_MIN_MM))
     hatch = cv2.bitwise_and(hatch, cv2.bitwise_not(masses))
     n, labels, stats, _ = cv2.connectedComponentsWithStats(hatch)
-    small = [i for i in range(1, n) if stats[i, cv2.CC_STAT_AREA] < HATCH_MIN_AREA_MM2 * PX_PER_MM ** 2]
-    hatch[np.isin(labels, small)] = 0  # too small to be shading: its strokes stay lines
+    # Lines converging at a junction also close into a wide patch, but their strokes are joined:
+    # shading is several separate marks.
+    # shortcut: hatch strokes all hanging from one line count as one mark and stay lines; erode the
+    # area before counting if real flashes lose shading that way.
+    _, mark_labels = cv2.connectedComponents(cv2.bitwise_and(thin, hatch))
+    pairs = np.unique(np.stack([labels[mark_labels > 0], mark_labels[mark_labels > 0]]), axis=1)
+    marks = np.bincount(pairs[0], minlength=n)
+    small = [i for i in range(1, n) if stats[i, cv2.CC_STAT_AREA] < HATCH_MIN_AREA_MM2 * PX_PER_MM ** 2
+             or marks[i] < HATCH_MIN_MARKS]
+    hatch[np.isin(labels, small)] = 0  # too small or too few marks to be shading: its strokes stay lines
     lines = cv2.bitwise_and(thin, cv2.bitwise_not(cv2.dilate(hatch, disc(0.3))))
 
     silhouette = cv2.morphologyEx(dark | red, cv2.MORPH_CLOSE, disc(0.75))

@@ -276,36 +276,69 @@ class TestImport(unittest.TestCase):
 
 
 class TestTrace(unittest.TestCase):
-    def test_trace_reads_masses_lines_shading_and_colors(self):
+    INK = (25, 25, 25)
+
+    def setUp(self):
         try:
             import cv2
             import numpy as np
         except ImportError:
             self.skipTest("opencv not installed")
+        self.cv2, self.np = cv2, np
+
+    def canvas(self, h=400):
+        img = self.np.full((h, 600, 3), 255, self.np.uint8)      # 60 mm wide: 10 px per mm
+        self.cv2.rectangle(img, (20, 20), (580, h - 20), self.INK, 8)  # frame: the silhouette
+        return img
+
+    def trace(self, img, title="Test"):
+        """Trace `img` (60 mm wide), check the output is valid, return {technique: [path elements]} and the root."""
         import xml.etree.ElementTree as ET
-        ink = (25, 25, 25)
-        img = np.full((600, 600, 3), 255, np.uint8)               # 60 mm wide: 10 px per mm
-        cv2.rectangle(img, (20, 20), (580, 580), ink, 8)          # frame: the silhouette
+        with tempfile.TemporaryDirectory() as tmp:
+            src, out = Path(tmp) / "t.png", Path(tmp) / "t.svg"
+            self.cv2.imwrite(str(src), img)
+            r = run(SCRIPTS / "buk_trace.py", src, "--width-mm", "60", "--title", title, "--out", out)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(validate(out)["errors"], [])
+            root = ET.parse(out).getroot()
+        return {g.get("data-technique"): list(g) for g in root}, root
+
+    def test_trace_reads_masses_lines_shading_and_colors(self):
+        cv2, ink = self.cv2, self.INK
+        img = self.canvas(600)
         cv2.circle(img, (160, 170), 110, ink, -1)                 # 22 mm disc: a mass
         cv2.circle(img, (430, 170), 70, ink, 6)                   # 0.6 mm ring: a closed line
         cv2.rectangle(img, (330, 330), (540, 400), (0, 200, 255), -1)  # yellow: skin
         cv2.circle(img, (160, 450), 60, (40, 40, 190), -1)        # red
         for x in range(334, 540, 9):                              # hatching: shading
             cv2.line(img, (x, 430), (x, 560), ink, 4)
-        with tempfile.TemporaryDirectory() as tmp:
-            src, out = Path(tmp) / "t.png", Path(tmp) / "t.svg"
-            cv2.imwrite(str(src), img)
-            r = run(SCRIPTS / "buk_trace.py", src, "--width-mm", "60", "--title", "Test", "--out", out)
-            self.assertEqual(r.returncode, 0, r.stderr)
-            self.assertEqual(validate(out)["errors"], [])
-            root = ET.parse(out).getroot()
-            self.assertEqual(root.get("data-buk-title"), "Test")
-            layers = {g.get("data-technique"): [p.get("d") for p in g] for g in root}
-            self.assertEqual(set(layers), {"bold-line", "lining", "whip", "solid-black", "solid-red"})
-            self.assertEqual(len(layers["solid-black"]), 1)       # the disc only: yellow is not black
-            self.assertIn("C", layers["solid-black"][0])          # curves, not straight segments
-            self.assertTrue(any(d.endswith("Z") for d in layers["lining"]))  # the ring stays closed
-            self.assertEqual(len(layers["whip"]), 1)
+        layers, root = self.trace(img)
+        self.assertEqual(root.get("data-buk-title"), "Test")
+        d = {k: [p.get("d") for p in v] for k, v in layers.items()}
+        self.assertEqual(set(d), {"bold-line", "lining", "whip", "solid-black", "solid-red"})
+        self.assertEqual(len(d["solid-black"]), 1)                # the disc only: yellow is not black
+        self.assertIn("C", d["solid-black"][0])                   # curves, not straight segments
+        self.assertTrue(any(p.endswith("Z") for p in d["lining"]))  # the ring stays closed
+        self.assertEqual(len(d["whip"]), 1)
+
+    def test_dot_grid_is_pepper(self):
+        img = self.canvas()
+        for x in range(150, 450, 10):                             # 0.5 mm dots, 1 mm apart
+            for y in range(120, 280, 10):
+                self.cv2.circle(img, (x, y), 2, self.INK, -1)
+        layers, _ = self.trace(img)
+        self.assertIn("pepper", layers)
+        self.assertNotIn("whip", layers)
+
+    def test_lines_meeting_a_mass_are_not_shading(self):
+        import math
+        img = self.canvas()
+        self.cv2.circle(img, (150, 200), 80, self.INK, -1)        # a mass, three lines fanning out of it
+        for k in (-1, 0, 1):
+            a = math.radians(k * 8)
+            self.cv2.line(img, (225, 200), (int(225 + 300 * math.cos(a)), int(200 + 300 * math.sin(a))), self.INK, 6)
+        layers, _ = self.trace(img)
+        self.assertEqual(set(layers) & {"whip", "pepper"}, set())
 
 
 class TestRepo(unittest.TestCase):
