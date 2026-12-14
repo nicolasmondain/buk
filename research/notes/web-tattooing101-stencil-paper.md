@@ -18,13 +18,13 @@ claims:
     agreement: confirms
     new: false
   - theme: stencil
-    claim: "On a digital stencil, shaded areas are sectioned off with a dotted line, hatching or crosshatching; the stroke must not be too thin or a thermal printer will not pick it up."
+    claim: "On a digital stencil, shaded areas are sectioned off with a dotted line, hatching or crosshatching; a thermal printer will not pick up a stroke that is too thin."
     values: {}
     loc: "Creating Tattoo Stencils Digitally > Quick Procreate Tutorial, Step 6"
     agreement: nuances
     new: true
   - theme: stencil
-    claim: "For dark areas, a few dots or stippling can stand in for heavy lines so the stencil guides shading instead of reading as a cartoon outline. Written for portraits, not old school."
+    claim: "For dark areas, a few dots or stippling can replace heavy lines so the stencil guides shading rather than reading as a cartoon outline. Written for portraits, not old school."
     values: {}
     loc: "Hand Tattoo Stencil Tutorial, Step 6, Pro Tip"
     agreement: nuances

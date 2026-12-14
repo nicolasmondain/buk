@@ -11,7 +11,7 @@ relevance: low
 themes: [stencil]
 claims:
   - theme: stencil
-    claim: "Museum record of a set of yellow plastic stencils: design scratched into the plastic with a needle, charcoal rubbed into the grooves, transfer onto skin coated with Vaseline, leaving an outline."
+    claim: "Museum record of yellow plastic stencils: design scratched into the plastic with a needle, charcoal rubbed into the grooves, transfer onto Vaseline-coated skin, leaving an outline."
     values: {}
     loc: "Object description (object 81.98.7)"
     agreement: confirms

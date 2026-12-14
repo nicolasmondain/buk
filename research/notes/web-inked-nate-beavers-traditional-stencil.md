@@ -9,7 +9,7 @@ published: 2018-12
 language: en
 noted_on: 2026-12-13
 relevance: low
-themes: [stencil]
+themes: [stencil, whip]
 claims:
   - theme: stencil
     claim: "A traditional-style stencil is made from a clean marker outline of the graphite drawing; no shading or fill areas are described on the stencil, shading is decided during tattooing."
