@@ -308,7 +308,7 @@ class TestTrace(unittest.TestCase):
         img = self.canvas(600)
         cv2.circle(img, (160, 170), 110, ink, -1)                 # 22 mm disc: a mass
         cv2.circle(img, (430, 170), 70, ink, 6)                   # 0.6 mm ring: a closed line
-        cv2.rectangle(img, (330, 330), (540, 400), (0, 200, 255), -1)  # yellow: skin
+        cv2.rectangle(img, (330, 330), (540, 400), (20, 110, 170), -1)  # dark gold (gray ~118): skin
         cv2.circle(img, (160, 450), 60, (40, 40, 190), -1)        # red
         for x in range(334, 540, 9):                              # hatching: shading
             cv2.line(img, (x, 430), (x, 560), ink, 4)
@@ -317,7 +317,7 @@ class TestTrace(unittest.TestCase):
         self.assertEqual(root.get("data-buk-title"), title)
         d = {k: [p.get("d") for p in v] for k, v in layers.items()}
         self.assertEqual(set(d), {"bold-line", "lining", "whip", "solid-black", "solid-red"})
-        self.assertEqual(len(d["solid-black"]), 1)                # the disc only: yellow is not black
+        self.assertEqual(len(d["solid-black"]), 1)                # the disc only: gold is not black
         self.assertIn("C", d["solid-black"][0])                   # curves, not straight segments
         self.assertTrue(any(p.endswith("Z") for p in d["lining"]))  # the ring stays closed
         self.assertEqual(len(d["whip"]), 1)
