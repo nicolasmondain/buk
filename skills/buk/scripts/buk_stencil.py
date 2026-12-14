@@ -448,7 +448,6 @@ def calibration_svg(mirror: bool = False) -> ET.Element:
         text(148, y, fmt(size), 1.8)
         text(155, y, "W P K R H", size, weight="700")
     line(155, 105, 161, 105, float(ARROW_WIDTH))
-    ET.SubElement(root, q("polygon"), {"points": "161,105 160,104.45 160,105.55", "fill": "#000000", "stroke": "none"})
 
     text(5, 114, "E  closed shapes: inner diameter (mm)", weight="700")
     for row, lw in enumerate(CAL_PAIR_WIDTHS):

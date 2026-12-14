@@ -155,10 +155,16 @@ class TestStencil(unittest.TestCase):
             dashes = {e.get("stroke-dasharray") for e in root.iter()} - {None}
             self.assertEqual(dashes, {buk_stencil.ZONE_DASH[1], buk_stencil.GUIDE_DASH[1],
                                       buk_stencil.CONTEXT_DASH[1]})
+            # the values the stencils printed before they were shared with the sheet
+            self.assertEqual((buk_stencil.ZONE_DASH, buk_stencil.GUIDE_DASH, buk_stencil.CONTEXT_DASH,
+                              buk_stencil.CODE_SIZES, buk_stencil.ARROW_WIDTH),
+                             (("0.25", "0.8 0.8"), ("0.25", "0.4 1.6"), ("0.2", "0.6 0.8"), (1.6, 3.2), "0.3"))
             for e in root.iter():  # nothing drawn outside the sheet
-                for k in ("x", "x1", "x2", "cx"):
-                    if e.get(k) is not None:
-                        self.assertTrue(0 <= float(e.get(k)) <= 180, (e.tag, k, e.get(k)))
+                for keys, hi in ((("x", "x1", "x2", "cx"), 180), (("y", "y1", "y2", "cy"), 140)):
+                    for k in keys:
+                        if e.get(k) is not None:
+                            self.assertTrue(0 <= float(e.get(k)) <= hi, (e.tag, k, e.get(k)))
+        self.assertNotIn("scale(-1,1)", buk_stencil.to_str(buk_stencil.calibration_svg(False)))
 
     @unittest.skipUnless(shutil.which("rsvg-convert"), "no render engine (brew install librsvg)")
     def test_calibration_sheet_as_png(self):
