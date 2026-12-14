@@ -324,18 +324,23 @@ class TestTrace(unittest.TestCase):
         self.assertIsNone(layers["whip"][0].get("data-direction"))  # even hatching: no fade
 
     def test_hatching_fade_gives_its_direction(self):
-        img = self.canvas()
-        x, gap = 100, 3.0
-        while x < 450:                                            # dense on the left, light on the right
-            self.cv2.line(img, (int(x), 100), (int(x), 300), self.INK, 3)
-            x, gap = x + 4 + gap, gap * 1.25
-        layers, _ = self.trace(img)
-        self.assertEqual(set(layers) & {"whip", "pepper"}, {"whip"})
-        angles = [float(p.get("data-direction")) for p in layers["whip"]]
-        self.assertTrue(angles)
-        for a in angles:                                          # 0 = to the right
-            self.assertLess(min(a, 360 - a), 30, a)
-            self.assertGreaterEqual(a, 0)
+        for expected in (0, 270):                                 # 0 = to the right, 270 = upwards
+            img = self.canvas()
+            t, gap = 0, 3.0
+            while t < 270:                                        # dense at the start, light toward `expected`
+                x, y = 100 + int(t), 340 - int(t)
+                if expected == 0:
+                    self.cv2.line(img, (x, 100), (x, 300), self.INK, 3)
+                else:
+                    self.cv2.line(img, (150, y), (450, y), self.INK, 3)
+                t, gap = t + 4 + gap, gap * 1.25
+            layers, _ = self.trace(img)
+            self.assertEqual(set(layers) & {"whip", "pepper"}, {"whip"})
+            angles = [p.get("data-direction") for p in layers["whip"]]
+            self.assertTrue(angles)
+            for a in map(int, angles):                            # an integer in [0, 360)
+                self.assertTrue(0 <= a < 360, a)
+                self.assertLess(min(abs(a - expected), 360 - abs(a - expected)), 30, a)
 
     def test_dot_grid_is_pepper(self):
         img = self.canvas()
