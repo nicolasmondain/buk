@@ -13,7 +13,7 @@ Use the **buk** agent (or follow `<skill>/SKILL.md`, section "Drawing or editing
 1. **Start from a real flash**: look for the motif in `<skill>/assets/classics/`
    and copy it to `flashes/<name>/<name>.svg`. With
    `--private`, every file of this flash goes in `flashes/private/<name>/` instead (ignored by
-   git); without it, in `flashes/<name>/`. If the person
+   git: outside the buk repo, write `flashes/private/.gitignore` containing `*` first); without it, in `flashes/<name>/`. If the person
    provides a drawing: `/buk:import`, passing on `--private` and `--origin <value>` when they are given (the
    rights question is then already answered). Parts from `<skill>/assets/components/` only for a missing
    simple element. Edit → start again from the existing SVG.

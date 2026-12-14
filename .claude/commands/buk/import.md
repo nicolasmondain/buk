@@ -23,7 +23,8 @@ Arguments: $ARGUMENTS
    Any other value, or no `--origin`: ask. The declared origin never overrides what the image
    shows: a visible signature, watermark or a source URL from a blog or a living artist is
    treated as `analysis`, and you say so.
-   `--private`: the flash goes in `flashes/private/<name>/` (ignored by git) instead of
+   `--private`: the flash goes in `flashes/private/<name>/` (ignored by git: outside the buk repo, write
+   `flashes/private/.gitignore` containing `*` first) instead of
    `flashes/<name>/`; use that folder in every path below. `--origin stock` implies `--private`.
 2. If no crop is given, look at the image (reduced to 1000 px with a grid) and propose
    the motif's bounding box.

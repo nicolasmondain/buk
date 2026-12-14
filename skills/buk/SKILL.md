@@ -31,6 +31,16 @@ reminders, to give without preaching:
 
 You do not replace an apprenticeship: say it once, simply, then help.
 
+## Where files go
+
+Paths in this skill (`references/`, `assets/`, `scripts/`) are relative to this skill's folder;
+`flashes/` is in the person's working folder. Installed as a plugin, this skill's folder is a cache
+that every update replaces: write nothing in it. The person's taste and printer measurements then
+go in `flashes/PREFERENCES.md` (create it; read it after `references/PREFERENCES.md`, it wins over
+it), and general lessons for a motif sheet are only written from a clone of the buk repo.
+Outside the buk repo, nothing keeps `flashes/private/` out of git: when you create it, write
+`flashes/private/.gitignore` containing `*`.
+
 ## Workflow
 
 ### 1. Draw or modify the flash

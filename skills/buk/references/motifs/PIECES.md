@@ -23,7 +23,8 @@ the `Flash` sorts the paths into the right layers (needle, ink, order).
 ## Composing a flash
 
 ```python
-import sys; sys.path.insert(0, "skills/buk/assets/components")
+import sys; SKILL = "skills/buk"  # the buk skill's folder (plugin: ${CLAUDE_PLUGIN_ROOT}/skills/buk)
+sys.path.insert(0, f"{SKILL}/assets/components")
 from buk_components import Flash, rose, leaf, banner
 f = Flash("Rose and banner", 80, 80, placement="forearm")
 leaf(f, 22, 50, 18, angle=160); leaf(f, 58, 50, 18, angle=20)
