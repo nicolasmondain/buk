@@ -1,0 +1,15 @@
+{
+  "name": "buk",
+  "description": "buk, the old school tattooer for Claude Code.",
+  "owner": {
+    "name": "Nicolas Mondain",
+    "url": "https://github.com/nicolasmondain"
+  },
+  "plugins": [
+    {
+      "name": "buk",
+      "source": "./",
+      "description": "Old school tattooer (black, red, white): real CC0 flashes, stencils per needle or per shading type, guided session."
+    }
+  ]
+}
