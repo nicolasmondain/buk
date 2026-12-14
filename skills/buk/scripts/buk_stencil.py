@@ -6,6 +6,7 @@ Examples:
   python3 buk_stencil.py flash.svg --by technique --machine coil --mirror
   python3 buk_stencil.py flash.svg --by both --scale 1.2 --out stencils/
   python3 buk_stencil.py flash.svg --preview-only
+  python3 buk_stencil.py --calibration --out calibration/   # test sheet, no flash needed
 
 Outputs (in <flash>_stencils/ by default):
   preview.svg              color render on skin
@@ -15,6 +16,7 @@ Outputs (in <flash>_stencils/ by default):
   stencil-*.png            the same stencils, ready to print at real size (--png)
   sheet.html               printable A4 sheet, 1:1 scale, with settings and steps
   sequence.json            session run-through readable by the agent
+  stencil-calibration.svg  (--calibration only) widths, gaps, dashes and codes to test your printer
 """
 from __future__ import annotations
 
@@ -34,6 +36,14 @@ from buk_validate import validate
 TECH_ORDER = ["bold-line", "lining", "whip", "pepper", "solid-black", "solid-red", "highlight-white"]
 PNG_DPI = 300
 INK_FILL = {"black": PALETTE["black"], "red": PALETTE["red"], "white": PALETTE["white"]}
+
+# Dotted lines of a stencil: (stroke width, dash array), in mm at scale 1. The calibration sheet
+# prints these same patterns at several widths, so change them here only.
+ZONE_DASH = ("0.25", "0.8 0.8")     # boundary of an area to shade or fill
+GUIDE_DASH = ("0.25", "0.4 1.6")    # bold outline recalled on a per-needle / per-technique stencil
+CONTEXT_DASH = ("0.2", "0.6 0.8")   # boundary of an unselected area, in grey on the sheet
+CODE_SIZES = (1.6, 3.2)             # smallest and largest letter code, in mm
+ARROW_WIDTH = "0.3"                 # whip / pepper direction arrow
 
 
 def q(name: str) -> str:
@@ -115,7 +125,7 @@ def _zone_marks(parent: ET.Element, el: ET.Element, L: Layer, code: str, color: 
     else:
         x, y, margin = label_point(polys)
     area = sum(poly_area(p) for p in polys)
-    size = max(1.6, min(3.2, 1.6 * max(margin, 0.5), math.sqrt(max(area, 0.1)) * 0.9))
+    size = max(CODE_SIZES[0], min(CODE_SIZES[1], 1.6 * max(margin, 0.5), math.sqrt(max(area, 0.1)) * 0.9))
     if code and area >= 6.0:
         t = ET.SubElement(parent, q("text"), {
             "x": fmt(x), "y": fmt(y + size * 0.36), "font-size": fmt(size), "text-anchor": "middle",
@@ -131,7 +141,7 @@ def _zone_marks(parent: ET.Element, el: ET.Element, L: Layer, code: str, color: 
             sx, sy = sx - uy * size * 0.9, sy + ux * size * 0.9
         ex, ey = sx + ux * length, sy + uy * length
         ET.SubElement(parent, q("line"), {"x1": fmt(sx), "y1": fmt(sy), "x2": fmt(ex), "y2": fmt(ey),
-                                          "stroke": color, "stroke-width": "0.3", "stroke-linecap": "round"})
+                                          "stroke": color, "stroke-width": ARROW_WIDTH, "stroke-linecap": "round"})
         hx, hy = ex - ux * 1.0, ey - uy * 1.0
         ET.SubElement(parent, q("polygon"), {
             "points": f"{fmt(ex)},{fmt(ey)} {fmt(hx - uy * 0.55)},{fmt(hy + ux * 0.55)} {fmt(hx + uy * 0.55)},{fmt(hy - ux * 0.55)}",
@@ -156,9 +166,9 @@ def stencil_svg(d: Design, selected: list[Layer], techniques: dict, *, context: 
             for el in L.shapes:
                 c = strip_meta(clone(el))
                 c.set("fill", "none"); c.set("stroke", "#C9C9C9")
-                c.set("stroke-width", "0.35" if L.kind == "line" else "0.2")
+                c.set("stroke-width", "0.35" if L.kind == "line" else CONTEXT_DASH[0])
                 if L.kind == "zone":
-                    c.set("stroke-dasharray", "0.6 0.8")
+                    c.set("stroke-dasharray", CONTEXT_DASH[1])
                 g.append(c)
     elif context == "dotted":
         g = ET.SubElement(root, q("g"), {"id": "guides"})
@@ -167,8 +177,8 @@ def stencil_svg(d: Design, selected: list[Layer], techniques: dict, *, context: 
                 continue
             for el in L.shapes:
                 c = strip_meta(clone(el))
-                c.set("fill", "none"); c.set("stroke", "#000000"); c.set("stroke-width", "0.25")
-                c.set("stroke-dasharray", "0.4 1.6")
+                c.set("fill", "none"); c.set("stroke", "#000000"); c.set("stroke-width", GUIDE_DASH[0])
+                c.set("stroke-dasharray", GUIDE_DASH[1])
                 g.append(c)
     for L in sorted(selected, key=lambda l: (l.kind != "zone", l.order)):
         g = ET.SubElement(root, q("g"), {"id": f"stencil-{L.id}"})
@@ -179,8 +189,8 @@ def stencil_svg(d: Design, selected: list[Layer], techniques: dict, *, context: 
                 c.set("fill", "none"); c.set("stroke", "#000000")
                 g.append(c)
             else:
-                c.set("fill", "none"); c.set("stroke", "#000000"); c.set("stroke-width", "0.25")
-                c.set("stroke-dasharray", "0.8 0.8")
+                c.set("fill", "none"); c.set("stroke", "#000000"); c.set("stroke-width", ZONE_DASH[0])
+                c.set("stroke-dasharray", ZONE_DASH[1])
                 g.append(c)
                 _zone_marks(g, el, L, code, "#000000")
     return svg
@@ -361,6 +371,96 @@ def sheet_html(d: Design, report: dict, preview: str, master: str, sheets: list[
             f"<title>{esc(d.title)} — stencils</title><style>{CSS}</style></head><body>{''.join(pages)}</body></html>")
 
 
+# --------------------------------------------------------------------------- calibration sheet
+
+CAL_SIZE = (180.0, 140.0)  # mm
+CAL_WIDTHS = (0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.6, 0.8, 1.0)
+CAL_GAPS = (0.2, 0.3, 0.4, 0.5, 0.75, 1.0, 1.5, 2.0)
+CAL_DASH_WIDTHS = (0.2, 0.25, 0.3, 0.4, 0.5)
+CAL_DIAMETERS = (1.0, 1.5, 2.0, 3.0, 4.0, 5.0)
+CAL_PAIR_WIDTHS = (0.35, 0.8)  # a fine line and a bold outline
+
+
+def calibration_svg(mirror: bool = False) -> ET.Element:
+    """Test sheet to print and transfer: it shows what YOUR printer and paper reproduce.
+
+    No source gives the thinnest line or the smallest gap a stencil keeps (research/notes/web-*):
+    the values read on this sheet are measurements of one setup, not sourced values.
+    """
+    w, h = CAL_SIZE
+    svg = ET.Element(q("svg"), {"width": f"{fmt(w)}mm", "height": f"{fmt(h)}mm", "viewBox": f"0 0 {fmt(w)} {fmt(h)}"})
+    ET.SubElement(svg, q("rect"), {"x": "0", "y": "0", "width": fmt(w), "height": fmt(h), "fill": "#FFFFFF"})
+    root = ET.SubElement(svg, q("g"), {"stroke": "#000000", "fill": "none"})
+    if mirror:
+        root.set("transform", f"translate({fmt(w)},0) scale(-1,1)")
+
+    def text(x, y, s, size=2.2, anchor="start", weight="400"):
+        t = ET.SubElement(root, q("text"), {
+            "x": fmt(x), "y": fmt(y), "font-size": fmt(size), "text-anchor": anchor, "font-weight": weight,
+            "font-family": "Arial, Helvetica, sans-serif", "fill": "#000000", "stroke": "none"})
+        t.text = s
+
+    def line(x1, y1, x2, y2, width, dash=None):
+        el = ET.SubElement(root, q("line"), {"x1": fmt(x1), "y1": fmt(y1), "x2": fmt(x2), "y2": fmt(y2),
+                                             "stroke-width": fmt(width)})
+        if dash:
+            el.set("stroke-dasharray", dash)
+
+    text(5, 7, "buk stencil calibration: print at 100%, transfer, note what stays clean", 3, weight="700")
+    for i in range(0, 51):  # same 50 mm check ruler as the sheet
+        line(5 + i, 11, 5 + i, 15 if i % 10 == 0 else 13, 0.2)
+    line(5, 11, 55, 11, 0.3)
+    text(58, 14, "50 mm")
+
+    text(5, 24, "A  line width (mm), along and across the paper feed", weight="700")
+    for i, lw in enumerate(CAL_WIDTHS):
+        y = 30 + i * 4
+        text(5, y + 0.8, fmt(lw))
+        line(14, y, 44, y, lw)
+        x = 54 + i * 5
+        line(x, 28, x, 60, lw)
+        text(x, 64.5, fmt(lw), 2, "middle")
+
+    text(108, 24, "B  gap between two lines (mm)", weight="700")
+    for row, lw in enumerate(CAL_PAIR_WIDTHS):
+        y = 28 + row * 20
+        for i, gap in enumerate(CAL_GAPS):
+            x = 110 + i * 8.5
+            line(x, y, x, y + 12, lw)
+            line(x + lw + gap, y, x + lw + gap, y + 12, lw)
+            text(x + (lw + gap) / 2, y + 15.5, fmt(gap), 2, "middle")
+        text(110, y + 18.6, f"lines of {fmt(lw)} mm", 1.8)
+
+    text(5, 76, "C  dotted boundaries: line width (mm) by dash pattern", weight="700")
+    patterns = (("area", ZONE_DASH), ("outline guide", GUIDE_DASH), ("context", CONTEXT_DASH))
+    for col, (name, (current, dash)) in enumerate(patterns):
+        x = 16 + col * 43
+        text(x, 81, f"{name}: dash {dash}, today {current}", 1.8)
+        for i, lw in enumerate(CAL_DASH_WIDTHS):
+            line(x, 85 + i * 4.5, x + 38, 85 + i * 4.5, lw, dash)
+    for i, lw in enumerate(CAL_DASH_WIDTHS):
+        text(5, 85.8 + i * 4.5, fmt(lw))
+
+    text(148, 76, "D  codes and arrow", weight="700")
+    lo, hi = CODE_SIZES
+    for i, size in enumerate((lo, lo + (hi - lo) / 3, lo + 2 * (hi - lo) / 3, hi)):
+        y = 83 + i * 5.5
+        text(148, y, fmt(size), 1.8)
+        text(155, y, "W P K R H", size, weight="700")
+    line(155, 105, 161, 105, float(ARROW_WIDTH))
+
+    text(5, 114, "E  closed shapes: inner diameter (mm)", weight="700")
+    for row, lw in enumerate(CAL_PAIR_WIDTHS):
+        cy = 121 + row * 9
+        for i, dia in enumerate(CAL_DIAMETERS):
+            ET.SubElement(root, q("circle"), {"cx": fmt(12 + i * 12), "cy": fmt(cy), "r": fmt(dia / 2 + lw / 2),
+                                              "stroke-width": fmt(lw)})
+        text(12 + len(CAL_DIAMETERS) * 12, cy + 0.8, f"lines of {fmt(lw)} mm", 1.8)
+    for i, dia in enumerate(CAL_DIAMETERS):
+        text(12 + i * 12, 137, fmt(dia), 2, "middle")
+    return svg
+
+
 # --------------------------------------------------------------------------- main
 
 def slug(s: str) -> str:
@@ -382,7 +482,7 @@ def write_png(path: Path, el: ET.Element):
 
 def run(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("svg", help="flash following the buk contract")
+    ap.add_argument("svg", nargs="?", help="flash following the buk contract")
     ap.add_argument("--by", choices=["needle", "technique", "both"], default="both",
                     help="how to split the stencils: per needle, per shading technique, or both")
     ap.add_argument("--out", help="output folder (default: <flash>_stencils)")
@@ -393,7 +493,29 @@ def run(argv=None) -> int:
                     help=f"also write each stencil as a PNG ({PNG_DPI} dpi, real size) to print directly")
     ap.add_argument("--preview-only", action="store_true", help="write preview.svg only")
     ap.add_argument("--force", action="store_true", help="generate despite validation errors")
+    ap.add_argument("--calibration", action="store_true",
+                    help="write stencil-calibration.svg only: a test sheet for your printer and paper (no flash needed)")
     a = ap.parse_args(argv)
+    if a.calibration and (a.svg or a.scale != 1.0):
+        ap.error("--calibration takes no flash and no --scale: the sheet is printed 1:1")
+    if not a.calibration and not a.svg:
+        ap.error("a flash is required (or --calibration)")
+    if a.png:
+        import buk_render  # local import: buk_render imports this module
+        if buk_render.engine() is None:
+            print(buk_render.NO_ENGINE, file=sys.stderr)
+            return 1
+
+    if a.calibration:
+        out = Path(a.out) if a.out else Path(".")
+        out.mkdir(parents=True, exist_ok=True)
+        sheet = calibration_svg(a.mirror)
+        write_svg(out / "stencil-calibration.svg", sheet)
+        print(out / "stencil-calibration.svg")
+        if a.png:
+            write_png(out / "stencil-calibration.png", sheet)
+            print(out / "stencil-calibration.png")
+        return 0
 
     report = validate(a.svg)
     if report["errors"] and not a.force:
@@ -402,11 +524,6 @@ def run(argv=None) -> int:
             print(f"  - {e}", file=sys.stderr)
         print("Fix the SVG (or use --force).", file=sys.stderr)
         return 1
-    if a.png:
-        import buk_render  # local import: buk_render imports this module
-        if buk_render.engine() is None:
-            print(buk_render.NO_ENGINE, file=sys.stderr)
-            return 1
 
     d = load_design(a.svg)
     techniques, needles = load_data()

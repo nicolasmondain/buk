@@ -74,6 +74,7 @@ python3 scripts/buk_stencil.py design.svg --by needle    # one stencil per needl
 python3 scripts/buk_stencil.py design.svg --by technique # one stencil per shading type
 python3 scripts/buk_stencil.py design.svg --by both      # both sets
 # options: --out folder/  --mirror  --scale 1.2  --machine rotary|coil|pen  --png
+python3 scripts/buk_stencil.py --calibration --out calibration/  # printer test sheet, see STENCILS.md
 ```
 
 Output: a printable `sheet.html` (A4, 1:1 scale) with color preview, master stencil, separate

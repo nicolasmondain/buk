@@ -117,6 +117,18 @@ class TestStencil(unittest.TestCase):
             self.assertFalse(out.exists())
             self.assertIn("brew install librsvg", err.getvalue())
 
+    def test_calibration_png_without_engine_writes_nothing(self):
+        import buk_render
+        import buk_stencil
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "calibration"
+            err = io.StringIO()
+            with mock.patch.object(buk_render, "engine", return_value=None), redirect_stderr(err):
+                code = buk_stencil.run(["--calibration", "--out", str(out), "--png"])
+            self.assertEqual(code, 1)
+            self.assertFalse(out.exists())
+            self.assertIn(buk_render.NO_ENGINE, err.getvalue())
+
     def test_refuses_invalid_design(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "bad.svg"
@@ -127,6 +139,52 @@ class TestStencil(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             run(SCRIPTS / "buk_stencil.py", FLASH, "--by", "needle", "--scale", "2", "--out", tmp)
             self.assertIn('width="175mm"', (Path(tmp) / "stencil-master.svg").read_text(encoding="utf-8"))
+
+    def test_calibration_sheet(self):
+        import xml.etree.ElementTree as ET
+        import buk_stencil
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run(SCRIPTS / "buk_stencil.py", "--calibration", "--mirror", "--out", tmp)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual({p.name for p in Path(tmp).iterdir()}, {"stencil-calibration.svg"})
+            text = (Path(tmp) / "stencil-calibration.svg").read_text(encoding="utf-8")
+            root = ET.fromstring(text)
+            self.assertEqual(root.get("width"), "180mm")  # 1:1, fits an A4 stencil sheet
+            self.assertIn("scale(-1,1)", text)
+            colors = {e.get(k) for e in root.iter() for k in ("stroke", "fill")} - {None, "none"}
+            self.assertEqual(colors, {"#000000", "#FFFFFF"})  # a stencil is black only
+            # the sheet tests the very dash patterns the stencils use
+            dashes = {e.get("stroke-dasharray") for e in root.iter()} - {None}
+            self.assertEqual(dashes, {buk_stencil.ZONE_DASH[1], buk_stencil.GUIDE_DASH[1],
+                                      buk_stencil.CONTEXT_DASH[1]})
+            # the values the stencils printed before they were shared with the sheet
+            self.assertEqual((buk_stencil.ZONE_DASH, buk_stencil.GUIDE_DASH, buk_stencil.CONTEXT_DASH,
+                              buk_stencil.CODE_SIZES, buk_stencil.ARROW_WIDTH),
+                             (("0.25", "0.8 0.8"), ("0.25", "0.4 1.6"), ("0.2", "0.6 0.8"), (1.6, 3.2), "0.3"))
+            for e in root.iter():  # nothing drawn outside the sheet
+                for keys, hi in ((("x", "x1", "x2", "cx"), 180), (("y", "y1", "y2", "cy"), 140)):
+                    for k in keys:
+                        if e.get(k) is not None:
+                            self.assertTrue(0 <= float(e.get(k)) <= hi, (e.tag, k, e.get(k)))
+        self.assertNotIn("scale(-1,1)", buk_stencil.to_str(buk_stencil.calibration_svg(False)))
+
+    @unittest.skipUnless(shutil.which("rsvg-convert"), "no render engine (brew install librsvg)")
+    def test_calibration_sheet_as_png(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run(SCRIPTS / "buk_stencil.py", "--calibration", "--png", "--out", tmp)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual({p.name for p in Path(tmp).iterdir()},
+                             {"stencil-calibration.svg", "stencil-calibration.png"})
+
+    def test_flash_required_without_calibration(self):
+        self.assertEqual(run(SCRIPTS / "buk_stencil.py").returncode, 2)
+
+    def test_calibration_refuses_a_flash_or_a_scale(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for extra in ([FLASH], ["--scale", "2"]):
+                r = run(SCRIPTS / "buk_stencil.py", "--calibration", "--out", tmp, *extra)
+                self.assertEqual(r.returncode, 2, extra)
+            self.assertEqual(list(Path(tmp).iterdir()), [])
 
 
 def png_chunk(kind: bytes, data: bytes) -> bytes:
@@ -420,6 +478,22 @@ class TestResearch(unittest.TestCase):
                   "claims": [{"theme": "lining", "new": True}]} for i in range(2)]
         self.assertTrue(coverage.compute(notes, cfg)["stop"])
         self.assertFalse(coverage.compute(notes[:1], cfg)["stop"])
+
+    def test_coverage_ignores_web_notes_for_the_stop(self):
+        sys.path.insert(0, str(ROOT / "research" / "scripts"))
+        import coverage
+        cfg = {"stop": {"min_videos": 2, "min_channels": 2, "window": 2, "novelty_threshold": 0.5,
+                        "max_videos": 3},
+               "themes": {"lining": {"required": True}}}
+        web = [{"video_id": f"web-{i}", "channel": f"forum{i}", "_file": f"web-{i}.md",
+                "source_type": "web", "tier": "C",
+                "claims": [{"theme": "lining", "new": False}]} for i in range(4)]
+        r = coverage.compute(web, cfg)
+        self.assertFalse(r["stop"])
+        self.assertFalse(r["themes"]["lining"]["saturated"])
+        self.assertEqual((r["themes"]["lining"]["videos"], r["themes"]["lining"]["web"]), (0, 4))
+        self.assertEqual(r["web_notes"], 4)
+        self.assertIn("4 web", coverage.report_md(r))
 
     def test_vtt_cleaning(self):
         sys.path.insert(0, str(ROOT / "research" / "scripts"))
