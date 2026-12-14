@@ -122,10 +122,12 @@ class TestStencil(unittest.TestCase):
         import buk_stencil
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "calibration"
-            with mock.patch.object(buk_render, "engine", return_value=None), redirect_stderr(io.StringIO()):
+            err = io.StringIO()
+            with mock.patch.object(buk_render, "engine", return_value=None), redirect_stderr(err):
                 code = buk_stencil.run(["--calibration", "--out", str(out), "--png"])
             self.assertEqual(code, 1)
             self.assertFalse(out.exists())
+            self.assertIn(buk_render.NO_ENGINE, err.getvalue())
 
     def test_refuses_invalid_design(self):
         with tempfile.TemporaryDirectory() as tmp:
