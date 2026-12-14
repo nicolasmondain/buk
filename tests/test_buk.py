@@ -117,6 +117,16 @@ class TestStencil(unittest.TestCase):
             self.assertFalse(out.exists())
             self.assertIn("brew install librsvg", err.getvalue())
 
+    def test_calibration_png_without_engine_writes_nothing(self):
+        import buk_render
+        import buk_stencil
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "calibration"
+            with mock.patch.object(buk_render, "engine", return_value=None), redirect_stderr(io.StringIO()):
+                code = buk_stencil.run(["--calibration", "--out", str(out), "--png"])
+            self.assertEqual(code, 1)
+            self.assertFalse(out.exists())
+
     def test_refuses_invalid_design(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "bad.svg"

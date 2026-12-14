@@ -499,13 +499,15 @@ def run(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.calibration and (a.svg or a.scale != 1.0):
         ap.error("--calibration takes no flash and no --scale: the sheet is printed 1:1")
+    if not a.calibration and not a.svg:
+        ap.error("a flash is required (or --calibration)")
+    if a.png:
+        import buk_render  # local import: buk_render imports this module
+        if buk_render.engine() is None:
+            print(buk_render.NO_ENGINE, file=sys.stderr)
+            return 1
 
     if a.calibration:
-        if a.png:
-            import buk_render  # local import: buk_render imports this module
-            if buk_render.engine() is None:
-                print(buk_render.NO_ENGINE, file=sys.stderr)
-                return 1
         out = Path(a.out) if a.out else Path(".")
         out.mkdir(parents=True, exist_ok=True)
         sheet = calibration_svg(a.mirror)
@@ -515,8 +517,6 @@ def run(argv=None) -> int:
             write_png(out / "stencil-calibration.png", sheet)
             print(out / "stencil-calibration.png")
         return 0
-    if not a.svg:
-        ap.error("a flash is required (or --calibration)")
 
     report = validate(a.svg)
     if report["errors"] and not a.force:
@@ -525,11 +525,6 @@ def run(argv=None) -> int:
             print(f"  - {e}", file=sys.stderr)
         print("Fix the SVG (or use --force).", file=sys.stderr)
         return 1
-    if a.png:
-        import buk_render  # local import: buk_render imports this module
-        if buk_render.engine() is None:
-            print(buk_render.NO_ENGINE, file=sys.stderr)
-            return 1
 
     d = load_design(a.svg)
     techniques, needles = load_data()
