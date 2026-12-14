@@ -3,6 +3,8 @@ skipped if pyyaml is not installed)."""
 from __future__ import annotations
 
 import json
+import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -82,6 +84,19 @@ class TestStencil(unittest.TestCase):
             orders = [e["order"] for e in seq["steps"]]
             self.assertEqual(orders, sorted(orders))
             self.assertEqual(seq["steps"][0]["technique"], "bold-line")
+
+    @unittest.skipUnless(shutil.which("rsvg-convert"), "no render engine (brew install librsvg)")
+    def test_png_prints_at_real_size(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run(SCRIPTS / "buk_stencil.py", FLASH, "--by", "needle", "--out", tmp, "--png")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            svgs = {p.stem for p in Path(tmp).glob("stencil-*.svg")}
+            self.assertEqual(svgs, {p.stem for p in Path(tmp).glob("stencil-*.png")})
+            data = (Path(tmp) / "stencil-master.png").read_bytes()
+            width_px = struct.unpack(">I", data[16:20])[0]
+            self.assertEqual(data[37:41], b"pHYs")
+            px_per_m = struct.unpack(">I", data[41:45])[0]
+            self.assertAlmostEqual(width_px / px_per_m * 1000, 87.5, delta=0.2)  # mm, as the SVG
 
     def test_refuses_invalid_design(self):
         with tempfile.TemporaryDirectory() as tmp:

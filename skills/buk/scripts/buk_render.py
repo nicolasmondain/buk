@@ -14,9 +14,11 @@ from __future__ import annotations
 
 import argparse
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
+import zlib
 from pathlib import Path
 
 from buk_plate import plate
@@ -28,16 +30,18 @@ CHROMES = ["google-chrome", "chromium", "chromium-browser",
            "/Applications/Chromium.app/Contents/MacOS/Chromium"]
 
 
-def render(svg_text: str, png: Path, width_px: int) -> None:
+def render(svg_text: str, png: Path, width_px: int, background: str | None = None) -> None:
+    """Write `svg_text` as a PNG `width_px` wide; `background` is a CSS color (default: transparent)."""
     with tempfile.NamedTemporaryFile("w", suffix=".svg", delete=False, encoding="utf-8") as fh:
         fh.write(svg_text)
         src = fh.name
     if shutil.which("rsvg-convert"):
-        subprocess.run(["rsvg-convert", "-w", str(width_px), src, "-o", str(png)], check=True)
+        bg = ["-b", background] if background else []
+        subprocess.run(["rsvg-convert", "-w", str(width_px), *bg, src, "-o", str(png)], check=True)
         return
     try:
         import cairosvg
-        cairosvg.svg2png(url=src, write_to=str(png), output_width=width_px)
+        cairosvg.svg2png(url=src, write_to=str(png), output_width=width_px, background_color=background)
         return
     except ImportError:
         pass
@@ -45,13 +49,26 @@ def render(svg_text: str, png: Path, width_px: int) -> None:
         exe = shutil.which(c) or (c if Path(c).exists() else None)
         if exe:
             html = Path(src).with_suffix(".html")
-            html.write_text(f"<html><body style='margin:0'><img src='{Path(src).name}' "
+            html.write_text(f"<html><body style='margin:0;background:{background or 'transparent'}'>"
+                            f"<img src='{Path(src).name}' "
                             f"style='width:{width_px}px;display:block'></body></html>", encoding="utf-8")
             subprocess.run([exe, "--headless=new", "--disable-gpu", f"--screenshot={png}",
                             f"--window-size={width_px},{width_px * 2}", "--hide-scrollbars",
                             html.as_uri()], check=True, capture_output=True)
             return
     sys.exit("No render engine: brew install librsvg  (or pip install cairosvg)")
+
+
+def set_dpi(png: Path, dpi: int) -> None:
+    """Record the print resolution in the PNG (pHYs chunk), so it prints at its real size."""
+    data = png.read_bytes()
+    per_m = round(dpi / 0.0254)
+    body = b"pHYs" + struct.pack(">IIB", per_m, per_m, 1)
+    chunk = struct.pack(">I", 9) + body + struct.pack(">I", zlib.crc32(body))
+    end_ihdr = 8 + 25  # signature, then the IHDR chunk (always first, 25 bytes)
+    old = data.find(b"pHYs", end_ihdr)
+    rest = data[end_ihdr:] if old < 0 else data[end_ihdr:old - 4] + data[old + 17:]
+    png.write_bytes(data[:end_ihdr] + chunk + rest)
 
 
 def values_svg(svg_text: str) -> str:

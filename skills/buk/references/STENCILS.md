@@ -27,7 +27,7 @@ boundary, not to be tattooed as a line.
 
 | Method | Mirror? | buk setting |
 |---|---|---|
-| Thermal printer + 4-sheet thermal paper | No | Print the stencil SVG (or the sheet page) at 100% |
+| Thermal printer + 4-sheet thermal paper | No | Print the stencil PNG (`--png`), the SVG or the sheet page at 100% |
 | Hectograph paper, hand transfer (you trace over it with a pen on the white sheet) | No | Print on plain paper, place underneath, trace over |
 | Inkjet transfer paper / stencil ink printed face down against the skin | **Often yes** | `--mirror` — check the paper's instructions |
 
@@ -36,6 +36,11 @@ paper before the skin.
 
 Printing: always at **100% / actual size** (disable "fit to page"). The sheet includes a 50 mm
 check ruler: measure it after printing.
+
+`--png` also writes every stencil as a black on white PNG (300 dpi, resolution recorded in the
+file, so it prints at the size of the SVG): the format to send straight to a printer or a phone
+app that does not read SVG. It needs a render engine (`brew install librsvg`, or cairosvg, or
+Chrome).
 
 ## Applying the stencil
 

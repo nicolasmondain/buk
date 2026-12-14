@@ -12,6 +12,7 @@ Outputs (in <flash>_stencils/ by default):
   stencil-master.svg       the stencil to apply
   stencil-needle-*.svg     one stencil per needle + ink (--by needle|both)
   stencil-technique-*.svg  one stencil per shading type (--by technique|both)
+  stencil-*.png            the same stencils, ready to print at real size (--png)
   sheet.html               printable A4 sheet, 1:1 scale, with settings and steps
   sequence.json            session run-through readable by the agent
 """
@@ -31,6 +32,7 @@ from buk_lib import (PALETTE, SVG_NS, Design, Layer, clone, element_direction, f
 from buk_validate import validate
 
 TECH_ORDER = ["bold-line", "lining", "whip", "pepper", "solid-black", "solid-red", "highlight-white"]
+PNG_DPI = 300
 INK_FILL = {"black": PALETTE["black"], "red": PALETTE["red"], "white": PALETTE["white"]}
 
 
@@ -369,6 +371,14 @@ def write_svg(path: Path, el: ET.Element):
     path.write_text('<?xml version="1.0" encoding="UTF-8"?>\n' + to_str(el), encoding="utf-8")
 
 
+def write_png(path: Path, el: ET.Element):
+    """Black on white PNG at PNG_DPI, tagged with its resolution: prints at the size of the SVG."""
+    from buk_render import render, set_dpi  # needs a render engine, so only loaded with --png
+    width_mm = float(el.get("width").removesuffix("mm"))
+    render(to_str(el), path, round(width_mm / 25.4 * PNG_DPI), background="white")
+    set_dpi(path, PNG_DPI)
+
+
 def run(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("svg", help="flash following the buk contract")
@@ -378,6 +388,8 @@ def run(argv=None) -> int:
     ap.add_argument("--mirror", action="store_true", help="mirrored stencils (inkjet paper, see STENCILS.md)")
     ap.add_argument("--scale", type=float, default=1.0, help="print scale factor (1.0 = design size)")
     ap.add_argument("--machine", choices=["pen", "rotary", "coil"], default="pen", help="machine type for the voltages")
+    ap.add_argument("--png", action="store_true",
+                    help=f"also write each stencil as a PNG ({PNG_DPI} dpi, real size) to print directly")
     ap.add_argument("--preview-only", action="store_true", help="write preview.svg only")
     ap.add_argument("--force", action="store_true", help="generate despite validation errors")
     a = ap.parse_args(argv)
@@ -403,6 +415,8 @@ def run(argv=None) -> int:
 
     master = stencil_svg(d, d.layers, techniques, mirror=a.mirror, scale=a.scale)
     write_svg(out / "stencil-master.svg", master)
+    if a.png:
+        write_png(out / "stencil-master.png", master)
 
     modes = ["needle", "technique"] if a.by == "both" else [a.by]
     sheets = []
@@ -410,8 +424,10 @@ def run(argv=None) -> int:
         for i, (key, title, layers) in enumerate(groups(d, mode), 1):
             prefix = "needle" if mode == "needle" else "technique"
             fname = f"stencil-{prefix}-{slug(key)}.svg"
-            write_svg(out / fname, stencil_svg(d, layers, techniques, context="dotted",
-                                               mirror=a.mirror, scale=a.scale))
+            stencil = stencil_svg(d, layers, techniques, context="dotted", mirror=a.mirror, scale=a.scale)
+            write_svg(out / fname, stencil)
+            if a.png:
+                write_png((out / fname).with_suffix(".png"), stencil)
             faint = stencil_svg(d, layers, techniques, context="faint", mirror=a.mirror, scale=a.scale)
             if mode == "technique":
                 title = techniques.get(key, {}).get("name", key)
