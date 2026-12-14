@@ -38,8 +38,8 @@ In Claude Code (2.1.275 or later):
 
 On an older version: `/plugin marketplace add nicolasmondain/buk`, then `/plugin install buk@buk`.
 Then just ask: "buk, I want an 8 cm old school rose on the calf", or `/buk:flash rose, 8 cm, calf`.
-Python ≥ 3.9 is enough for flashes, stencils and the sheet; imports and PNG stencils need a few
-extra tools ([Working from a clone](#working-from-a-clone)).
+Python ≥ 3.9 is enough for flashes, stencils and the sheet; importing drawings needs OpenCV, numpy
+and pillow, PNG stencils need librsvg (or cairosvg, or Chrome).
 
 > ⚠️ buk does not replace an apprenticeship. It enforces hygiene (sterile single-use
 > cartridges, barrier film, glove protocol), refuses risky cases and reminds you of the legal
@@ -63,8 +63,6 @@ Claude Code commands — all prefixed `buk:`. The plugin ships `/buk:flash`, `/b
 | `/buk:session rose` | Guides the session, one step at a time |
 | `/buk:research` · `status` · `web` · `synthesis` | Video research (harvest → notes), web research on the remaining gaps, synthesis into the skill |
 | `/buk:design-research` | Analysis of reference images (principles, never copying) |
-
-Or simply, in plain language: "buk, I want an 8 cm old school rose on the calf".
 
 Agents: `buk` (the tattooer), `buk-transcript-miner`, `buk-web-scout`, `buk-synthesis`, `buk-flash-analyst`.
 Make targets: `make buk-help` lists them all (`buk-link`, `buk-test`, `buk-demo`,
@@ -234,7 +232,7 @@ flowchart LR
 ```bash
 git clone https://github.com/nicolasmondain/buk && cd buk
 make buk-link        # links the skill for Claude Code (.claude/skills/buk)
-make buk-test        # 19 end-to-end tests
+make buk-test        # end-to-end tests
 make buk-demo        # regenerates the example flash and its stencils
 open flashes/dagger-heart/stencils/sheet.html
 ```
@@ -260,7 +258,7 @@ buk/
 │   │   └── needles.json         catalog of configurations
 │   └── scripts/                 buk_flash_import · buk_validate · buk_render · buk_stencil …
 ├── research/                    video research (notes, coverage) and design (CC0, analyses)
-├── .claude-plugin/             plugin and marketplace manifests (/plugin install buk)
+├── .claude-plugin/              plugin and marketplace manifests (/plugin install buk)
 ├── .claude/
 │   ├── agents/                  buk · buk-transcript-miner · buk-web-scout · buk-synthesis · buk-flash-analyst
 │   ├── commands/buk/            /buk:flash · import · stencils · session · research · design-research
