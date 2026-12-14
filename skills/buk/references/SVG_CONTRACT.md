@@ -31,7 +31,7 @@ Every drawn element lives in a layer `<g>`, a direct child of `<svg>`:
 | `data-needle` | code from `assets/needles.json` (`RL3` … `RL14`, `RS5` … `RS9`, `RM5` … `RM15`, `M7` … `M15`) | Layer's needle |
 | `data-ink` | `black` · `red` · `white` | Ink |
 | `data-order` | integer ≥ 1 | Order of passes in the session |
-| `data-direction` | (optional, `whip`) angle in degrees, 0 = to the right, 90 = downwards | Direction of the whip stroke, drawn as an arrow on the stencil |
+| `data-direction` | (optional, `whip` or `pepper`; on the layer or on one element) angle in degrees, 0 = to the right, 90 = downwards | Direction of the fade (dense toward light), drawn as an arrow on the stencil |
 
 Rules:
 

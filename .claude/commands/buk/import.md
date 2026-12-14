@@ -29,4 +29,7 @@ Arguments: $ARGUMENTS
 4. `python3 skills/buk/scripts/buk_validate.py flashes/<name>/<name>.svg`, then
    `python3 skills/buk/scripts/buk_render.py flashes/<name>/<name>.svg` and look at the result next
    to the original. Fix (lettering to redo, wrongly colored zones) following `IMPORT.md`.
+   Broken lines, an empty flash or a black blot (flat digital artwork, thick lines, a small
+   capture): trace it instead, `python3 skills/buk/scripts/buk_trace.py <image> --width-mm <W>
+   --title "<title>" --out flashes/<name>/<name>.svg`, then validate and render again.
 5. Offer `/buk:stencils <name>`.

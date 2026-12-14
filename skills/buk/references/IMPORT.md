@@ -13,6 +13,24 @@ flash that follows the buk contract. It is the main route to a quality drawing.
 | Fills | each region closed by the lines takes its dominant color and fills up to under the line | red → `solid-red`; thick black and green → `solid-black`; blue → `whip` |
 | Cleanup | small pieces cut by the crop and black fills at the edge (sheet grommets) removed | — |
 
+## When the import breaks: `buk_trace.py`
+
+The import follows pen lines on paper. On flat digital artwork, thick lines or a small capture it
+gives broken lines, an empty flash or a black blot: look at the render, and when it is broken use
+`scripts/buk_trace.py image.png --width-mm 70 --title "…" --out flash.svg` instead.
+
+| In the image | buk result |
+|---|---|
+| Red | `solid-red` RM11 |
+| Yellow, gold | skin (no such color in buk) |
+| Dark shape that gets wider than 2.4 mm | `solid-black` RM13 |
+| Hatching or stipple (strokes less than 1.2 mm apart, over at least 10 mm²) | `whip` RM9 or `pepper` RL7, with the direction of the fade |
+| Other dark strokes | `lining` RL7, on their center |
+| Silhouette | `bold-line` RL11 |
+
+Blue, green and any other dark color become black. The result is a base, like an import: render
+it, run the `CRITIQUE.md` loop, rework.
+
 ## Cropping
 
 - Tight frame around the motif with ~3% margin; no piece of the neighboring motif.
