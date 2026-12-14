@@ -419,6 +419,15 @@ class TestTrace(unittest.TestCase):
         layers, _ = self.trace(img)
         self.assertEqual(set(layers) & {"whip", "pepper"}, set())
 
+    def test_ragged_blots_are_not_shading(self):
+        np, img = self.np, self.canvas()
+        for y in range(110, 250, 9):                              # chevrons 0.9 mm apart: as close as hatching,
+            bend = np.array([(200, y), (300, y + 60), (400, y)])  # but bent marks, not plain strokes or dots
+            self.cv2.polylines(img, [bend], False, self.INK, 4)
+        layers, _ = self.trace(img)
+        self.assertEqual(set(layers) & {"whip", "pepper"}, set())
+        self.assertIn("lining", layers)
+
     def test_hole_of_a_dropped_shape_is_not_emitted(self):
         from buk_trace import PX_PER_MM, curve_paths
         mask = self.np.zeros((100, 100), self.np.uint8)

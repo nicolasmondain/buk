@@ -37,6 +37,7 @@ HATCH_GAP_MM = 1.2  # strokes closer than this to each other are shading, not li
 HATCH_MIN_MM = 2.4  # smallest width of a shaded area
 HATCH_MIN_AREA_MM2 = 10.0
 HATCH_MIN_MARKS = 4  # starting point: fewer separate strokes or dots than this is a line junction
+HATCH_MIN_SOLID = 0.9  # starting point: shading marks are plain strokes or dots, as full as their convex hull
 FADE_MIN = 0.2       # starting point: density change across a shaded area, relative to its mean, that is a fade
 
 
@@ -169,6 +170,16 @@ def main() -> int:
     small = [i for i in range(1, n) if stats[i, cv2.CC_STAT_AREA] < HATCH_MIN_AREA_MM2 * PX_PER_MM ** 2
              or marks[i] < HATCH_MIN_MARKS]
     hatch[np.isin(labels, small)] = 0  # too small or too few marks to be shading: its strokes stay lines
+    # The dense hatching of an engraving runs into ragged blots: read as shading, each scrap of it
+    # becomes a gradient that follows nothing in the drawing. Its strokes stay lines too.
+    # shortcut: a clearly curved hatch stroke is not as full as its hull either; measure the stroke
+    # against its own skeleton if real flashes lose curved shading that way.
+    for i in set(range(1, n)) - set(small):
+        blots, _ = cv2.findContours(cv2.bitwise_and(thin, (labels == i).astype(np.uint8) * 255),
+                                    cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        ink = sum(map(cv2.contourArea, blots))
+        if ink < HATCH_MIN_SOLID * sum(cv2.contourArea(cv2.convexHull(c)) for c in blots):
+            hatch[labels == i] = 0
     lines = cv2.bitwise_and(thin, cv2.bitwise_not(cv2.dilate(hatch, disc(0.3))))
 
     silhouette = cv2.morphologyEx(dark | red, cv2.MORPH_CLOSE, disc(0.75))
