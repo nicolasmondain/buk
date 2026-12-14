@@ -20,7 +20,8 @@ Use the **buk** agent (or follow `<skill>/SKILL.md`, section "Drawing or editing
 2. Adapt: `Flash.from_svg(...)`, `mask_shape(...)` to erase (old text, detail),
    `lettering(...)` / `text_banner(...)` for text, then `f.write(...)`
    (example in `<skill>/references/IMPORT.md`). Size and placement:
-   `<skill>/references/PLACEMENT.md`; tastes: `<skill>/references/PREFERENCES.md`.
+   `<skill>/references/PLACEMENT.md`; tastes: `<skill>/references/PREFERENCES.md`, then
+   `flashes/PREFERENCES.md` if present (it wins).
 3. `python3 <skill>/scripts/buk_validate.py flashes/<name>/<name>.svg` (0 errors; the
    "Tip" lines are worth considering, not mandatory).
 4. Loop from `<skill>/references/CRITIQUE.md`: `python3 <skill>/scripts/buk_render.py

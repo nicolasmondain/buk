@@ -38,8 +38,8 @@ In Claude Code (2.1.275 or later):
 
 On an older version: `/plugin marketplace add nicolasmondain/buk`, then `/plugin install buk@buk`.
 Then just ask: "buk, I want an 8 cm old school rose on the calf", or `/buk:flash rose, 8 cm, calf`.
-Python ≥ 3.9 is enough for flashes, stencils and the sheet; importing drawings needs OpenCV, numpy
-and pillow, PNG stencils need librsvg (or cairosvg, or Chrome).
+Python ≥ 3.9 is enough for stencils and the sheet; the visual check of a flash and PNG stencils
+need librsvg (or cairosvg, or Chrome); importing drawings needs OpenCV, numpy and pillow.
 
 > ⚠️ buk does not replace an apprenticeship. It enforces hygiene (sterile single-use
 > cartridges, barrier film, glove protocol), refuses risky cases and reminds you of the legal
