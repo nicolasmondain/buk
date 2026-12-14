@@ -28,7 +28,7 @@ try:
 except ImportError:  # pragma: no cover
     sys.exit("buk_trace needs OpenCV: pip install opencv-python-headless numpy")
 
-from buk_flash_import import join_ends, polylines, rdp, skeleton, smooth_d, soften
+from buk_flash_import import BLACK, RED, join_ends, polylines, rdp, skeleton, smooth_d, soften
 
 PX_PER_MM = 20
 LINER_MM = 1.5      # a dark shape narrower than this is line work
@@ -38,7 +38,6 @@ HATCH_MIN_MM = 2.4  # smallest width of a shaded area
 HATCH_MIN_AREA_MM2 = 10.0
 HATCH_MIN_MARKS = 4  # starting point: fewer separate strokes or dots than this is a line junction
 FADE_MIN = 0.2       # starting point: density change across a shaded area, relative to its mean, that is a fade
-BLACK, RED = "#111111", "#C1121F"
 
 
 def disc(mm: float) -> "np.ndarray":
