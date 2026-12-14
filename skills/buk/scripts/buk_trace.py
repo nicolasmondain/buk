@@ -20,6 +20,7 @@ import argparse
 import math
 import sys
 from pathlib import Path
+from xml.sax.saxutils import quoteattr
 
 try:
     import cv2
@@ -177,7 +178,7 @@ def main() -> int:
     wmm, hmm = W / PX_PER_MM, H / PX_PER_MM
     title = a.title or f"{Path(a.image).stem} (traced)"
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{wmm:g}mm" height="{hmm:g}mm" '
-           f'viewBox="0 0 {wmm:g} {hmm:g}" data-buk-title="{title}">',
+           f'viewBox="0 0 {wmm:g} {hmm:g}" data-buk-title={quoteattr(title)}>',
            "  <!-- Automatic base: look at it and redraw before generating the stencils. -->"]
 
     def zone(id_, technique, needle, ink, order, fill, shapes):

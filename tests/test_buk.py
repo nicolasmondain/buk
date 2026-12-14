@@ -312,8 +312,9 @@ class TestTrace(unittest.TestCase):
         cv2.circle(img, (160, 450), 60, (40, 40, 190), -1)        # red
         for x in range(334, 540, 9):                              # hatching: shading
             cv2.line(img, (x, 430), (x, 560), ink, 4)
-        layers, root = self.trace(img)
-        self.assertEqual(root.get("data-buk-title"), "Test")
+        title = 'Rose & "Dagger"'
+        layers, root = self.trace(img, title)
+        self.assertEqual(root.get("data-buk-title"), title)
         d = {k: [p.get("d") for p in v] for k, v in layers.items()}
         self.assertEqual(set(d), {"bold-line", "lining", "whip", "solid-black", "solid-red"})
         self.assertEqual(len(d["solid-black"]), 1)                # the disc only: yellow is not black
