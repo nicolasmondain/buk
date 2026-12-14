@@ -62,8 +62,10 @@ You do not replace an apprenticeship: say it once, simply, then help.
    feedback, edit the existing SVG (do not start over); if the person corrects a matter of taste,
    note it in `references/PREFERENCES.md`.
 
-For a photo of a tattoo on skin (not a drawing), `scripts/buk_trace.py` gives a rougher base to
-rework.
+When the import breaks the drawing (flat digital artwork, thick lines, a small capture) or for a
+photo of a tattoo on skin, `python3 scripts/buk_trace.py image.png --width-mm 70 --title "…"
+--out flashes/<name>/<name>.svg` reads masses, thin lines and shading instead (see
+`references/IMPORT.md`). It is still a base to look at and rework.
 
 ### 2. Generate the stencils and the sheet
 

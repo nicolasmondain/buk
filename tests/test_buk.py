@@ -275,6 +275,39 @@ class TestImport(unittest.TestCase):
             self.assertIn('data-technique="bold-line"', txt)
 
 
+class TestTrace(unittest.TestCase):
+    def test_trace_reads_masses_lines_shading_and_colors(self):
+        try:
+            import cv2
+            import numpy as np
+        except ImportError:
+            self.skipTest("opencv not installed")
+        import xml.etree.ElementTree as ET
+        ink = (25, 25, 25)
+        img = np.full((600, 600, 3), 255, np.uint8)               # 60 mm wide: 10 px per mm
+        cv2.rectangle(img, (20, 20), (580, 580), ink, 8)          # frame: the silhouette
+        cv2.circle(img, (160, 170), 110, ink, -1)                 # 22 mm disc: a mass
+        cv2.circle(img, (430, 170), 70, ink, 6)                   # 0.6 mm ring: a closed line
+        cv2.rectangle(img, (330, 330), (540, 400), (0, 200, 255), -1)  # yellow: skin
+        cv2.circle(img, (160, 450), 60, (40, 40, 190), -1)        # red
+        for x in range(334, 540, 9):                              # hatching: shading
+            cv2.line(img, (x, 430), (x, 560), ink, 4)
+        with tempfile.TemporaryDirectory() as tmp:
+            src, out = Path(tmp) / "t.png", Path(tmp) / "t.svg"
+            cv2.imwrite(str(src), img)
+            r = run(SCRIPTS / "buk_trace.py", src, "--width-mm", "60", "--title", "Test", "--out", out)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(validate(out)["errors"], [])
+            root = ET.parse(out).getroot()
+            self.assertEqual(root.get("data-buk-title"), "Test")
+            layers = {g.get("data-technique"): [p.get("d") for p in g] for g in root}
+            self.assertEqual(set(layers), {"bold-line", "lining", "whip", "solid-black", "solid-red"})
+            self.assertEqual(len(layers["solid-black"]), 1)       # the disc only: yellow is not black
+            self.assertIn("C", layers["solid-black"][0])          # curves, not straight segments
+            self.assertTrue(any(d.endswith("Z") for d in layers["lining"]))  # the ring stays closed
+            self.assertEqual(len(layers["whip"]), 1)
+
+
 class TestRepo(unittest.TestCase):
     def test_classic_library_is_valid(self):
         lib = sorted((ROOT / "skills" / "buk" / "assets" / "classics").glob("*.svg"))
