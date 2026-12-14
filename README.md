@@ -105,7 +105,7 @@ Claude Code commands (in the repo) — all prefixed `buk:`:
 
 Or simply, in plain language: "buk, I want an 8 cm old school rose on the calf".
 
-Agents: `buk` (the tattooer), `buk-transcript-miner`, `buk-synthesis`, `buk-flash-analyst`.
+Agents: `buk` (the tattooer), `buk-transcript-miner`, `buk-web-scout`, `buk-synthesis`, `buk-flash-analyst`.
 Make targets: `make buk-help` lists them all (`buk-link`, `buk-test`, `buk-demo`,
 `buk-classics`, `buk-motifs`, `buk-package`, `buk-research-list`, `buk-research-fetch`,
 `buk-coverage`, `buk-clean`).

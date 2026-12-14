@@ -27,6 +27,15 @@ You integrate the video research into the `skills/buk/` skill. You work from the
 4. Check: `python3 skills/buk/scripts/buk_validate.py skills/buk/assets/flash/dagger_heart.svg`
    and `python3 -m unittest discover -s tests` must pass.
 
+## Web notes (`research/notes/web-*.md`, `source_type: web`)
+
+- They count like a video note, their `channel` being the publisher, with their `tier`:
+  a tier C note never counts toward the "≥ 2 channels" of a consensus, and never moves an
+  entry to `sourced`; a tier A note on its own product or its own rule (manufacturer
+  specification, regulation) is enough to source that value.
+- In `SOURCES.md`, list them in their own table (note, publisher, tier, link, themes).
+- Their "Outside themes" ideas go in the final summary as proposals, not into the skill.
+
 ## Rules
 
 - Paraphrase only; no quote longer than a few words. Cite the channel and the link,

@@ -1,6 +1,6 @@
 ---
-description: "YouTube research pipeline → transcripts → notes → skill. Arguments: run (default) | status | synthesis"
-argument-hint: "[run|status|synthesis] [batch size]"
+description: "YouTube research pipeline → transcripts → notes → skill. Arguments: run (default) | status | web | synthesis"
+argument-hint: "[run|status|web|synthesis] [batch size | theme or question]"
 ---
 
 Requested mode: `$ARGUMENTS` (empty = `run`, default batch size 5).
@@ -26,6 +26,17 @@ then summarize in 5 lines: videos cataloged / transcribed / noted, missing theme
    themes.
 
 Between two rounds, give a one-line progress update (notes, saturated themes, recent novelty).
+
+## web [theme or question] — written sources, for what the videos leave open
+
+1. Without an argument, list the gaps: `python3 research/scripts/coverage.py --json` (themes not
+   saturated, themes with `contradicts`), the entries still `"status": "seed"` in
+   `skills/buk/assets/*.json`, and the disagreements of `skills/buk/references/SOURCES.md`. Keep
+   the 4 most useful and say which.
+2. Run one **buk-web-scout** agent per gap, all in parallel, in a single message.
+3. When they are done: `python3 research/scripts/coverage.py`, the table, then their answers
+   merged (stricter safety rules first, then contradictions, then what is still open).
+4. Offer **synthesis** mode; do not run it automatically.
 
 ## synthesis
 Run the **buk-synthesis** agent. Then offer (without doing it automatically) to delete
