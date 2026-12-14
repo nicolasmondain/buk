@@ -340,6 +340,15 @@ class TestTrace(unittest.TestCase):
         layers, _ = self.trace(img)
         self.assertEqual(set(layers) & {"whip", "pepper"}, set())
 
+    def test_hole_of_a_dropped_shape_is_not_emitted(self):
+        from buk_trace import PX_PER_MM, curve_paths
+        mask = self.np.zeros((100, 100), self.np.uint8)
+        self.cv2.circle(mask, (50, 50), int(0.7 * PX_PER_MM), 255, -1)   # 1.5 mm2 ring, under the 2 mm2 minimum
+        self.cv2.circle(mask, (50, 50), int(0.35 * PX_PER_MM), 0, -1)
+        self.assertEqual(curve_paths(mask, 0.05, 2.0), [])
+        self.assertEqual(len(curve_paths(mask, 0.05, 1.0)), 1)   # kept above the minimum, with its hole
+        self.assertEqual(curve_paths(mask, 0.05, 1.0)[0].count("M"), 2)
+
 
 class TestRepo(unittest.TestCase):
     def test_classic_library_is_valid(self):

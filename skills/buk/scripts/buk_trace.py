@@ -43,15 +43,18 @@ def disc(mm: float) -> "np.ndarray":
     return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, int(mm * PX_PER_MM)) | 1,) * 2)
 
 
-def curve_paths(mask: "np.ndarray", eps_mm: float, min_area_mm2: float, external: bool = False) -> list[str]:
+def curve_paths(mask: "np.ndarray", eps_mm: float, min_area_mm2: float) -> list[str]:
     """One closed Bezier path per outer contour of `mask` (its holes included, evenodd), in mm."""
-    cnts, hier = cv2.findContours(mask, cv2.RETR_EXTERNAL if external else cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
+    cnts, hier = cv2.findContours(mask, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
     kernel = cv2.getGaussianKernel(int(0.5 * PX_PER_MM) | 1, 0.18 * PX_PER_MM).ravel()
     pad = len(kernel) // 2
     shapes: dict[int, list[str]] = {}
-    for i, c in enumerate(cnts):
-        parent = -1 if external else int(hier[0][i][3])
+    # outer contours first: a hole is only kept with an outer contour that was kept
+    for i in sorted(range(len(cnts)), key=lambda i: hier[0][i][3] >= 0):
+        c, parent = cnts[i], int(hier[0][i][3])
         if cv2.contourArea(c) < (min_area_mm2 if parent < 0 else 0.15) * PX_PER_MM ** 2 or len(c) <= 2 * pad:
+            continue
+        if parent >= 0 and parent not in shapes:
             continue
         pts = c[:, 0, :].astype(np.float64)
         smooth = np.stack([np.convolve(np.r_[pts[-pad:, k], pts[:, k], pts[:pad, k]], kernel, "valid")
@@ -60,8 +63,7 @@ def curve_paths(mask: "np.ndarray", eps_mm: float, min_area_mm2: float, external
         if len(a) >= 3:
             shapes.setdefault(i if parent < 0 else parent, []).append(
                 smooth_d([(x / PX_PER_MM, y / PX_PER_MM) for x, y in a.tolist()], closed=True))
-    outer = {i for i in shapes if external or int(hier[0][i][3]) < 0}
-    return [" ".join(shapes[i]) for i in sorted(outer)]
+    return [" ".join(shapes[i]) for i in sorted(shapes)]
 
 
 def shading_zones(thin: "np.ndarray", hatch: "np.ndarray", eps_mm: float) -> dict[str, list[tuple[str, float | None]]]:
@@ -200,7 +202,7 @@ def main() -> int:
     zone("pepper", "pepper", "RL7", "black", 3, BLACK, zones["pepper"])
     zone("black", "solid-black", "RM13", "black", 4, BLACK, [(d, None) for d in curve_paths(masses, a.simplify, 1.0)])
     line("inner", "lining", "RL7", 2, 1.0, center_lines(lines, edge, a.simplify))
-    line("outline", "bold-line", "RL11", 1, 1.4, curve_paths(silhouette, a.simplify, 20, external=True))
+    line("outline", "bold-line", "RL11", 1, 1.4, curve_paths(silhouette, a.simplify, 20))
     out.append("</svg>")
     dest = Path(a.out) if a.out else Path(a.image).with_suffix(".trace.svg")
     dest.write_text("\n".join(out) + "\n", encoding="utf-8")
