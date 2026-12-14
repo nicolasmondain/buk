@@ -45,7 +45,7 @@ already noted (same numbers, same order: one source, not two).
 differences:
 
 ```yaml
-video_id: web-<slug>          # same key as the videos, so coverage.py counts the note
+video_id: web-<slug>          # coverage.py lists it in its own "Web notes" column, never in the stop
 title: "Exact page title"
 channel: "Publisher or author" # one name per publisher, identical across its pages
 url: https://…

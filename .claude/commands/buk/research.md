@@ -30,11 +30,12 @@ Between two rounds, give a one-line progress update (notes, saturated themes, re
 ## web [theme or question] — written sources, for what the videos leave open
 
 1. Without an argument, list the gaps: `python3 research/scripts/coverage.py --json` (themes not
-   saturated, themes with `contradicts`), the entries still `"status": "seed"` in
-   `skills/buk/assets/*.json`, and the disagreements of `skills/buk/references/SOURCES.md`. Keep
+   saturated by the videos, themes with `contradicts`; web notes are counted apart, under `web`),
+   the entries still `"status": "seed"` in `skills/buk/assets/*.json`, and the disagreements of `skills/buk/references/SOURCES.md`. Keep
    the 4 most useful and say which.
 2. Run one **buk-web-scout** agent per gap, all in parallel, in a single message.
-3. When they are done: `python3 research/scripts/coverage.py`, the table, then their answers
+3. When they are done: `python3 research/scripts/coverage.py`, the table (the new notes show in
+   its "Web notes" column, not in the stop criterion), then their answers
    merged (stricter safety rules first, then contradictions, then what is still open).
 4. Offer **synthesis** mode; do not run it automatically.
 

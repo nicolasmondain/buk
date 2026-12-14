@@ -358,6 +358,22 @@ class TestResearch(unittest.TestCase):
         self.assertTrue(coverage.compute(notes, cfg)["stop"])
         self.assertFalse(coverage.compute(notes[:1], cfg)["stop"])
 
+    def test_coverage_ignores_web_notes_for_the_stop(self):
+        sys.path.insert(0, str(ROOT / "research" / "scripts"))
+        import coverage
+        cfg = {"stop": {"min_videos": 2, "min_channels": 2, "window": 2, "novelty_threshold": 0.5,
+                        "max_videos": 3},
+               "themes": {"lining": {"required": True}}}
+        web = [{"video_id": f"web-{i}", "channel": f"forum{i}", "_file": f"web-{i}.md",
+                "source_type": "web", "tier": "C",
+                "claims": [{"theme": "lining", "new": False}]} for i in range(4)]
+        r = coverage.compute(web, cfg)
+        self.assertFalse(r["stop"])
+        self.assertFalse(r["themes"]["lining"]["saturated"])
+        self.assertEqual((r["themes"]["lining"]["videos"], r["themes"]["lining"]["web"]), (0, 4))
+        self.assertEqual(r["web_notes"], 4)
+        self.assertIn("4 web", coverage.report_md(r))
+
     def test_vtt_cleaning(self):
         sys.path.insert(0, str(ROOT / "research" / "scripts"))
         try:

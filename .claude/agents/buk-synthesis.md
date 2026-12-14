@@ -29,7 +29,8 @@ You integrate the video research into the `skills/buk/` skill. You work from the
 
 ## Web notes (`research/notes/web-*.md`, `source_type: web`)
 
-- They count like a video note, their `channel` being the publisher, with their `tier`:
+- `coverage.py` reports them apart (column "Web notes"), never in its stop criterion. In a
+  consensus, their `channel` is the publisher, weighted by their `tier`:
   a tier C note never counts toward the "≥ 2 channels" of a consensus, and never moves an
   entry to `sourced`; a tier A note on its own product or its own rule (manufacturer
   specification, regulation) is enough to source that value.
