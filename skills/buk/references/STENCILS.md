@@ -42,6 +42,28 @@ file, so it prints at the size of the SVG): the format to send straight to a pri
 app that does not read SVG. It needs a render engine (`brew install librsvg`, or cairosvg, or
 Chrome).
 
+## Calibration sheet: what your printer and paper keep
+
+`python3 scripts/buk_stencil.py --calibration --out calibration/` writes
+`stencil-calibration.svg` (180 × 140 mm, no flash needed; add `--mirror` if your method needs
+it, `--png` for a PNG at real size). Print it at 100%, check the 50 mm ruler, transfer it onto practice skin, let it dry, dab it
+once like in a session, then read:
+
+| Block | What to note |
+|---|---|
+| A · line width | The thinnest line still continuous, along and across the paper feed (a thermal head often treats the two directions differently) |
+| B · gap | The smallest gap where two lines stay two lines, for a fine line and for a bold outline |
+| C · dotted boundaries | For each of the three patterns buk uses, the thinnest width still readable as dots; the header gives today's width |
+| D · codes and arrow | The smallest letter code you can still read |
+| E · closed shapes | The smallest circle whose inside stays open |
+
+Write the results in `PREFERENCES.md` (date, printer, paper, method): they are measurements of
+**your** setup, not sourced values. The web research found no number for the thinnest line or the
+smallest gap a stencil keeps; the only established facts are a 203 dpi thermal printer (about
+0.125 mm per dot) and that very thin strokes can be lost in thermal printing. The widths buk
+draws are at the top of `buk_stencil.py` (`ZONE_DASH`, `GUIDE_DASH`, `CONTEXT_DASH`,
+`CODE_SIZES`): change them only once the sheet has shown they do not hold.
+
 ## Applying the stencil
 
 1. Skin shaved, disinfected, dry.

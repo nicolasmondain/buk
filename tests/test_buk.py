@@ -128,6 +128,39 @@ class TestStencil(unittest.TestCase):
             run(SCRIPTS / "buk_stencil.py", FLASH, "--by", "needle", "--scale", "2", "--out", tmp)
             self.assertIn('width="175mm"', (Path(tmp) / "stencil-master.svg").read_text(encoding="utf-8"))
 
+    def test_calibration_sheet(self):
+        import xml.etree.ElementTree as ET
+        import buk_stencil
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run(SCRIPTS / "buk_stencil.py", "--calibration", "--mirror", "--out", tmp)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual({p.name for p in Path(tmp).iterdir()}, {"stencil-calibration.svg"})
+            text = (Path(tmp) / "stencil-calibration.svg").read_text(encoding="utf-8")
+            root = ET.fromstring(text)
+            self.assertEqual(root.get("width"), "180mm")  # 1:1, fits an A4 stencil sheet
+            self.assertIn("scale(-1,1)", text)
+            colors = {e.get(k) for e in root.iter() for k in ("stroke", "fill")} - {None, "none"}
+            self.assertEqual(colors, {"#000000", "#FFFFFF"})  # a stencil is black only
+            # the sheet tests the very dash patterns the stencils use
+            dashes = {e.get("stroke-dasharray") for e in root.iter()} - {None}
+            self.assertEqual(dashes, {buk_stencil.ZONE_DASH[1], buk_stencil.GUIDE_DASH[1],
+                                      buk_stencil.CONTEXT_DASH[1]})
+            for e in root.iter():  # nothing drawn outside the sheet
+                for k in ("x", "x1", "x2", "cx"):
+                    if e.get(k) is not None:
+                        self.assertTrue(0 <= float(e.get(k)) <= 180, (e.tag, k, e.get(k)))
+
+    @unittest.skipUnless(shutil.which("rsvg-convert"), "no render engine (brew install librsvg)")
+    def test_calibration_sheet_as_png(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run(SCRIPTS / "buk_stencil.py", "--calibration", "--png", "--out", tmp)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual({p.name for p in Path(tmp).iterdir()},
+                             {"stencil-calibration.svg", "stencil-calibration.png"})
+
+    def test_flash_required_without_calibration(self):
+        self.assertEqual(run(SCRIPTS / "buk_stencil.py").returncode, 2)
+
 
 def png_chunk(kind: bytes, data: bytes) -> bytes:
     return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
