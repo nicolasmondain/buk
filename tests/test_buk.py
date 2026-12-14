@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zlib
 from contextlib import redirect_stderr
 from pathlib import Path
 from unittest import mock
@@ -123,6 +124,54 @@ class TestStencil(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             run(SCRIPTS / "buk_stencil.py", FLASH, "--by", "needle", "--scale", "2", "--out", tmp)
             self.assertIn('width="175mm"', (Path(tmp) / "stencil-master.svg").read_text(encoding="utf-8"))
+
+
+def png_chunk(kind: bytes, data: bytes) -> bytes:
+    return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+
+def png_chunks(data: bytes) -> list[tuple[bytes, bytes, bool]]:
+    """(type, data, CRC valid) of every chunk after the signature."""
+    out, i = [], 8
+    while i < len(data):
+        n = struct.unpack(">I", data[i:i + 4])[0]
+        kind, body = data[i + 4:i + 8], data[i + 8:i + 8 + n]
+        crc = struct.unpack(">I", data[i + 8 + n:i + 12 + n])[0]
+        out.append((kind, body, crc == zlib.crc32(kind + body)))
+        i += 12 + n
+    return out
+
+
+class TestSetDpi(unittest.TestCase):
+    # one 4 px greyscale row, stored uncompressed so the bytes "pHYs" sit in the image data
+    IHDR = png_chunk(b"IHDR", struct.pack(">IIBBBBB", 4, 1, 8, 0, 0, 0, 0))
+    PIXELS = zlib.compress(b"\x00pHYs", 0)
+    IDAT = png_chunk(b"IDAT", PIXELS)
+    IEND = png_chunk(b"IEND", b"")
+    OURS = struct.pack(">IIB", 11811, 11811, 1)  # 300 dpi in px per metre, unit metre
+
+    def set_dpi(self, *chunks: bytes) -> list[tuple[bytes, bytes, bool]]:
+        from buk_render import set_dpi
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "a.png"
+            p.write_bytes(b"\x89PNG\r\n\x1a\n" + b"".join(chunks))
+            set_dpi(p, 300)
+            return png_chunks(p.read_bytes())
+
+    def test_adds_phys_after_ihdr(self):
+        chunks = self.set_dpi(self.IHDR, self.IDAT, self.IEND)
+        self.assertEqual([c[0] for c in chunks], [b"IHDR", b"pHYs", b"IDAT", b"IEND"])
+        self.assertEqual(chunks[1][1], self.OURS)
+        self.assertTrue(all(c[2] for c in chunks))
+        self.assertEqual(chunks[2][1], self.PIXELS)  # image data intact
+
+    def test_replaces_existing_phys(self):
+        old = png_chunk(b"pHYs", struct.pack(">IIB", 2835, 2835, 1))
+        gama = png_chunk(b"gAMA", struct.pack(">I", 45455))
+        chunks = self.set_dpi(self.IHDR, gama, old, self.IDAT, self.IEND)
+        self.assertEqual([c[0] for c in chunks], [b"IHDR", b"pHYs", b"gAMA", b"IDAT", b"IEND"])
+        self.assertEqual(chunks[1][1], self.OURS)
+        self.assertTrue(all(c[2] for c in chunks))
 
 
 COMPONENTS = ROOT / "skills" / "buk" / "assets" / "components"

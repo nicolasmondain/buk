@@ -80,9 +80,14 @@ def set_dpi(png: Path, dpi: int) -> None:
     body = b"pHYs" + struct.pack(">IIB", per_m, per_m, 1)
     chunk = struct.pack(">I", 9) + body + struct.pack(">I", zlib.crc32(body))
     end_ihdr = 8 + 25  # signature, then the IHDR chunk (always first, 25 bytes)
-    old = data.find(b"pHYs", end_ihdr)
-    rest = data[end_ihdr:] if old < 0 else data[end_ihdr:old - 4] + data[old + 17:]
-    png.write_bytes(data[:end_ihdr] + chunk + rest)
+    # walk the chunks up to the image data: pHYs must come before the first IDAT
+    head, i = b"", end_ihdr
+    while data[i + 4:i + 8] != b"IDAT":
+        size = 12 + struct.unpack(">I", data[i:i + 4])[0]  # length, type, data, CRC
+        if data[i + 4:i + 8] != b"pHYs":
+            head += data[i:i + size]
+        i += size
+    png.write_bytes(data[:end_ihdr] + chunk + head + data[i:])
 
 
 def values_svg(svg_text: str) -> str:
