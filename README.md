@@ -86,7 +86,7 @@ open flashes/dagger-heart/stencils/sheet.html
 |---|---|
 | Validation, stencils, sheet | nothing: Python ≥ 3.9, standard library |
 | Importing real drawings (`buk_flash_import.py`) | `pip install -r requirements-trace.txt` (OpenCV, numpy, pillow) |
-| PNG rendering for visual critique (`buk_render.py`) | `brew install librsvg` (or cairosvg, or Chrome) |
+| PNG rendering for visual critique (`buk_render.py`) and PNG stencils (`buk_stencil.py --png`) | `brew install librsvg` (or cairosvg, or Chrome) |
 | Video research | `pip install -r requirements.txt` (yt-dlp, pyyaml) |
 
 ## All commands

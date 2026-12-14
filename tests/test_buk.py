@@ -2,12 +2,18 @@
 skipped if pyyaml is not installed)."""
 from __future__ import annotations
 
+import io
 import json
+import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 import unittest
+import zlib
+from contextlib import redirect_stderr
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "skills" / "buk" / "scripts"
@@ -74,6 +80,7 @@ class TestStencil(unittest.TestCase):
             for f in ("sheet.html", "preview.svg", "stencil-master.svg", "sequence.json",
                       "stencil-needle-rl11-black.svg", "stencil-technique-whip.svg"):
                 self.assertIn(f, files)
+            self.assertFalse([f for f in files if f.endswith(".png")])  # PNGs only with --png
             master = (Path(tmp) / "stencil-master.svg").read_text(encoding="utf-8")
             self.assertIn("scale(-1,1)", master)
             self.assertIn('width="87.5mm"', master)
@@ -82,6 +89,33 @@ class TestStencil(unittest.TestCase):
             orders = [e["order"] for e in seq["steps"]]
             self.assertEqual(orders, sorted(orders))
             self.assertEqual(seq["steps"][0]["technique"], "bold-line")
+
+    @unittest.skipUnless(shutil.which("rsvg-convert"), "no render engine (brew install librsvg)")
+    def test_png_prints_at_real_size(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run(SCRIPTS / "buk_stencil.py", FLASH, "--by", "needle", "--out", tmp, "--png")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            svgs = {p.stem for p in Path(tmp).glob("stencil-*.svg")}
+            self.assertEqual(svgs, {p.stem for p in Path(tmp).glob("stencil-*.png")})
+            for png in Path(tmp).glob("stencil-*.png"):
+                data = png.read_bytes()
+                width_px = struct.unpack(">I", data[16:20])[0]
+                self.assertEqual(data[37:41], b"pHYs", png.name)
+                px_per_m = struct.unpack(">I", data[41:45])[0]
+                self.assertEqual(px_per_m, 11811, png.name)  # 300 dpi
+                self.assertAlmostEqual(width_px / px_per_m * 1000, 87.5, delta=0.2, msg=png.name)  # mm, as the SVG
+
+    def test_png_without_engine_writes_nothing(self):
+        import buk_render
+        import buk_stencil
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "stencils"
+            err = io.StringIO()
+            with mock.patch.object(buk_render, "engine", return_value=None), redirect_stderr(err):
+                code = buk_stencil.run([str(FLASH), "--out", str(out), "--png"])
+            self.assertEqual(code, 1)
+            self.assertFalse(out.exists())
+            self.assertIn("brew install librsvg", err.getvalue())
 
     def test_refuses_invalid_design(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -93,6 +127,54 @@ class TestStencil(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             run(SCRIPTS / "buk_stencil.py", FLASH, "--by", "needle", "--scale", "2", "--out", tmp)
             self.assertIn('width="175mm"', (Path(tmp) / "stencil-master.svg").read_text(encoding="utf-8"))
+
+
+def png_chunk(kind: bytes, data: bytes) -> bytes:
+    return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+
+def png_chunks(data: bytes) -> list[tuple[bytes, bytes, bool]]:
+    """(type, data, CRC valid) of every chunk after the signature."""
+    out, i = [], 8
+    while i < len(data):
+        n = struct.unpack(">I", data[i:i + 4])[0]
+        kind, body = data[i + 4:i + 8], data[i + 8:i + 8 + n]
+        crc = struct.unpack(">I", data[i + 8 + n:i + 12 + n])[0]
+        out.append((kind, body, crc == zlib.crc32(kind + body)))
+        i += 12 + n
+    return out
+
+
+class TestSetDpi(unittest.TestCase):
+    # one 4 px greyscale row, stored uncompressed so the bytes "pHYs" sit in the image data
+    IHDR = png_chunk(b"IHDR", struct.pack(">IIBBBBB", 4, 1, 8, 0, 0, 0, 0))
+    PIXELS = zlib.compress(b"\x00pHYs", 0)
+    IDAT = png_chunk(b"IDAT", PIXELS)
+    IEND = png_chunk(b"IEND", b"")
+    OURS = struct.pack(">IIB", 11811, 11811, 1)  # 300 dpi in px per metre, unit metre
+
+    def set_dpi(self, *chunks: bytes) -> list[tuple[bytes, bytes, bool]]:
+        from buk_render import set_dpi
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "a.png"
+            p.write_bytes(b"\x89PNG\r\n\x1a\n" + b"".join(chunks))
+            set_dpi(p, 300)
+            return png_chunks(p.read_bytes())
+
+    def test_adds_phys_after_ihdr(self):
+        chunks = self.set_dpi(self.IHDR, self.IDAT, self.IEND)
+        self.assertEqual([c[0] for c in chunks], [b"IHDR", b"pHYs", b"IDAT", b"IEND"])
+        self.assertEqual(chunks[1][1], self.OURS)
+        self.assertTrue(all(c[2] for c in chunks))
+        self.assertEqual(chunks[2][1], self.PIXELS)  # image data intact
+
+    def test_replaces_existing_phys(self):
+        old = png_chunk(b"pHYs", struct.pack(">IIB", 2835, 2835, 1))
+        gama = png_chunk(b"gAMA", struct.pack(">I", 45455))
+        chunks = self.set_dpi(self.IHDR, gama, old, self.IDAT, self.IEND)
+        self.assertEqual([c[0] for c in chunks], [b"IHDR", b"pHYs", b"gAMA", b"IDAT", b"IEND"])
+        self.assertEqual(chunks[1][1], self.OURS)
+        self.assertTrue(all(c[2] for c in chunks))
 
 
 COMPONENTS = ROOT / "skills" / "buk" / "assets" / "components"

@@ -71,12 +71,12 @@ rework.
 python3 scripts/buk_stencil.py design.svg --by needle    # one stencil per needle
 python3 scripts/buk_stencil.py design.svg --by technique # one stencil per shading type
 python3 scripts/buk_stencil.py design.svg --by both      # both sets
-# options: --out folder/  --mirror  --scale 1.2  --machine rotary|coil|pen
+# options: --out folder/  --mirror  --scale 1.2  --machine rotary|coil|pen  --png
 ```
 
 Output: a printable `sheet.html` (A4, 1:1 scale) with color preview, master stencil, separate
 stencils, and for each one: needle, ink, settings, hand motion, mistakes to avoid; plus one SVG per
-stencil for the thermal printer. Read `references/STENCILS.md` to explain printing (mirrored or
+stencil for the thermal printer, and with `--png` the same stencil as a PNG at real size. Read `references/STENCILS.md` to explain printing (mirrored or
 not depending on the paper) and application.
 
 Settings come from `assets/techniques.json` and `assets/needles.json`. A value marked

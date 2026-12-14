@@ -14,9 +14,11 @@ from __future__ import annotations
 
 import argparse
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
+import zlib
 from pathlib import Path
 
 from buk_plate import plate
@@ -28,30 +30,61 @@ CHROMES = ["google-chrome", "chromium", "chromium-browser",
            "/Applications/Chromium.app/Contents/MacOS/Chromium"]
 
 
-def render(svg_text: str, png: Path, width_px: int) -> None:
-    with tempfile.NamedTemporaryFile("w", suffix=".svg", delete=False, encoding="utf-8") as fh:
-        fh.write(svg_text)
-        src = fh.name
+NO_ENGINE = "No render engine: brew install librsvg  (or pip install cairosvg)"
+
+
+def engine() -> str | None:
+    """The first available render engine: "rsvg-convert", "cairosvg", the Chrome path, or None."""
     if shutil.which("rsvg-convert"):
-        subprocess.run(["rsvg-convert", "-w", str(width_px), src, "-o", str(png)], check=True)
-        return
+        return "rsvg-convert"
     try:
-        import cairosvg
-        cairosvg.svg2png(url=src, write_to=str(png), output_width=width_px)
-        return
+        import cairosvg  # noqa: F401
+        return "cairosvg"
     except ImportError:
         pass
     for c in CHROMES:
         exe = shutil.which(c) or (c if Path(c).exists() else None)
         if exe:
-            html = Path(src).with_suffix(".html")
-            html.write_text(f"<html><body style='margin:0'><img src='{Path(src).name}' "
-                            f"style='width:{width_px}px;display:block'></body></html>", encoding="utf-8")
-            subprocess.run([exe, "--headless=new", "--disable-gpu", f"--screenshot={png}",
-                            f"--window-size={width_px},{width_px * 2}", "--hide-scrollbars",
-                            html.as_uri()], check=True, capture_output=True)
-            return
-    sys.exit("No render engine: brew install librsvg  (or pip install cairosvg)")
+            return exe
+    return None
+
+
+def render(svg_text: str, png: Path, width_px: int) -> None:
+    exe = engine()
+    if exe is None:
+        sys.exit(NO_ENGINE)
+    with tempfile.NamedTemporaryFile("w", suffix=".svg", delete=False, encoding="utf-8") as fh:
+        fh.write(svg_text)
+        src = fh.name
+    if exe == "rsvg-convert":
+        subprocess.run(["rsvg-convert", "-w", str(width_px), src, "-o", str(png)], check=True)
+    elif exe == "cairosvg":
+        import cairosvg
+        cairosvg.svg2png(url=src, write_to=str(png), output_width=width_px)
+    else:
+        html = Path(src).with_suffix(".html")
+        html.write_text(f"<html><body style='margin:0'><img src='{Path(src).name}' "
+                        f"style='width:{width_px}px;display:block'></body></html>", encoding="utf-8")
+        subprocess.run([exe, "--headless=new", "--disable-gpu", f"--screenshot={png}",
+                        f"--window-size={width_px},{width_px * 2}", "--hide-scrollbars",
+                        html.as_uri()], check=True, capture_output=True)
+
+
+def set_dpi(png: Path, dpi: int) -> None:
+    """Record the print resolution in the PNG (pHYs chunk), so it prints at its real size."""
+    data = png.read_bytes()
+    per_m = round(dpi / 0.0254)
+    body = b"pHYs" + struct.pack(">IIB", per_m, per_m, 1)
+    chunk = struct.pack(">I", 9) + body + struct.pack(">I", zlib.crc32(body))
+    end_ihdr = 8 + 25  # signature, then the IHDR chunk (always first, 25 bytes)
+    # walk the chunks up to the image data: pHYs must come before the first IDAT
+    head, i = b"", end_ihdr
+    while data[i + 4:i + 8] != b"IDAT":
+        size = 12 + struct.unpack(">I", data[i:i + 4])[0]  # length, type, data, CRC
+        if data[i + 4:i + 8] != b"pHYs":
+            head += data[i:i + size]
+        i += size
+    png.write_bytes(data[:end_ihdr] + chunk + head + data[i:])
 
 
 def values_svg(svg_text: str) -> str:
