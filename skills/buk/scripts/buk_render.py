@@ -30,33 +30,47 @@ CHROMES = ["google-chrome", "chromium", "chromium-browser",
            "/Applications/Chromium.app/Contents/MacOS/Chromium"]
 
 
-def render(svg_text: str, png: Path, width_px: int, background: str | None = None) -> None:
-    """Write `svg_text` as a PNG `width_px` wide; `background` is a CSS color (default: transparent)."""
-    with tempfile.NamedTemporaryFile("w", suffix=".svg", delete=False, encoding="utf-8") as fh:
-        fh.write(svg_text)
-        src = fh.name
+NO_ENGINE = "No render engine: brew install librsvg  (or pip install cairosvg)"
+
+
+def engine() -> str | None:
+    """The first available render engine: "rsvg-convert", "cairosvg", the Chrome path, or None."""
     if shutil.which("rsvg-convert"):
-        bg = ["-b", background] if background else []
-        subprocess.run(["rsvg-convert", "-w", str(width_px), *bg, src, "-o", str(png)], check=True)
-        return
+        return "rsvg-convert"
     try:
-        import cairosvg
-        cairosvg.svg2png(url=src, write_to=str(png), output_width=width_px, background_color=background)
-        return
+        import cairosvg  # noqa: F401
+        return "cairosvg"
     except ImportError:
         pass
     for c in CHROMES:
         exe = shutil.which(c) or (c if Path(c).exists() else None)
         if exe:
-            html = Path(src).with_suffix(".html")
-            html.write_text(f"<html><body style='margin:0;background:{background or 'transparent'}'>"
-                            f"<img src='{Path(src).name}' "
-                            f"style='width:{width_px}px;display:block'></body></html>", encoding="utf-8")
-            subprocess.run([exe, "--headless=new", "--disable-gpu", f"--screenshot={png}",
-                            f"--window-size={width_px},{width_px * 2}", "--hide-scrollbars",
-                            html.as_uri()], check=True, capture_output=True)
-            return
-    sys.exit("No render engine: brew install librsvg  (or pip install cairosvg)")
+            return exe
+    return None
+
+
+def render(svg_text: str, png: Path, width_px: int, background: str | None = None) -> None:
+    """Write `svg_text` as a PNG `width_px` wide; `background` is a CSS color (default: transparent)."""
+    exe = engine()
+    if exe is None:
+        sys.exit(NO_ENGINE)
+    with tempfile.NamedTemporaryFile("w", suffix=".svg", delete=False, encoding="utf-8") as fh:
+        fh.write(svg_text)
+        src = fh.name
+    if exe == "rsvg-convert":
+        bg = ["-b", background] if background else []
+        subprocess.run(["rsvg-convert", "-w", str(width_px), *bg, src, "-o", str(png)], check=True)
+    elif exe == "cairosvg":
+        import cairosvg
+        cairosvg.svg2png(url=src, write_to=str(png), output_width=width_px, background_color=background)
+    else:
+        html = Path(src).with_suffix(".html")
+        html.write_text(f"<html><body style='margin:0;background:{background or 'transparent'}'>"
+                        f"<img src='{Path(src).name}' "
+                        f"style='width:{width_px}px;display:block'></body></html>", encoding="utf-8")
+        subprocess.run([exe, "--headless=new", "--disable-gpu", f"--screenshot={png}",
+                        f"--window-size={width_px},{width_px * 2}", "--hide-scrollbars",
+                        html.as_uri()], check=True, capture_output=True)
 
 
 def set_dpi(png: Path, dpi: int) -> None:

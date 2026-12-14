@@ -2,6 +2,7 @@
 skipped if pyyaml is not installed)."""
 from __future__ import annotations
 
+import io
 import json
 import shutil
 import struct
@@ -9,7 +10,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "skills" / "buk" / "scripts"
@@ -97,6 +100,18 @@ class TestStencil(unittest.TestCase):
             self.assertEqual(data[37:41], b"pHYs")
             px_per_m = struct.unpack(">I", data[41:45])[0]
             self.assertAlmostEqual(width_px / px_per_m * 1000, 87.5, delta=0.2)  # mm, as the SVG
+
+    def test_png_without_engine_writes_nothing(self):
+        import buk_render
+        import buk_stencil
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "stencils"
+            err = io.StringIO()
+            with mock.patch.object(buk_render, "engine", return_value=None), redirect_stderr(err):
+                code = buk_stencil.run([str(FLASH), "--out", str(out), "--png"])
+            self.assertEqual(code, 1)
+            self.assertFalse(out.exists())
+            self.assertIn("brew install librsvg", err.getvalue())
 
     def test_refuses_invalid_design(self):
         with tempfile.TemporaryDirectory() as tmp:

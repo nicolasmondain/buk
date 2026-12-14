@@ -401,6 +401,11 @@ def run(argv=None) -> int:
             print(f"  - {e}", file=sys.stderr)
         print("Fix the SVG (or use --force).", file=sys.stderr)
         return 1
+    if a.png:
+        import buk_render  # local import: buk_render imports this module
+        if buk_render.engine() is None:
+            print(buk_render.NO_ENGINE, file=sys.stderr)
+            return 1
 
     d = load_design(a.svg)
     techniques, needles = load_data()
