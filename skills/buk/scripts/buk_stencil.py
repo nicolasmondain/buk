@@ -497,6 +497,8 @@ def run(argv=None) -> int:
     ap.add_argument("--calibration", action="store_true",
                     help="write stencil-calibration.svg only: a test sheet for your printer and paper (no flash needed)")
     a = ap.parse_args(argv)
+    if a.calibration and (a.svg or a.scale != 1.0):
+        ap.error("--calibration takes no flash and no --scale: the sheet is printed 1:1")
 
     if a.calibration:
         if a.png:

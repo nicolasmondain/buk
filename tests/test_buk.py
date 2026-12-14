@@ -161,6 +161,13 @@ class TestStencil(unittest.TestCase):
     def test_flash_required_without_calibration(self):
         self.assertEqual(run(SCRIPTS / "buk_stencil.py").returncode, 2)
 
+    def test_calibration_refuses_a_flash_or_a_scale(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for extra in ([FLASH], ["--scale", "2"]):
+                r = run(SCRIPTS / "buk_stencil.py", "--calibration", "--out", tmp, *extra)
+                self.assertEqual(r.returncode, 2, extra)
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+
 
 def png_chunk(kind: bytes, data: bytes) -> bytes:
     return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
