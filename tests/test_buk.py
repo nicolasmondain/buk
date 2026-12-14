@@ -80,6 +80,7 @@ class TestStencil(unittest.TestCase):
             for f in ("sheet.html", "preview.svg", "stencil-master.svg", "sequence.json",
                       "stencil-needle-rl11-black.svg", "stencil-technique-whip.svg"):
                 self.assertIn(f, files)
+            self.assertFalse([f for f in files if f.endswith(".png")])  # PNGs only with --png
             master = (Path(tmp) / "stencil-master.svg").read_text(encoding="utf-8")
             self.assertIn("scale(-1,1)", master)
             self.assertIn('width="87.5mm"', master)
@@ -96,11 +97,13 @@ class TestStencil(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr)
             svgs = {p.stem for p in Path(tmp).glob("stencil-*.svg")}
             self.assertEqual(svgs, {p.stem for p in Path(tmp).glob("stencil-*.png")})
-            data = (Path(tmp) / "stencil-master.png").read_bytes()
-            width_px = struct.unpack(">I", data[16:20])[0]
-            self.assertEqual(data[37:41], b"pHYs")
-            px_per_m = struct.unpack(">I", data[41:45])[0]
-            self.assertAlmostEqual(width_px / px_per_m * 1000, 87.5, delta=0.2)  # mm, as the SVG
+            for png in Path(tmp).glob("stencil-*.png"):
+                data = png.read_bytes()
+                width_px = struct.unpack(">I", data[16:20])[0]
+                self.assertEqual(data[37:41], b"pHYs", png.name)
+                px_per_m = struct.unpack(">I", data[41:45])[0]
+                self.assertEqual(px_per_m, 11811, png.name)  # 300 dpi
+                self.assertAlmostEqual(width_px / px_per_m * 1000, 87.5, delta=0.2, msg=png.name)  # mm, as the SVG
 
     def test_png_without_engine_writes_nothing(self):
         import buk_render

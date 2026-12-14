@@ -372,10 +372,11 @@ def write_svg(path: Path, el: ET.Element):
 
 
 def write_png(path: Path, el: ET.Element):
-    """Black on white PNG at PNG_DPI, tagged with its resolution: prints at the size of the SVG."""
-    from buk_render import render, set_dpi  # needs a render engine, so only loaded with --png
+    """PNG at PNG_DPI, tagged with its resolution: prints at the size of the SVG. Black on white:
+    the white comes from the stencil's own background rect."""
+    from buk_render import render, set_dpi  # local import: buk_render imports this module
     width_mm = float(el.get("width").removesuffix("mm"))
-    render(to_str(el), path, round(width_mm / 25.4 * PNG_DPI), background="white")
+    render(to_str(el), path, round(width_mm / 25.4 * PNG_DPI))
     set_dpi(path, PNG_DPI)
 
 

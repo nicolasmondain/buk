@@ -49,8 +49,7 @@ def engine() -> str | None:
     return None
 
 
-def render(svg_text: str, png: Path, width_px: int, background: str | None = None) -> None:
-    """Write `svg_text` as a PNG `width_px` wide; `background` is a CSS color (default: transparent)."""
+def render(svg_text: str, png: Path, width_px: int) -> None:
     exe = engine()
     if exe is None:
         sys.exit(NO_ENGINE)
@@ -58,15 +57,13 @@ def render(svg_text: str, png: Path, width_px: int, background: str | None = Non
         fh.write(svg_text)
         src = fh.name
     if exe == "rsvg-convert":
-        bg = ["-b", background] if background else []
-        subprocess.run(["rsvg-convert", "-w", str(width_px), *bg, src, "-o", str(png)], check=True)
+        subprocess.run(["rsvg-convert", "-w", str(width_px), src, "-o", str(png)], check=True)
     elif exe == "cairosvg":
         import cairosvg
-        cairosvg.svg2png(url=src, write_to=str(png), output_width=width_px, background_color=background)
+        cairosvg.svg2png(url=src, write_to=str(png), output_width=width_px)
     else:
         html = Path(src).with_suffix(".html")
-        html.write_text(f"<html><body style='margin:0;background:{background or 'transparent'}'>"
-                        f"<img src='{Path(src).name}' "
+        html.write_text(f"<html><body style='margin:0'><img src='{Path(src).name}' "
                         f"style='width:{width_px}px;display:block'></body></html>", encoding="utf-8")
         subprocess.run([exe, "--headless=new", "--disable-gpu", f"--screenshot={png}",
                         f"--window-size={width_px},{width_px * 2}", "--hide-scrollbars",
