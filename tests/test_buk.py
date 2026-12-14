@@ -321,6 +321,21 @@ class TestTrace(unittest.TestCase):
         self.assertIn("C", d["solid-black"][0])                   # curves, not straight segments
         self.assertTrue(any(p.endswith("Z") for p in d["lining"]))  # the ring stays closed
         self.assertEqual(len(d["whip"]), 1)
+        self.assertIsNone(layers["whip"][0].get("data-direction"))  # even hatching: no fade
+
+    def test_hatching_fade_gives_its_direction(self):
+        img = self.canvas()
+        x, gap = 100, 3.0
+        while x < 450:                                            # dense on the left, light on the right
+            self.cv2.line(img, (int(x), 100), (int(x), 300), self.INK, 3)
+            x, gap = x + 4 + gap, gap * 1.25
+        layers, _ = self.trace(img)
+        self.assertEqual(set(layers) & {"whip", "pepper"}, {"whip"})
+        angles = [float(p.get("data-direction")) for p in layers["whip"]]
+        self.assertTrue(angles)
+        for a in angles:                                          # 0 = to the right
+            self.assertLess(min(a, 360 - a), 30, a)
+            self.assertGreaterEqual(a, 0)
 
     def test_dot_grid_is_pepper(self):
         img = self.canvas()

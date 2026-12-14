@@ -37,6 +37,7 @@ HATCH_GAP_MM = 1.2  # strokes closer than this to each other are shading, not li
 HATCH_MIN_MM = 2.4  # smallest width of a shaded area
 HATCH_MIN_AREA_MM2 = 10.0
 HATCH_MIN_MARKS = 4  # starting point: fewer separate strokes or dots than this is a line junction
+FADE_MIN = 0.2       # starting point: density change across a shaded area, relative to its mean, that is a fade
 BLACK, RED = "#111111", "#C1121F"
 
 
@@ -67,21 +68,26 @@ def curve_paths(mask: "np.ndarray", eps_mm: float, min_area_mm2: float) -> list[
     return [" ".join(shapes[i]) for i in sorted(shapes)]
 
 
-def shading_zones(thin: "np.ndarray", hatch: "np.ndarray", eps_mm: float) -> dict[str, list[tuple[str, float | None]]]:
+def shading_zones(thin: "np.ndarray", hatch: "np.ndarray", eps_mm: float) -> dict[str, list[tuple[str, int | None]]]:
     """Each shaded area → (path, direction of the fade in degrees) under "whip" or "pepper"."""
-    density = cv2.GaussianBlur(thin.astype(np.float32), (0, 0), PX_PER_MM)
-    gx, gy = cv2.Sobel(density, cv2.CV_32F, 1, 0, ksize=5), cv2.Sobel(density, cv2.CV_32F, 0, 1, ksize=5)
-    out: dict[str, list[tuple[str, float | None]]] = {"whip": [], "pepper": []}
+    out: dict[str, list[tuple[str, int | None]]] = {"whip": [], "pepper": []}
     n, labels = cv2.connectedComponents(hatch)
     for i in range(1, n):
         area = (labels == i).astype(np.uint8) * 255
         paths = curve_paths(area, eps_mm, 0)
         # dots are as long as they are wide, hatch strokes are not
-        marks, _ = cv2.findContours(cv2.bitwise_and(thin, area), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        ink = cv2.bitwise_and(thin, area)
+        marks, _ = cv2.findContours(ink, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         ratios = [max(w, h) / max(1.0, min(w, h)) for (_, (w, h), _) in map(cv2.minAreaRect, marks)]
         technique = "pepper" if ratios and float(np.median(ratios)) < 2.0 else "whip"
-        fx, fy = -float(gx[area > 0].mean()), -float(gy[area > 0].mean())  # from dense to light
-        direction = math.degrees(math.atan2(fy, fx)) if math.hypot(fx, fy) > 1e-3 else None
+        # density of this area's own marks: a line next to it must not tilt the fade
+        density = cv2.GaussianBlur(ink.astype(np.float32), (0, 0), PX_PER_MM)
+        gy, gx = np.gradient(density)
+        inside = area > 0
+        fx, fy = -float(gx[inside].mean()), -float(gy[inside].mean())  # from dense to light
+        # change of density across the area, relative to its mean density: under FADE_MIN, even shading
+        fade = math.hypot(fx, fy) * math.sqrt(inside.sum()) / float(density[inside].mean())
+        direction = round(math.degrees(math.atan2(fy, fx))) % 360 if fade > FADE_MIN else None
         out[technique] += [(p, direction) for p in paths]
     return out
 
@@ -186,7 +192,7 @@ def main() -> int:
             out.append(f'  <g id="trace-{id_}" data-buk-kind="zone" data-technique="{technique}" data-needle="{needle}" '
                        f'data-ink="{ink}" data-order="{order}">')
             for d, direction in shapes:
-                turn = "" if direction is None else f' data-direction="{direction:.0f}"'
+                turn = "" if direction is None else f' data-direction="{direction}"'
                 out.append(f'    <path fill="{fill}" fill-rule="evenodd"{turn} d="{d}"/>')
             out.append("  </g>")
 
