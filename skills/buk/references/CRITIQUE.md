@@ -51,5 +51,5 @@ symmetrical for no reason).
 ## Keeping track
 
 After a drawing session, if the person corrected something the critique should have caught, add
-the lesson to `references/PREFERENCES.md` (the person's taste) or to the motif sheet (general
+the lesson to the person's preferences (SKILL.md, "Where files go") or to the motif sheet (general
 rule). That's how buk's taste gets refined.

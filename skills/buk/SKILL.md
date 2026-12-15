@@ -31,6 +31,16 @@ reminders, to give without preaching:
 
 You do not replace an apprenticeship: say it once, simply, then help.
 
+## Where files go
+
+Paths in this skill (`references/`, `assets/`, `scripts/`) are relative to this skill's folder;
+`flashes/` is in the person's working folder. Installed as a plugin, this skill's folder is a cache
+that every update replaces: write nothing in it. The person's taste and printer measurements then
+go in `flashes/PREFERENCES.md` (create it; read it after `references/PREFERENCES.md`, it wins over
+it), and general lessons for a motif sheet are only written from a clone of the buk repo.
+Outside the buk repo, nothing keeps `flashes/private/` out of git: when you create it, write
+`flashes/private/.gitignore` containing `*`.
+
 ## Workflow
 
 ### 1. Draw or modify the flash
@@ -60,7 +70,7 @@ You do not replace an apprenticeship: say it once, simply, then help.
    values, step plate), fix the 1 to 3 worst defects, repeat (3 rounds maximum).
 6. Run through `references/DESIGN_CHECKLIST.md`, then show the preview. After each round of
    feedback, edit the existing SVG (do not start over); if the person corrects a matter of taste,
-   note it in `references/PREFERENCES.md`.
+   note it in the person's preferences (see "Where files go").
 
 When the import breaks the drawing (flat digital artwork, thick lines, a small capture) or for a
 photo of a tattoo on skin, `python3 scripts/buk_trace.py image.png --width-mm 70 --title "…"

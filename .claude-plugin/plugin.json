@@ -1,0 +1,34 @@
+{
+  "name": "buk",
+  "description": "Old school tattooer (black, red, white): adapts real CC0 flashes, generates transfer stencils per needle or per shading type with their sheet, and guides a session step by step.",
+  "author": {
+    "name": "Nicolas Mondain",
+    "url": "https://github.com/nicolasmondain"
+  },
+  "homepage": "https://github.com/nicolasmondain/buk",
+  "repository": "https://github.com/nicolasmondain/buk",
+  "license": "MIT",
+  "keywords": [
+    "tattoo",
+    "old-school",
+    "flash",
+    "stencil"
+  ],
+  "commands": {
+    "flash": {
+      "source": "./.claude/commands/buk/flash.md"
+    },
+    "import": {
+      "source": "./.claude/commands/buk/import.md"
+    },
+    "stencils": {
+      "source": "./.claude/commands/buk/stencils.md"
+    },
+    "session": {
+      "source": "./.claude/commands/buk/session.md"
+    }
+  },
+  "agents": [
+    "./.claude/agents/buk.md"
+  ]
+}

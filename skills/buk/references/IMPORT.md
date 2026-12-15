@@ -44,10 +44,11 @@ it, run the `CRITIQUE.md` loop, rework.
    set the text again (same procedure to change the text of a classic):
 
    ```python
-   import sys; sys.path.insert(0, "skills/buk/assets/components")
+   import sys; SKILL = "skills/buk"  # the buk skill's folder (plugin: ${CLAUDE_PLUGIN_ROOT}/skills/buk)
+   sys.path.insert(0, f"{SKILL}/assets/components")
    from buk_components import Flash
    from buk_classics import lettering
-   f = Flash.from_svg("skills/buk/assets/classics/swallow_friends.svg")
+   f = Flash.from_svg(f"{SKILL}/assets/classics/swallow_friends.svg")
    f.mask_shape("M27 67.5 L40 70.5 L53 77.5 L62 78.5 L63.5 82.5 L58 85 L46 81.5 L33 77 L26.5 73.5 Z")
    lettering(f, "MOM", 46.5, 77.6, 6.2, ang=24)     # center (mm), height, banner angle
    f.write("flashes/swallow-mom/swallow-mom.svg")

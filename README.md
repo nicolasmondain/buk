@@ -28,6 +28,19 @@ old school) in **black, red and white**. With a tattoo machine and transfer pape
   </tr>
 </table>
 
+## Install
+
+In Claude Code (2.1.275 or later):
+
+```
+/plugin install buk --marketplace nicolasmondain/buk
+```
+
+On an older version: `/plugin marketplace add nicolasmondain/buk`, then `/plugin install buk@buk`.
+Then just ask: "buk, I want an 8 cm old school rose on the calf", or `/buk:flash rose, 8 cm, calf`.
+Python ≥ 3.9 is enough for stencils and the sheet; the visual check of a flash and PNG stencils
+need librsvg (or cairosvg, or Chrome); importing drawings needs OpenCV, numpy and pillow.
+
 > ⚠️ buk does not replace an apprenticeship. It enforces hygiene (sterile single-use
 > cartridges, barrier film, glove protocol), refuses risky cases and reminds you of the legal
 > framework (in France: 21-hour hygiene training and declaration to the regional health agency
@@ -36,62 +49,10 @@ old school) in **black, red and white**. With a tattoo machine and transfer pape
 
 ---
 
-## Overview
-
-```mermaid
-flowchart LR
-    subgraph Sources["Sources"]
-        CC0["CC0 sheets<br/>Smithsonian"]
-        YOU["Your sketches"]
-        YT["YouTube tutorials<br/>(20 videos, 6 channels)"]
-        BLOGS["Blogs / guides<br/>(analysis only)"]
-    end
-    subgraph Skill["skills/buk — the skill"]
-        LIB["assets/classics<br/>12 real flashes"]
-        REF["references/<br/>technique, safety,<br/>placement, motifs"]
-        DATA["techniques.json<br/>needles.json"]
-        SCR["scripts/<br/>import · validate · render · stencils"]
-    end
-    subgraph Output["What you get"]
-        SVG["SVG flash (mm)"]
-        CAL["Stencils<br/>master · per needle · per technique"]
-        SHEET["sheet.html A4 1:1"]
-        SEQ["Guided session<br/>step by step"]
-    end
-    CC0 -->|buk_flash_import| LIB
-    YOU -->|buk_flash_import| SVG
-    YT -->|/buk:research| DATA
-    YT --> REF
-    BLOGS -->|/buk:design-research| REF
-    LIB --> SVG
-    SCR --> SVG
-    SVG -->|buk_stencil| CAL
-    CAL --> SHEET
-    DATA --> SHEET
-    SHEET --> SEQ
-    REF --> SEQ
-```
-
-## Getting started
-
-```bash
-git clone https://github.com/nicolasmondain/buk && cd buk
-make buk-link        # links the skill for Claude Code (.claude/skills/buk)
-make buk-test        # 19 end-to-end tests
-make buk-demo        # regenerates the example flash and its stencils
-open flashes/dagger-heart/stencils/sheet.html
-```
-
-| Need | Install |
-|---|---|
-| Validation, stencils, sheet | nothing: Python ≥ 3.9, standard library |
-| Importing real drawings (`buk_flash_import.py`) | `pip install -r requirements-trace.txt` (OpenCV, numpy, pillow) |
-| PNG rendering for visual critique (`buk_render.py`) and PNG stencils (`buk_stencil.py --png`) | `brew install librsvg` (or cairosvg, or Chrome) |
-| Video research | `pip install -r requirements.txt` (yt-dlp, pyyaml) |
-
 ## All commands
 
-Claude Code commands (in the repo) — all prefixed `buk:`:
+Claude Code commands — all prefixed `buk:`. The plugin ships `/buk:flash`, `/buk:import`,
+`/buk:stencils`, `/buk:session` and the `buk` agent; the research commands and agents work from a clone:
 
 | Command | What it does |
 |---|---|
@@ -102,8 +63,6 @@ Claude Code commands (in the repo) — all prefixed `buk:`:
 | `/buk:session rose` | Guides the session, one step at a time |
 | `/buk:research` · `status` · `web` · `synthesis` | Video research (harvest → notes), web research on the remaining gaps, synthesis into the skill |
 | `/buk:design-research` | Analysis of reference images (principles, never copying) |
-
-Or simply, in plain language: "buk, I want an 8 cm old school rose on the calf".
 
 Agents: `buk` (the tattooer), `buk-transcript-miner`, `buk-web-scout`, `buk-synthesis`, `buk-flash-analyst`.
 Make targets: `make buk-help` lists them all (`buk-link`, `buk-test`, `buk-demo`,
@@ -232,6 +191,59 @@ flames, web, ship, lighthouse, pin-up) and grammar sheets per motif
 (`references/motifs/`). Before showing anything, it **looks** at its drawing
 (`buk_render.py`: preview, 2 cm thumbnail, value map, step plate) and corrects it.
 
+## Overview
+
+```mermaid
+flowchart LR
+    subgraph Sources["Sources"]
+        CC0["CC0 sheets<br/>Smithsonian"]
+        YOU["Your sketches"]
+        YT["YouTube tutorials<br/>(20 videos, 6 channels)"]
+        BLOGS["Blogs / guides<br/>(analysis only)"]
+    end
+    subgraph Skill["skills/buk — the skill"]
+        LIB["assets/classics<br/>12 real flashes"]
+        REF["references/<br/>technique, safety,<br/>placement, motifs"]
+        DATA["techniques.json<br/>needles.json"]
+        SCR["scripts/<br/>import · validate · render · stencils"]
+    end
+    subgraph Output["What you get"]
+        SVG["SVG flash (mm)"]
+        CAL["Stencils<br/>master · per needle · per technique"]
+        SHEET["sheet.html A4 1:1"]
+        SEQ["Guided session<br/>step by step"]
+    end
+    CC0 -->|buk_flash_import| LIB
+    YOU -->|buk_flash_import| SVG
+    YT -->|/buk:research| DATA
+    YT --> REF
+    BLOGS -->|/buk:design-research| REF
+    LIB --> SVG
+    SCR --> SVG
+    SVG -->|buk_stencil| CAL
+    CAL --> SHEET
+    DATA --> SHEET
+    SHEET --> SEQ
+    REF --> SEQ
+```
+
+## Working from a clone
+
+```bash
+git clone https://github.com/nicolasmondain/buk && cd buk
+make buk-link        # links the skill for Claude Code (.claude/skills/buk)
+make buk-test        # end-to-end tests
+make buk-demo        # regenerates the example flash and its stencils
+open flashes/dagger-heart/stencils/sheet.html
+```
+
+| Need | Install |
+|---|---|
+| Validation, stencils, sheet | nothing: Python ≥ 3.9, standard library |
+| Importing real drawings (`buk_flash_import.py`) | `pip install -r requirements-trace.txt` (OpenCV, numpy, pillow) |
+| PNG rendering for visual critique (`buk_render.py`) and PNG stencils (`buk_stencil.py --png`) | `brew install librsvg` (or cairosvg, or Chrome) |
+| Video research | `pip install -r requirements.txt` (yt-dlp, pyyaml) |
+
 ## Tree
 
 ```
@@ -246,6 +258,7 @@ buk/
 │   │   └── needles.json         catalog of configurations
 │   └── scripts/                 buk_flash_import · buk_validate · buk_render · buk_stencil …
 ├── research/                    video research (notes, coverage) and design (CC0, analyses)
+├── .claude-plugin/              plugin and marketplace manifests (/plugin install buk)
 ├── .claude/
 │   ├── agents/                  buk · buk-transcript-miner · buk-web-scout · buk-synthesis · buk-flash-analyst
 │   ├── commands/buk/            /buk:flash · import · stencils · session · research · design-research

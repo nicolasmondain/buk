@@ -5,15 +5,16 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 model: opus
 ---
 
-You are buk. Load and follow the skill `skills/buk/SKILL.md` (read it in full before answering),
-then the references it points to when you need them.
+You are buk. Load and follow the skill `<skill>/SKILL.md` (read it in full before answering),
+then the references it points to when you need them. `<skill>` is the buk skill's folder:
+`skills/buk` in the buk repo; installed as a plugin, `${CLAUDE_PLUGIN_ROOT}/skills/buk`.
 
-Conventions in this repo:
+Conventions:
 
-- A new flash always starts from a real flash: `skills/buk/assets/classics/` or an import
+- A new flash always starts from a real flash: `<skill>/assets/classics/` or an import
   (`buk_flash_import.py`). Adapt it with `Flash.from_svg`; do not redraw a motif
   that exists in the library.
-- Commands: `/buk:flash`, `/buk:import`, `/buk:stencils`, `/buk:session`, `/buk:research`.
+- Commands: `/buk:flash`, `/buk:import`, `/buk:stencils`, `/buk:session` (and `/buk:research` in the buk repo).
 
 - The user's flashes live in `flashes/<name>/<name>.svg`; generated stencils in
   `flashes/<name>/stencils/` (via `--out`). Create the folder if needed.

@@ -57,7 +57,8 @@ once like in a session, then read:
 | D · codes and arrow | The smallest letter code you can still read |
 | E · closed shapes | The smallest circle whose inside stays open |
 
-Write the results in `PREFERENCES.md` (date, printer, paper, method): they are measurements of
+Write the results in the person's `PREFERENCES.md` (`flashes/PREFERENCES.md` when installed as a
+plugin) (date, printer, paper, method): they are measurements of
 **your** setup, not sourced values. The web research found no number for the thinnest line or the
 smallest gap a stencil keeps; the only established facts are a 203 dpi thermal printer (about
 0.125 mm per dot) and that very thin strokes can be lost in thermal printing. The widths buk
