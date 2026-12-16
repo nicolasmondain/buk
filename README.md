@@ -28,7 +28,36 @@ old school) in **black, red and white**. With a tattoo machine and transfer pape
   </tr>
 </table>
 
-## Install
+## From your phone: photo in, stencils out
+
+Draw it, photograph it, print it. buk runs in the Claude app (iOS, Android, web), on every
+plan, with no zip to upload.
+
+**Once, on claude.ai (web):**
+
+1. **Settings → Capabilities**: turn on **Code execution and file creation**.
+2. **Customize → Plugins → Add → Add marketplace**, URL `nicolasmondain/buk`. Leave **Sync
+   automatically** on so you get updates.
+3. Install the **buk** plugin from that marketplace.
+
+**Then, in the Claude mobile app:** take a photo of your drawing, send it with the placement,
+the size and your paper:
+
+> buk, here is my drawing. Forearm, 7 cm wide, thermal paper. Make me the stencils per needle.
+
+buk turns the photo into a black / red / white flash, then hands back:
+
+- the **master stencil** (the one that goes on the skin) and **one stencil per needle and ink**,
+  as PNGs at real size (300 dpi), ready for your stencil printer's app;
+- the **printable sheet** (as a PDF), at 1:1 scale: run order, needle, ink, settings and hand
+  motion for each stencil, and a 50 mm ruler to check the print;
+- the order of work in the chat.
+
+Print at **100 %** (no "fit to page"), measure the 50 mm ruler, and transfer. Only send your own
+drawings or public domain sheets: buk does not import someone else's tattoo or a living artist's
+flash (see [`IMPORT.md`](skills/buk/references/IMPORT.md)).
+
+## Install in Claude Code
 
 In Claude Code (2.1.275 or later):
 
@@ -269,11 +298,14 @@ buk/
 
 ## Installing the skill in claude.ai / Claude Desktop
 
+Add the marketplace `nicolasmondain/buk` (see [From your phone](#from-your-phone-photo-in-stencils-out)).
+To try a local change before pushing it, upload the skill as a zip instead:
+
 ```bash
 make buk-package     # → dist/buk.zip (skill + library of classics)
 ```
 
-Then **Settings → Capabilities → Skills → Upload** `dist/buk.zip` (code execution enabled).
+Then **Customize → Plugins → Add → Upload plugin** `dist/buk.zip` (code execution enabled).
 
 ## License
 
