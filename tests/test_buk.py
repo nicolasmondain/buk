@@ -419,14 +419,40 @@ class TestTrace(unittest.TestCase):
         layers, _ = self.trace(img)
         self.assertEqual(set(layers) & {"whip", "pepper"}, set())
 
-    def test_ragged_blots_are_not_shading(self):
-        np, img = self.np, self.canvas()
-        for y in range(110, 250, 9):                              # chevrons 0.9 mm apart: as close as hatching,
-            bend = np.array([(200, y), (300, y + 60), (400, y)])  # but bent marks, not plain strokes or dots
-            self.cv2.polylines(img, [bend], False, self.INK, 4)
-        layers, _ = self.trace(img)
-        self.assertEqual(set(layers) & {"whip", "pepper"}, set())
-        self.assertIn("lining", layers)
+    def hatching(self, img, x0, bar=False, shape=lambda t: 0):
+        """Twelve strokes 0.9 mm apart from x0, bent by `shape(t)` px along their length; `bar` joins six of them."""
+        for x in range(x0, x0 + 108, 9):
+            pts = self.np.array([(x + int(shape(t)), 120 + 7 * t) for t in range(21)])
+            self.cv2.polylines(img, [pts], False, self.INK, 4)
+        if bar:
+            self.cv2.line(img, (x0, 160), (x0 + 45, 230), self.INK, 4)
+
+    def test_tilted_or_bowed_hatching_is_still_shading(self):
+        import math
+        for shape in (lambda t: 2 * t, lambda t: 25 * math.sin(math.pi * t / 20)):
+            img = self.canvas()
+            self.hatching(img, 240, shape=shape)
+            layers, _ = self.trace(img)
+            self.assertIn("whip", layers)
+
+    def test_forked_blots_do_not_cancel_shading_elsewhere(self):
+        import math
+        for technique in ("whip", "pepper"):
+            with self.subTest(technique=technique):
+                img = self.canvas()
+                self.hatching(img, 100, bar=True)  # left: a forked blot, not a shading zone
+                if technique == "whip":
+                    self.hatching(img, 380, shape=lambda t: 25 * math.sin(math.pi * t / 20))
+                else:
+                    for x in range(380, 490, 10):
+                        for y in range(120, 260, 10):
+                            self.cv2.circle(img, (x, y), 2, self.INK, -1)
+                layers, _ = self.trace(img)
+                self.assertEqual(set(layers) & {"whip", "pepper"}, {technique})
+                self.assertEqual(len(layers[technique]), 1)
+                paths, _ = buk_lib.path_subpaths(layers[technique][0].get("d"))
+                self.assertGreater(min(x for pts in paths for x, _ in pts), 30)  # right half only
+                self.assertIn("lining", layers)
 
     def test_hole_of_a_dropped_shape_is_not_emitted(self):
         from buk_trace import PX_PER_MM, curve_paths

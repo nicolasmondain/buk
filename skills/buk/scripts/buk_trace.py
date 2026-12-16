@@ -37,7 +37,7 @@ HATCH_GAP_MM = 1.2  # strokes closer than this to each other are shading, not li
 HATCH_MIN_MM = 2.4  # smallest width of a shaded area
 HATCH_MIN_AREA_MM2 = 10.0
 HATCH_MIN_MARKS = 4  # starting point: fewer separate strokes or dots than this is a line junction
-HATCH_MIN_SOLID = 0.9  # starting point: shading marks are plain strokes or dots, as full as their convex hull
+HATCH_MAX_BRANCHY = 0.25  # starting point: share of an area's ink in forked marks above which it is no shading
 FADE_MIN = 0.2       # starting point: density change across a shaded area, relative to its mean, that is a fade
 
 
@@ -170,16 +170,18 @@ def main() -> int:
     small = [i for i in range(1, n) if stats[i, cv2.CC_STAT_AREA] < HATCH_MIN_AREA_MM2 * PX_PER_MM ** 2
              or marks[i] < HATCH_MIN_MARKS]
     hatch[np.isin(labels, small)] = 0  # too small or too few marks to be shading: its strokes stay lines
-    # The dense hatching of an engraving runs into ragged blots: read as shading, each scrap of it
-    # becomes a gradient that follows nothing in the drawing. Its strokes stay lines too.
-    # shortcut: a clearly curved hatch stroke is not as full as its hull either; measure the stroke
-    # against its own skeleton if real flashes lose curved shading that way.
-    for i in set(range(1, n)) - set(small):
-        blots, _ = cv2.findContours(cv2.bitwise_and(thin, (labels == i).astype(np.uint8) * 255),
-                                    cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        ink = sum(map(cv2.contourArea, blots))
-        if ink < HATCH_MIN_SOLID * sum(cv2.contourArea(cv2.convexHull(c)) for c in blots):
-            hatch[labels == i] = 0
+    # Dense engraving strokes can run into forked blots. Reject only the affected patch:
+    # a bowed stroke without forks, or stipple elsewhere in the drawing, is still shading.
+    if hatch.any():
+        ink = cv2.bitwise_and(thin, hatch)
+        half = cv2.resize(ink, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
+        sk = (one_pixel_wide(skeleton(cv2.threshold(half, 100, 255, cv2.THRESH_BINARY)[1])) > 0).astype(np.uint8)
+        forks = (sk > 0) & (cv2.filter2D(sk, -1, np.ones((3, 3), np.float32)) >= 4)  # center + 3 neighbors
+        at = cv2.resize(forks.astype(np.uint8), ink.shape[::-1], interpolation=cv2.INTER_NEAREST)
+        at = cv2.dilate(at, np.ones((3, 3), np.uint8))
+        forked = np.isin(mark_labels, np.unique(mark_labels[(at > 0) & (ink > 0)])) & (ink > 0)
+        share = np.bincount(labels[forked], minlength=n) / np.maximum(np.bincount(labels[ink > 0], minlength=n), 1)
+        hatch[(share > HATCH_MAX_BRANCHY)[labels]] = 0
     lines = cv2.bitwise_and(thin, cv2.bitwise_not(cv2.dilate(hatch, disc(0.3))))
 
     silhouette = cv2.morphologyEx(dark | red, cv2.MORPH_CLOSE, disc(0.75))
