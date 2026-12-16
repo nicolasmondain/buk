@@ -49,8 +49,9 @@ buk turns the photo into a black / red / white flash, then hands back:
 
 - the **master stencil** (the one that goes on the skin) and **one stencil per needle and ink**,
   as PNGs at real size (300 dpi), ready for your stencil printer's app;
-- the **printable sheet** (as a PDF), at 1:1 scale: run order, needle, ink, settings and hand
-  motion for each stencil, and a 50 mm ruler to check the print;
+- the **printable sheet** (`sheet.html`, A4 at 1:1, which Claude hands back as a PDF on
+  request): run order, needle, ink, settings and hand motion for each stencil, and a 50 mm
+  ruler to check the print;
 - the order of work in the chat.
 
 Print at **100 %** (no "fit to page"), measure the 50 mm ruler, and transfer. Only send your own
